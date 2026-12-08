@@ -1,3 +1,9 @@
+## v0.0.81 (2026-12-08)
+
+### Fix
+
+- adopt prek and ty with binding stub checks (#6)
+
 ## v0.0.80 (2026-12-08)
 
 ### Feat
