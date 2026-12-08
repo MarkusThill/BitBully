@@ -1,7 +1,5 @@
 """Tests for depth-limited search (max_depth) and rollout functionality."""
 
-import random
-
 import pytest
 
 import bitbully.bitbully_core as bbc
@@ -35,15 +33,13 @@ class TestRollout:
         s2 = bbc.BitBullyCore.rollout(board)
         assert s1 == s2
 
-    @pytest.mark.parametrize("seed", range(30))
-    def test_score_within_bounds(self, seed: int) -> None:
+    @pytest.mark.parametrize("n_ply", range(10, 40))
+    def test_score_within_bounds(self, n_ply: int) -> None:
         """Rollout score must be within +/- (movesLeft+1)/2."""
-        random.seed(seed)
-        n_ply = 10 + seed % 30
-        board, _ = Board.random_board(n_ply, forbid_direct_win=True)
+        board, moves = Board.random_board(n_ply, forbid_direct_win=True)
         score = bbc.BitBullyCore.rollout(board.native)
         bound = (board.moves_left() + 1) // 2
-        assert -bound <= score <= bound, f"seed={seed}, score={score}, bound={bound}"
+        assert -bound <= score <= bound, f"moves={moves}, score={score}, bound={bound}"
 
 
 # ── max_depth default (backward compat) ─────────────────────────────
@@ -98,9 +94,12 @@ class TestDepthLimited:
         assert score_negamax == score_rollout
 
     def test_fewer_nodes_with_depth_limit(self) -> None:
-        """Depth-limited search must visit fewer nodes than full search."""
-        random.seed(42)
-        board, _ = Board.random_board(14, forbid_direct_win=True)
+        """Depth-limited search must visit fewer nodes than full search.
+
+        This does not hold for every position, so use a fixed board that needs a
+        large full search.
+        """
+        board = Board("33221144005566")  # 14 tokens
         solver = bbc.BitBullyCore()
 
         solver.resetNodeCounter()
@@ -115,18 +114,17 @@ class TestDepthLimited:
 
         assert nodes_limited > 0
         assert nodes_full > 0
-        assert nodes_limited <= nodes_full
+        assert nodes_limited < nodes_full
 
     @pytest.mark.parametrize("max_depth", [0, 2, 4, 6, 8, 10])
     def test_score_in_valid_range(self, max_depth: int) -> None:
         """Depth-limited mtdf must return scores within the theoretical bounds."""
-        random.seed(77)
-        board, _ = Board.random_board(10, forbid_direct_win=True)
+        board, moves = Board.random_board(10, forbid_direct_win=True)
         agent = BitBully(opening_book=None)
         agent.reset_transposition_table()
         score = agent.mtdf(board, max_depth=max_depth)
         bound = (board.moves_left() + 1) // 2
-        assert -bound <= score <= bound
+        assert -bound <= score <= bound, f"moves={moves}, score={score}, bound={bound}"
 
     def test_converges_to_exact_when_deep_enough(self) -> None:
         """When maxDepth exceeds remaining moves, result matches full search."""

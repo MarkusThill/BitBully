@@ -1112,7 +1112,7 @@ EXCLUDE_SYMLINKS       = NO
 # Note that the wildcards are matched against the file with absolute path, so to
 # exclude all test directories for example use the pattern */test/*
 
-EXCLUDE_PATTERNS       = */build/* */dist/* */dist.old/* */site/* */venv/* \
+EXCLUDE_PATTERNS       = */build/* */dist/* */dist.old/* */site/* */venv/* */.venv/* \
                          */.git/* */__pycache__/* */thirdParty/googletest/* \
                          */thirdParty/pybind11/* */thirdParty/doxygen-awesome-css/* \
                          */src/bitbully/* *.egg-info/* *.py *.pyw \

@@ -37,34 +37,56 @@ Homepage = "https://github.com/MarkusThill/BitBully"
 Issues = "https://github.com/MarkusThill/BitBully/issues"
 
 [project.optional-dependencies]
-# Specify optional dependency groups
-dev = [
-    "commitizen", # Required for versioning
-    "prek", # For managing Git hooks
-    "build",
-    "cibuildwheel==4.3.5",
-    "twine",
-    "readme_renderer[md]",
-    "keyrings.alt",
-    "pydoclint",
-    "mkdocstrings[python]>=1.0.8",
-    "zensical==0.1.6",
-    "ty",
-    "pytest",
-    "pytest-cov",
-    "ruff"
-]
-
 gui = [
     "matplotlib",
     "ipywidgets",
     "ipympl"
 ]
 
-ci = [
-    "pytest", # For testing
-    "ruff", # For linting
+# Development-only dependencies (PEP 735). Unlike extras, these are not part of
+# the published package metadata. `uv sync` installs the `dev` group by default.
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov",
 ]
+docs = [
+    "mkdocstrings[python]>=1.0.8",
+    "zensical==0.1.6",
+]
+wheels = [
+    "cibuildwheel==4.3.5",
+]
+dev = [
+    { include-group = "test" },
+    { include-group = "docs" },
+    { include-group = "wheels" },
+    "commitizen", # For versioning and commit message checks
+    "prek", # For managing Git hooks
+    "pydoclint",
+    "ruff",
+    "ty",
+]
+
+[tool.uv]
+# Rebuild the extension when the C++ sources change. By default, uv only looks
+# at pyproject.toml, setup.py and setup.cfg.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "CMakeLists.txt" },
+    { file = "src/**/*.cpp" },
+    { file = "src/**/*.h" },
+    { file = "thirdParty/CMakeLists.txt" },
+    { file = "thirdParty/pybind11/include/**/*.h" },
+]
+
+# BitBully supports Python 3.10, but cibuildwheel, Zensical and mkdocstrings
+# need 3.11 or newer.
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.11" }
+wheels = { requires-python = ">=3.11" }
+dev = { requires-python = ">=3.11" }
 
 [build-system]
 # TODO: is scikit-build really required???
@@ -91,7 +113,7 @@ build = "cp310-* cp311-* cp312-* cp313-* cp314-* cp315-* pp310-* pp311-*"
 enable = ["pypy", "pypy-eol"]  # <-- required in cibuildwheel 3.x
 # build = "cp311-*" # TODO: Change back to above setting
 skip = "*win32*" # 14.09.2025:  removed "cp38-macosx_arm64*"
-environment = "MACOSX_DEPLOYMENT_TARGET=10.15"
+environment = "MACOSX_DEPLOYMENT_TARGET=11.0"
 # ----------------------------------------------------------------------------------------------------
 # on ubuntu runners, the latest numpy version is built from scratch, taking a lot of time (14.09.2025)
 # However, the versions should be updated from time to time.
@@ -108,8 +130,8 @@ namespaces = false  # to disable scanning PEP 420 namespaces (true by default)
 [tool.commitizen]
 name = "cz_conventional_commits"
 version_scheme = "semver"
-version = "0.0.81" # Current version managed by Commitizen
-version_files = ["pyproject.toml", "src/version.h", "version.txt", "src/bitbully/__init__.py", "setup.py", "Doxyfile"] # if cz can directly bump it
+version_provider = "uv" # Reads the version from [project]; updates pyproject.toml and uv.lock
+version_files = ["src/version.h", "version.txt", "src/bitbully/__init__.py", "setup.py", "Doxyfile"] # if cz can directly bump it
 pre_bump_hooks = "./scripts/update_version.sh"
 tag_format = "v$version"  # Tag format (e.g., v1.0.0)
 changelog_file = "CHANGELOG.md"  # File to store changelog (if needed)

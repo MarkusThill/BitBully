@@ -1,0 +1,31 @@
+name: Lint and type check
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+permissions:
+  contents: read
+
+jobs:
+  prek:
+    name: Run prek hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+
+      # The checks are static, so the C++ extension does not have to be built.
+      # --locked fails if uv.lock does not match pyproject.toml.
+      - name: Install development tools
+        run: uv sync --locked --no-install-project
+
+      - name: Run hooks
+        run: uv run --no-sync prek run --all-files --show-diff-on-failure
