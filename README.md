@@ -866,7 +866,7 @@ It covers all essential workflows, including:
 
 - **Repository setup**: cloning, submodules, virtual environments
 - **Development environment**: installing `dev` dependencies, using editable mode
-- **Code quality tools**: ruff, mypy/pyrefly, clang-format, pre-commit, commitizen
+- **Code quality tools**: ruff, ty, clang-format, prek, commitizen
 - **Building the project**: local wheels, CMake, cibuildwheel, sdist
 - **Testing**: running pytest, filtering tests, coverage, CI integration
 - **Release workflow**: semantic versioning, version bumping, tagging, PyPI/TestPyPI publishing
@@ -876,8 +876,8 @@ It covers all essential workflows, including:
 
 If you're contributing code, please:
 
-1. Follow the coding standards and formatting tools (ruff, mypy, clang-format).
-2. Install and run pre-commit hooks before committing.
+1. Follow the coding standards and formatting tools (Ruff, ty, clang-format).
+2. Install and run prek hooks before committing.
 3. Write or update tests for all behavioral changes.
 4. Use Commitizen for semantic commit messages and versioning.
 5. Open an issue or discussion for major changes.

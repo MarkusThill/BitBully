@@ -367,6 +367,14 @@ def test_equality() -> None:
     assert b1 != b2, "Boards with different move sequences should not be equal"
     b3: bbc.BoardCore = bbc.BoardCore()
     assert b1 != b3, "Non-empty board should not equal empty board"
+    assert (b1 == object()) is False, "A board should compare unequal to an unrelated object"
+    assert b1 != object(), "A board should compare unequal to an unrelated object"
+
+    class ReflectedComparison:
+        def __eq__(self, other: object) -> bool:
+            return other is b1
+
+    assert b1 == ReflectedComparison(), "Unrelated types should get Python's reflected comparison fallback"
 
 
 def test_to_array() -> None:

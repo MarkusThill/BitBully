@@ -40,17 +40,16 @@ Issues = "https://github.com/MarkusThill/BitBully/issues"
 # Specify optional dependency groups
 dev = [
     "commitizen", # Required for versioning
-    "pre-commit", # For managing Git hooks (optional)
+    "prek", # For managing Git hooks
     "build",
     "cibuildwheel==4.3.5",
     "twine",
     "readme_renderer[md]",
     "keyrings.alt",
-    "pre-commit",
     "pydoclint",
     "mkdocstrings[python]>=1.0.8",
     "zensical==0.1.6",
-    "pyrefly",
+    "ty",
     "pytest",
     "pytest-cov",
     "ruff"
@@ -169,11 +168,13 @@ select = [
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
-[tool.pyrefly]
-project-includes = ["src/bitbully"]
-project-excludes = [
-    "**/thirdParty/**/*",
-    "**/*.pyi",
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.analysis]
+allowed-unresolved-imports = [
+    "IPython.**",
+    "ipywidgets.**",
+    "matplotlib.**",
+    "numpy.**",
 ]
-python-version = "3.10.0"
-ignore-missing-imports = ["*"]

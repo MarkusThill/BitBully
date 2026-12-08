@@ -39,7 +39,6 @@ import enum
 import os
 import typing
 
-import pybind11_stubgen.typing_ext
 
 __all__: list[str] = ["N_COLUMNS", "N_ROWS", "BitBullyCore", "BoardCore", "OpeningBookCore", "Player"]
 
@@ -682,8 +681,8 @@ class BoardCore:
     @staticmethod
     def isValid(
         board: typing.Annotated[
-            list[typing.Annotated[list[int], pybind11_stubgen.typing_ext.FixedSize(6)]],
-            pybind11_stubgen.typing_ext.FixedSize(7),
+            list[typing.Annotated[list[int], "FixedSize(6)"]],
+            "FixedSize(7)",
         ],
     ) -> bool:
         """Check whether a 7x6 column-major token grid is valid.
@@ -736,11 +735,11 @@ class BoardCore:
             ```
         """
 
-    def __eq__(self, arg0: "BoardCore") -> bool:
+    def __eq__(self, arg0: object) -> bool:
         """Compare two boards for exact position equality.
 
         Args:
-            arg0 (BoardCore): Other board.
+            arg0 (object): Object to compare with.
 
         Returns:
             bool: ``True`` if both boards represent the same position.
@@ -797,11 +796,11 @@ class BoardCore:
         """
         ...
 
-    def __ne__(self, arg0: "BoardCore") -> bool:
+    def __ne__(self, arg0: object) -> bool:
         """Compare two boards for inequality.
 
         Args:
-            arg0 (BoardCore): Other board.
+            arg0 (object): Object to compare with.
 
         Returns:
             bool: ``True`` if the boards differ, otherwise ``False``.
@@ -1253,8 +1252,8 @@ class BoardCore:
     def setBoard(
         self,
         moveSequence: typing.Annotated[
-            list[typing.Annotated[list[int], pybind11_stubgen.typing_ext.FixedSize(6)]],
-            pybind11_stubgen.typing_ext.FixedSize(7),
+            list[typing.Annotated[list[int], "FixedSize(6)"]],
+            "FixedSize(7)",
         ],
     ) -> bool:
         """Set the board from a 7x6 column-major token grid.
@@ -1282,8 +1281,8 @@ class BoardCore:
     def setBoard(
         self,
         moveSequence: typing.Annotated[
-            list[typing.Annotated[list[int], pybind11_stubgen.typing_ext.FixedSize(7)]],
-            pybind11_stubgen.typing_ext.FixedSize(6),
+            list[typing.Annotated[list[int], "FixedSize(7)"]],
+            "FixedSize(6)",
         ],
     ) -> bool:
         """Set the board from a 6x7 row-major token grid.
@@ -1330,8 +1329,8 @@ class BoardCore:
     def toArray(
         self,
     ) -> typing.Annotated[
-        list[typing.Annotated[list[int], pybind11_stubgen.typing_ext.FixedSize(6)]],
-        pybind11_stubgen.typing_ext.FixedSize(7),
+        list[typing.Annotated[list[int], "FixedSize(6)"]],
+        "FixedSize(7)",
     ]:
         """Return the current position as a 7x6 column-major token grid.
 
