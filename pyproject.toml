@@ -41,6 +41,7 @@ dev = [
     "commitizen", # Required for versioning
     "pre-commit", # For managing Git hooks (optional)
     "build",
+    "cibuildwheel==4.3.5",
     "twine",
     "readme_renderer[md]",
     "keyrings.alt",
@@ -68,7 +69,7 @@ ci = [
 
 [build-system]
 # TODO: is scikit-build really required???
-requires = ["build", "setuptools>=42", "wheel", "cibuildwheel", "cmake>=3.15", "scikit-build", "pybind11"]
+requires = ["build", "setuptools>=42", "wheel", "cmake>=3.16", "scikit-build", "pybind11"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]

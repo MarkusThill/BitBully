@@ -113,11 +113,13 @@ pytest tests/ --cov=bitbully --cov-report=term-missing
 
 ## GitHub Actions
 
-This project uses GitHub Actions to build and test the library. The CI workflow includes:
+This project uses GitHub Actions to build and test the library. The wheel
+workflow runs on pull requests to `master` and builds/tests wheels for Linux,
+macOS, and Windows. It also builds a source distribution.
 
-- Building wheels for Linux and Windows using `cibuildwheel`.
-- Building source distributions (`sdist`).
-- Optionally uploading artifacts to PyPI.
+Pull-request and manually dispatched runs do not publish packages. Pushing a
+version tag starting with `v` starts the release workflow, which publishes
+stable releases to PyPI and prereleases to TestPyPI.
 
 The workflows are found under `.github/workflows/`.
 
@@ -160,6 +162,7 @@ Contributions are welcome! Follow these steps:
 If possible, also try the build on a windows-native machine since there are some subtle differences in the build process:
 
 ```bash
+python -m pip install -e ".[dev]"
 pytest tests/ # ensure that tests run through
 mv dist/ dist.old # if applicable
 python -m build # local build should pass
@@ -441,6 +444,8 @@ pip install bitbully
 ```
 
 ## Compile Libs using CMake
+
+CMake 3.16 or newer is required, including by the GoogleTest submodule.
 
 ### Compile and run Google Tests
 ```bash
