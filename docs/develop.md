@@ -121,7 +121,9 @@ Pull-request and manually dispatched runs do not publish packages. Pushing a
 version tag starting with `v` starts the release workflow, which publishes
 stable releases to PyPI and prereleases to TestPyPI.
 
-The workflows are found under `.github/workflows/`.
+The workflows are found under `.github/workflows/`. Documentation pull requests
+build Doxygen and the Zensical site without deploying it. Stable version tags
+build and deploy the documentation.
 
 ---
 
@@ -488,7 +490,7 @@ git -C thirdParty/doxygen-awesome-css fetch --tags origin && git -C thirdParty/d
 
 git -C thirdParty/doxygen-awesome-css status --porcelain # 1. Check status
 git -C thirdParty/doxygen-awesome-css fetch --tags origin # 2. Fetch remote tags (if not already done)
-git -C thirdParty/doxygen-awesome-css checkout vx.x.x # 3. Checkout a tag (e.g., v2.4.1 for the latest)
+git -C thirdParty/doxygen-awesome-css checkout vx.x.x # 3. Checkout a tag (e.g., v2.5.0 for the latest)
 git add thirdParty/doxygen-awesome-css # 4. Update superproject reference
 git commit -m "fix: update doxygen-awesome-css submodule to vx.x.x"
 git push origin HEAD # 5. Push
@@ -601,29 +603,22 @@ git push origin HEAD # 5. Push
 
 ### **Doxygen**
 
-1. `sudo apt install doxygen`  – Install Doxygen using APT
-2. `apt show doxygen` – displays detailed information about the doxygen package
-3. `doxygen -g Doxyfile` – generates a default configuration file named Doxyfile for Doxygen
-4. `doxygen Doxyfile` – Generate Doxgen Docs based on configuration in `Doxyfile`
-5. `python3 -m http.server 8000 --directory docs/html/` – Serve documentation locally on port `8000`
-6. `doxygen -w html header.html footer.html style.css` – Generate template files for customizing Doxygen's output.
-7. `doxygen --version` - get version
+1. `apt show doxygen` – Display details about the distribution package.
+2. `doxygen --version` – Check the installed version.
+3. `doxygen Doxyfile` – Generate the C++ reference in `docs/cpp/html/`.
+4. `doxygen -w html header.html footer.html style.css` – Generate templates for
+   customizing Doxygen's output.
 
-Installation script (used in `doxygen.yml`):
+Install the same Doxygen version used by CI on Debian/Ubuntu:
 
 ```bash
-export DOXY_VERSION=1.13.1
-echo "Installing doxgen v$DOXY_VERSION"
-sudo apt-get update && sudo apt-get install -y graphviz
-mkdir doxygen-installer
-wget "https://www.doxygen.nl/files/doxygen-${DOXY_VERSION}.linux.bin.tar.gz"
-mv "doxygen-${DOXY_VERSION}.linux.bin.tar.gz" doxygen-installer
-cd doxygen-installer
-gunzip "doxygen-${DOXY_VERSION}.linux.bin.tar.gz"
-tar xf "doxygen-${DOXY_VERSION}.linux.bin.tar"
-cd "doxygen-${DOXY_VERSION}"
-ls -laht
-sudo make install
+sudo apt-get update
+sudo apt-get install -y graphviz wget
+wget -q "https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz" \
+  -O /tmp/doxygen-1.18.0.linux.bin.tar.gz
+tar -xzf /tmp/doxygen-1.18.0.linux.bin.tar.gz -C /tmp
+sudo make -C /tmp/doxygen-1.18.0 install
+doxygen --version
 ```
 
 ### **Configuration and Logs**
@@ -633,11 +628,39 @@ sudo make install
 3. `pip show <package>` – Display package details.
 4. `sudo apt install <package>` – Install a package using APT.
 
-### **mkdocs**
+### **Documentation site: Zensical**
 
-1. `pip install mkdocs-material mkdocstrings[python] pymdown-extensions` - mkdocs extensions
-2. `mkdocs build`
-3. `mkdocs serve`
+Zensical builds and serves the documentation site. It reads the existing
+`mkdocs.yml` configuration; the filename is retained for compatibility, but
+MkDocs is no longer used.
+
+From the repository root, activate your development environment and run:
+
+```bash
+python -m pip install -e ".[dev]"
+git submodule update --init --recursive
+```
+
+To generate the C++ reference and build the complete site:
+
+```bash
+doxygen Doxyfile
+zensical build
+```
+
+To preview the site locally:
+
+```bash
+zensical serve
+```
+
+Open `http://127.0.0.1:8000` in a browser. `doxygen Doxyfile` writes the C++
+HTML reference into `docs/cpp/html/`, which Zensical includes in the site.
+The site enables instant navigation with a progress indicator, anchor tracking,
+top-level navigation tabs, and highlighted search matches. When reviewing it,
+check page transitions (including into and out of the C++ reference), browser
+back/forward, heading links while scrolling, search results, and the navigation
+layout on both desktop and mobile.
 
 ### **Node.js and NPM**
 

@@ -1,10 +1,16 @@
 site_name: BitBully Docs
+site_url: https://markusthill.github.io/BitBully/
 theme:
-  name: material
+  variant: classic
   features:
     - content.code.copy
     - content.code.annotate   # (optional) Enables annotation features for clarity
     - content.code.select
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - search.highlight
   code_copy:
     remove_prompts: true
 nav:

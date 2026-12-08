@@ -9,8 +9,8 @@ project also builds on macOS and Windows.
 
 - A C++17-capable compiler (`gcc` ≥ 9, `clang` ≥ 10, MSVC 2019+).
 - CMake ≥ 3.16.
-- (Optional) [Doxygen](https://www.doxygen.nl/) ≥ 1.13 and Graphviz to
-  regenerate this documentation.
+- [Doxygen](https://www.doxygen.nl/) 1.18.0 and Graphviz to regenerate the
+  combined documentation site.
 
 ## Configure & build
 
@@ -44,13 +44,13 @@ Run from the repository root:
 doxygen Doxyfile
 ```
 
-Doxygen writes its output into `docs/cpp/html/` so that mkdocs can pick it
-up under the `C++ Docs` entry of the navigation sidebar.
+Doxygen writes its output into `docs/cpp/html/` so that Zensical can include it
+under the `C++ Docs` entry of the navigation sidebar.
 
 To preview the combined Python + C++ site locally:
 
 ```bash
-mkdocs serve
+zensical serve
 ```
 
 The Doxygen output (`docs/cpp/html/index.html`) is served at
