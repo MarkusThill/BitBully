@@ -155,8 +155,10 @@ PYBIND11_MODULE(bitbully_core, m) {
       .def("toHuffman", &B::toHuffman,
            "Encode position into a huffman-code compressed sequence.")
       .def("uid", &B::uid, "Get the unique identifier for the board")
-      .def("__eq__", &B::operator==, "Check if two boards are equal")
-      .def("__ne__", &B::operator!=, "Check if two boards are not equal")
+      .def("__eq__", &B::operator==, "Check if two boards are equal",
+           py::is_operator())
+      .def("__ne__", &B::operator!=, "Check if two boards are not equal",
+           py::is_operator())
       .def("getColumnHeight", &B::getColumnHeight,
            "Get the current height of a column", py::arg("column"))
       .def(

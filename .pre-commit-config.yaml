@@ -5,12 +5,13 @@ exclude: |
   (gtests/assets/book_12ply\.dat
    |gtests/assets/book_12ply_distances\.dat)
 repos:
-  - repo: https://github.com/facebook/pyrefly-pre-commit
-    rev: 0.0.1
+  - repo: local
     hooks:
-      - id: pyrefly-typecheck-system
-        name: Pyrefly (type checking)
-        pass_filenames: false # Recomended to do full repo checks. However, you can change this to `true` to only check changed files
+      - id: ty
+        name: ty (type checking)
+        entry: ty check src/bitbully
+        language: system
+        pass_filenames: false
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

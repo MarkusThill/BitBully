@@ -31,24 +31,33 @@ pip install -e .[dev]
 ```
 
 This installs BitBully in editable mode plus all development tooling
-(ruff, mypy, pytest, coverage, commitizen, pre-commit, etc.).
+(Ruff, ty, pytest, coverage, Commitizen, and prek).
 
-## 4. Install Git hooks (pre-commit)
+## 4. Install Git hooks (prek)
+
+Prek uses the existing `.pre-commit-config.yaml`; no configuration conversion
+is needed.
 
 ```bash
-pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 ```
 
 This activates:
 
-- **pre-commit**: formatting, linting, static checks before each commit
+- **pre-commit stage**: formatting, linting, and static checks before each commit
 - **commit-msg**: Commitizen / conventional commit message validation
-- **pre-push**: optional checks before pushing (e.g., running tests)
+- **pre-push**: Commitizen branch and commit checks before pushing
 
 To run all hooks manually:
 
 ```bash
-pre-commit run --all-files
+prek run --all-files
+```
+
+To run the type checker directly:
+
+```bash
+ty check src/bitbully
 ```
 
 ## 5. Running tests
@@ -140,9 +149,9 @@ Contributions are welcome! Follow these steps:
    ```bash
    pip install -e .[dev]
    ```
-4. Install pre-commit hooks:
+4. Install prek hooks:
    ```
-   pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+   prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
    ```
 5. Commit your changes:
    ```bash
@@ -172,7 +181,7 @@ cibuildwheel --output-dir dist # now build for the other specified platforms
 twine check dist/* # Check package metadata in dist folder
 twine check dist/* --strict # Check package metadata in dist folder (strict)
 git add -u # or add whatever you want to commit
-pre-commit run # make sure that this passes
+prek run # make sure that this passes
 git commit -m "fix|feat|docs|...: message" # commit using semantic versioning
 cz bump --dry-run
 cz bump
@@ -261,16 +270,20 @@ In this case, after pushing to the repository, only a small build for Python 3.1
 
 ### Generating Python Type Stubs for Pybind11 Modules
 
-To enable type checking with tools like `mypy` for Pybind11 compiled modules, you can generate a **`.pyi` stub file** using `pybind11-stubgen`. For example:
+To enable type checking for Pybind11 compiled modules, you can generate a **`.pyi` stub file** using `pybind11-stubgen`. For example:
 
 ```bash
-pip install pybind11-stubgen
+pip install "pybind11-stubgen>=3.0.0"
 pybind11-stubgen bitbully.bitbully_core -o src/
 ```
 
-Notes
+`pybind11-stubgen` 3.0.0 and newer emit fixed-size shape metadata without an
+import from the stub-generator package. The checked-in stub widens the
+`BoardCore.__eq__` and `BoardCore.__ne__` arguments to `object`, matching the
+Python comparison protocol; preserve these signatures when regenerating it.
 
-The generated .pyi file contains function and class signatures with type hints, which helps `mypy` and other type checkers.
+The generated `.pyi` file contains function and class signatures with type
+hints for type checkers such as `ty`.
 
 ## Compiler
 
@@ -323,14 +336,13 @@ pip install -e .[dev,ci]
 ```
 
 ```bash
-pre-commit install
-pre-commit install --hook-type commit-msg --hook-type pre-push
+prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 ```
 
-You can run pre-commit before a commit with:
+You can run the hooks manually with:
 
 ```bash
-pre-commit run
+prek run
 ```
 
 ## Commitizen
@@ -581,17 +593,16 @@ git push origin HEAD # 5. Push
 3. `cibuildwheel --output-dir <dir> --platform <platform>` – Specify a platform for the build (e.g., `linux`, `macos`,
    or `windows`). However, usually, defined in the `pyproject.toml`.
 
-### **Pre-Commit Commands**
+### **Prek Commands**
 
-1. `pre-commit install --hook-type <type>` – Install specific pre-commit hooks (e.g., `commit-msg`, `pre-push`).
-2. `pre-commit migrate-config` – Migrate `.pre-commit-config.yaml` to the latest format.
-3. `pre-commit autoupdate` – Update all pre-commit hooks to their latest versions.
-4. `pre-commit run --all-files` – Run hooks on all files.
+1. `prek install --hook-type <type>` – Install a Git hook (e.g., `commit-msg`, `pre-push`).
+2. `prek update` – Update hook repository revisions in `.pre-commit-config.yaml`.
+3. `prek run --all-files` – Run hooks on all tracked files.
 
 ### **Testing and CI/CD**
 
-1. `pre-commit install` – Install pre-commit hooks.
-2. `pre-commit run` – Run all pre-commit hooks.
+1. `prek install` – Install prek Git hooks.
+2. `prek run` – Run the applicable hooks.
 3. `ctest` – Run CMake-based tests.
 4. `cibuildwheel --output-dir dist` – Build Python wheels.
 
