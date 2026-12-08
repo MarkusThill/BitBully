@@ -1,5 +1,7 @@
 <map id="ctz_u64" name="ctz_u64">
-<area shape="rect" id="Node000001" title="Count trailing zero bits of a 64&#45;bit integer." alt="" coords="126,5,197,33"/>
-<area shape="rect" id="Node000002" href="$Board_8h.html#a4b3dcacd84e618e8c3cfb7c4f9a310c2" title="Decompose a bitboard into the indices of its set bits." alt="" coords="5,5,78,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,20,78,22,78,17,113,19"/>
+<area shape="rect" id="Node000001" title="Count trailing zero bits of a 64&#45;bit integer." alt="" coords="126,29,197,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="180,13,174,10,161,8,150,10,143,14,142,20,144,30,140,28,136,20,139,11,148,5,161,3,176,5,185,14"/>
+<area shape="rect" id="Node000002" href="$Board_8h.html#a4b3dcacd84e618e8c3cfb7c4f9a310c2" title="Decompose a bitboard into the indices of its set bits." alt="" coords="5,29,78,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,44,78,46,78,41,113,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="60,14,54,10,41,8,30,10,23,14,22,20,25,29,20,29,16,20,19,11,28,5,42,3,56,5,65,13"/>
 </map>

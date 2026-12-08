@@ -1,7 +1,9 @@
 <map id="BitBully::BitBully::getNodeCounter" name="BitBully::BitBully::getNodeCounter">
-<area shape="rect" id="Node000001" title="Number of nodes visited since resetNodeCounter()." alt="" coords="204,24,339,68"/>
-<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="53,5,108,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,36,108,26,108,20,191,33"/>
-<area shape="rect" id="Node000003" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,57,156,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,57,157,64,156,59,191,56"/>
+<area shape="rect" id="Node000001" title="Number of nodes visited since resetNodeCounter()." alt="" coords="204,60,339,104"/>
+<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="53,29,108,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,66,108,51,108,46,191,64"/>
+<area shape="rect" id="Node000003" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,105,156,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="191,98,155,107,154,102,186,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="114,19,106,12,80,8,60,10,49,15,48,22,56,31,51,32,43,23,45,12,58,5,81,3,108,7,119,19"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="111,90,102,86,80,84,61,86,50,91,47,96,52,105,47,105,42,96,46,87,59,81,81,79,103,81,117,90"/>
 </map>

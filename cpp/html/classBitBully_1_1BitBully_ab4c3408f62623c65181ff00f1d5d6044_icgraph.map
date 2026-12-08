@@ -1,5 +1,6 @@
 <map id="BitBully::BitBully::scoreMoves" name="BitBully::BitBully::scoreMoves">
-<area shape="rect" id="Node000001" title="Evaluate every column move from b." alt="" coords="204,5,334,50"/>
-<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,14,156,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,28,156,30,156,25,191,27"/>
+<area shape="rect" id="Node000001" title="Evaluate every column move from b." alt="" coords="204,21,334,66"/>
+<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,29,156,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,43,156,46,156,41,191,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="111,14,101,10,80,8,61,10,51,15,48,20,53,29,47,29,43,20,47,11,60,5,81,3,103,5,116,14"/>
 </map>

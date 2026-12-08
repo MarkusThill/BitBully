@@ -1,7 +1,8 @@
 <map id="GameSolver::Connect4::Position::play" name="GameSolver::Connect4::Position::play">
-<area shape="rect" id="Node000001" title="Plays a possible move given by its bitmap representation." alt="" coords="224,28,394,72"/>
-<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="63,5,118,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,37,118,26,118,20,211,34"/>
-<area shape="rect" id="Node000003" href="$classGameSolver_1_1Connect4_1_1Position.html#a32b2aeb205f3e6bc2c1dd6d5e2d8efe6" title="Plays a playable column." alt="" coords="5,57,176,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,64,177,70,176,65,211,63"/>
+<area shape="rect" id="Node000001" title="Plays a possible move given by its bitmap representation." alt="" coords="224,52,394,96"/>
+<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="63,29,118,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,61,118,50,118,44,211,58"/>
+<area shape="rect" id="Node000003" href="$classGameSolver_1_1Connect4_1_1Position.html#a32b2aeb205f3e6bc2c1dd6d5e2d8efe6" title="Plays a playable column." alt="" coords="5,81,176,126"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="206,88,177,94,176,89,211,87"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="127,23,128,18,124,13,111,10,91,8,65,11,54,16,53,23,65,33,60,34,48,25,49,13,64,5,90,3,112,4,126,9,134,16,132,26"/>
 </map>

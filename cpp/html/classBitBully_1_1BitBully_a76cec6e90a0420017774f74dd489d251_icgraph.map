@@ -1,13 +1,15 @@
 <map id="BitBully::BitBully::mtdf" name="BitBully::BitBully::mtdf">
-<area shape="rect" id="Node000001" title="Solve a position using the MTD(f) driver." alt="" coords="560,48,691,92"/>
-<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="420,5,474,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="542,47,475,29,475,24,548,47"/>
-<area shape="rect" id="Node000003" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,107,156,134"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="544,79,204,110,157,115,155,110,203,105,545,74"/>
-<area shape="rect" id="Node000004" href="$classBitBully_1_1BitBully.html#a8c405dc66e7e933d1a46b43ddd2492a8" title="Evaluate the move that drops a stone in column." alt="" coords="382,108,512,152"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="548,96,514,110,512,105,543,97"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="365,130,156,125,156,120,368,125"/>
-<area shape="rect" id="Node000005" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="204,158,334,203"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="369,152,335,165,334,159,364,153"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="186,156,126,138,127,132,191,154"/>
+<area shape="rect" id="Node000001" title="Solve a position using the MTD(f) driver." alt="" coords="560,72,691,116"/>
+<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="420,29,474,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="542,71,475,53,475,48,548,71"/>
+<area shape="rect" id="Node000003" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,131,156,158"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="544,103,204,134,157,139,155,134,203,129,545,98"/>
+<area shape="rect" id="Node000004" href="$classBitBully_1_1BitBully.html#a8c405dc66e7e933d1a46b43ddd2492a8" title="Evaluate the move that drops a stone in column." alt="" coords="382,132,512,176"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="548,120,514,134,512,129,543,121"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="477,15,468,11,447,8,428,10,419,15,417,21,422,31,417,29,411,21,415,11,427,5,447,3,470,6,482,16"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="111,116,101,112,80,109,61,111,51,116,48,121,53,130,48,130,43,122,47,112,60,106,81,104,103,107,116,115"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="365,154,156,149,156,144,368,149"/>
+<area shape="rect" id="Node000005" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="204,182,334,227"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="369,176,335,189,334,183,364,177"/>
+<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="186,180,126,162,127,156,191,178"/>
 </map>

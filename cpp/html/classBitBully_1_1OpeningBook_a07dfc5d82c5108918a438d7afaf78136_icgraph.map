@@ -1,5 +1,6 @@
 <map id="BitBully::OpeningBook::getNPly" name="BitBully::OpeningBook::getNPly">
-<area shape="rect" id="Node000001" title="Number of stones&#45;on&#45;board the book covers (8 or 12)." alt="" coords="204,5,370,50"/>
-<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,14,156,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,28,156,30,156,25,191,27"/>
+<area shape="rect" id="Node000001" title="Number of stones&#45;on&#45;board the book covers (8 or 12)." alt="" coords="204,21,370,66"/>
+<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,29,156,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,43,156,46,156,41,191,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="114,14,103,10,80,8,59,10,47,15,45,20,50,29,45,29,39,20,44,11,58,5,81,3,105,5,119,14"/>
 </map>

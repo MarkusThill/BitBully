@@ -6,7 +6,7 @@
 <!-- Title: BitBully::Board::play Pages: 1 -->
 <!--zoomable 273 -->
 
-<svg id="main" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" onload="init(evt)">
+<svg id="main" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
 
 <style type="text/css"><![CDATA[
 .node, .edge {opacity: 0.7;}
@@ -46,13 +46,8 @@
     <use xlink:href="#rim2" fill="#404040"><set attributeName="fill" to="#808080" begin="reset.mouseover" end="reset.mouseout"/></use>
   </g>
 </defs>
-<script type="application/ecmascript">
-var viewWidth = 623;
-var viewHeight = 273;
-var sectionId = 'dynsection-35';
-</script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph">
+<svg id="graph" class="graph" data-view-width="623" data-view-height="273" data-section-id="dynsection-34">
 <g id="viewport">
 <title>BitBully::Board::play</title>
 <!-- Node1 -->
@@ -129,9 +124,9 @@ var sectionId = 'dynsection-35';
 </g>
 </g>
 <!-- Node1&#45;&gt;Node5 -->
-<g id="edge5_Node000001_Node000005" class="edge">
+<g id="edge6_Node000001_Node000005" class="edge">
 <title>Node1&#45;&gt;Node5</title>
-<g id="a_edge5_Node000001_Node000005"><a xlink:title=" ">
+<g id="a_edge6_Node000001_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M488.51,-136.78C388.75,-132.98 205.01,-125.99 112.98,-122.49"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="488.31,-140.27 498.44,-137.16 488.58,-133.28 488.31,-140.27"/>
 </a>
@@ -148,9 +143,9 @@ var sectionId = 'dynsection-35';
 </g>
 </g>
 <!-- Node1&#45;&gt;Node6 -->
-<g id="edge6_Node000001_Node000006" class="edge">
+<g id="edge7_Node000001_Node000006" class="edge">
 <title>Node1&#45;&gt;Node6</title>
-<g id="a_edge6_Node000001_Node000006"><a xlink:title=" ">
+<g id="a_edge7_Node000001_Node000006"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M507.32,-125.5C487.37,-119.89 464.43,-113.45 444.62,-107.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="506.34,-128.85 516.91,-128.19 508.23,-122.11 506.34,-128.85"/>
 </a>
@@ -166,9 +161,9 @@ var sectionId = 'dynsection-35';
 </g>
 </g>
 <!-- Node1&#45;&gt;Node8 -->
-<g id="edge10_Node000001_Node000008" class="edge">
+<g id="edge11_Node000001_Node000008" class="edge">
 <title>Node1&#45;&gt;Node8</title>
-<g id="a_edge10_Node000001_Node000008"><a xlink:title=" ">
+<g id="a_edge11_Node000001_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M537.43,-120.96C519.68,-104.97 492,-82.26 464.25,-68.38 457.91,-65.2 450.97,-62.49 444.02,-60.2"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="534.91,-123.4 544.64,-127.6 539.65,-118.25 534.91,-123.4"/>
 </a>
@@ -184,9 +179,9 @@ var sectionId = 'dynsection-35';
 </g>
 </g>
 <!-- Node1&#45;&gt;Node9 -->
-<g id="edge11_Node000001_Node000009" class="edge">
+<g id="edge12_Node000001_Node000009" class="edge">
 <title>Node1&#45;&gt;Node9</title>
-<g id="a_edge11_Node000001_Node000009"><a xlink:title=" ">
+<g id="a_edge12_Node000001_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M544.62,-118.85C529.05,-94.26 499.76,-53.49 464.25,-30.38 458.6,-26.69 452.25,-23.67 445.76,-21.2"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="541.6,-120.61 549.81,-127.3 547.56,-116.95 541.6,-120.61"/>
 </a>
@@ -201,10 +196,19 @@ var sectionId = 'dynsection-35';
 </a>
 </g>
 </g>
+<!-- Node5&#45;&gt;Node5 -->
+<g id="edge5_Node000005_Node000005" class="edge">
+<title>Node5&#45;&gt;Node5</title>
+<g id="a_edge5_Node000005_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M85.12,-142.24C81.31,-146.08 71.73,-148.75 56.38,-148.75 28.29,-148.75 19.52,-139.81 30.05,-131.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="88.58,-141.65 83.02,-132.63 81.74,-143.14 88.58,-141.65"/>
+</a>
+</g>
+</g>
 <!-- Node6&#45;&gt;Node5 -->
-<g id="edge7_Node000006_Node000005" class="edge">
+<g id="edge8_Node000006_Node000005" class="edge">
 <title>Node6&#45;&gt;Node5</title>
-<g id="a_edge7_Node000006_Node000005"><a xlink:title=" ">
+<g id="a_edge8_Node000006_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M334.92,-98.97C272.24,-103.8 174.38,-111.35 113.16,-116.07"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="334.99,-102.48 344.69,-98.22 334.45,-95.5 334.99,-102.48"/>
 </a>
@@ -221,18 +225,18 @@ var sectionId = 'dynsection-35';
 </g>
 </g>
 <!-- Node6&#45;&gt;Node7 -->
-<g id="edge8_Node000006_Node000007" class="edge">
+<g id="edge9_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
-<g id="a_edge8_Node000006_Node000007"><a xlink:title=" ">
+<g id="a_edge9_Node000006_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M335.48,-81.47C313.77,-76.72 289.46,-71.4 268.83,-66.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="334.57,-84.85 345.08,-83.57 336.06,-78.01 334.57,-84.85"/>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node5 -->
-<g id="edge9_Node000007_Node000005" class="edge">
+<g id="edge10_Node000007_Node000005" class="edge">
 <title>Node7&#45;&gt;Node5</title>
-<g id="a_edge9_Node000007_Node000005"><a xlink:title=" ">
+<g id="a_edge10_Node000007_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M165.02,-77.68C138.01,-88.39 106.45,-100.91 84.51,-109.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="166.09,-81.02 174.1,-74.08 163.51,-74.52 166.09,-81.02"/>
 </a>
@@ -243,13 +247,13 @@ var sectionId = 'dynsection-35';
 
 <g id="navigator" transform="translate(0 0)" fill="#404254">
   <rect fill="#f2f5e9" fill-opacity="0.5" stroke="#606060" stroke-width=".5" x="0" y="0" width="60" height="60"/>
-  <use id="zoomplus" xlink:href="#zoomPlus" x="17" y="9" onmousedown="handleZoom(evt,'in')"/>
-  <use id="zoomminus" xlink:href="#zoomMin" x="42" y="9" onmousedown="handleZoom(evt,'out')"/>
-  <use id="reset" xlink:href="#resetDef" x="30" y="36" onmousedown="handleReset()"/>
-   <use id="arrowup" xlink:href="#arrowUp" x="0" y="0" onmousedown="handlePan(0,-1)"/>
-  <use id="arrowright" xlink:href="#arrowRight" x="0" y="0" onmousedown="handlePan(1,0)"/>
-  <use id="arrowdown" xlink:href="#arrowDown" x="0" y="0" onmousedown="handlePan(0,1)"/>
-  <use id="arrowleft" xlink:href="#arrowLeft" x="0" y="0" onmousedown="handlePan(-1,0)"/>
+  <use id="zoomplus" xlink:href="#zoomPlus" x="17" y="9" data-zoom="in"/>
+  <use id="zoomminus" xlink:href="#zoomMin" x="42" y="9" data-zoom="out"/>
+  <use id="reset" xlink:href="#resetDef" x="30" y="36" data-reset="true"/>
+  <use id="arrowup" xlink:href="#arrowUp" x="0" y="0" data-pan-x="0" data-pan-y="-1"/>
+  <use id="arrowright" xlink:href="#arrowRight" x="0" y="0" data-pan-x="1" data-pan-y="0"/>
+  <use id="arrowdown" xlink:href="#arrowDown" x="0" y="0" data-pan-x="0" data-pan-y="1"/>
+  <use id="arrowleft" xlink:href="#arrowLeft" x="0" y="0" data-pan-x="-1" data-pan-y="0"/>
 </g>
 <svg viewBox="0 0 15 15" width="100%" height="30px" preserveAspectRatio="xMaxYMin meet">
  <g id="arrow_out" transform="scale(0.3 0.3)">
@@ -269,10 +273,4 @@ var sectionId = 'dynsection-35';
 [data-mouse-over-selected='true']  { opacity: 1.0; }
 ]]>
 </style>
-<script type="application/ecmascript"><![CDATA[
-document.addEventListener('DOMContentLoaded', (event) => {
-  highlightEdges();
-  highlightAdjacentNodes();
-});
-]]></script>
 </svg>

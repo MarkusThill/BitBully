@@ -1,10 +1,11 @@
 <map id="BitBully::Board::isValid" name="BitBully::Board::isValid">
-<area shape="rect" id="Node000001" title="Validate a board layout." alt="" coords="468,31,636,58"/>
-<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="22,5,172,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,42,173,26,173,21,453,36"/>
-<area shape="rect" id="Node000003" href="$classBitBully_1_1Board.html#a84173ebdfe1b8e57961522b464983941" title="Replace the current position with the one described by board." alt="" coords="237,56,420,84"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="455,55,421,62,420,57,450,56"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="245,53,163,36,164,31,250,51"/>
-<area shape="rect" id="Node000004" href="$classBitBully_1_1Board.html#ab568cd8d26d7b86e6b9de74cad269e84" title="Row&#45;major variant of setBoard(const TBoardArray&amp;)." alt="" coords="5,57,189,85"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="219,71,189,73,189,68,224,70"/>
+<area shape="rect" id="Node000001" title="Validate a board layout." alt="" coords="468,55,636,82"/>
+<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="22,29,172,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,66,173,50,173,45,453,60"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1Board.html#a84173ebdfe1b8e57961522b464983941" title="Replace the current position with the one described by board." alt="" coords="237,80,420,108"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="455,79,421,86,420,81,450,80"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="135,15,123,10,97,8,73,10,60,15,56,20,62,29,57,29,51,20,56,11,72,5,97,3,124,5,140,14"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="245,77,163,60,164,55,250,75"/>
+<area shape="rect" id="Node000004" href="$classBitBully_1_1Board.html#ab568cd8d26d7b86e6b9de74cad269e84" title="Row&#45;major variant of setBoard(const TBoardArray&amp;)." alt="" coords="5,81,189,109"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="219,95,189,97,189,92,224,94"/>
 </map>

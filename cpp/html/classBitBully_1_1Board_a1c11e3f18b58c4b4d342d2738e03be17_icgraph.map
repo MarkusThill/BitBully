@@ -5,23 +5,24 @@
 <area shape="rect" id="Node000003" href="$classBitBully_1_1Board.html#a4e2be92545e14189714535aa5c5a6745" title="Drop a stone of the player to move into column." alt="" coords="682,189,836,217"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="876,203,836,206,836,201,881,203"/>
 <area shape="rect" id="Node000007" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,209,156,237"/>
-<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="963,225,901,263,819,304,724,343,625,372,505,392,455,394,409,391,363,382,315,368,202,320,170,302,140,280,95,240,96,235,143,276,173,297,205,315,316,363,364,377,409,386,455,389,505,387,624,367,722,338,816,299,898,258,958,226"/>
+<area shape="poly" id="edge15_Node000001_Node000007" title=" " alt="" coords="963,225,901,263,819,304,724,343,625,372,505,392,455,394,409,391,363,382,315,368,202,320,170,302,140,280,95,240,96,235,143,276,173,297,205,315,316,363,364,377,409,386,455,389,505,387,624,367,722,338,816,299,898,258,958,226"/>
 <area shape="rect" id="Node000004" href="$classBitBully_1_1Board.html#a31ef16bb12244f6b16b6329813a57dbf" title="Apply a sequence of moves encoded as digit characters." alt="" coords="456,5,609,33"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="675,180,670,178,657,162,650,145,646,111,642,79,635,63,623,48,606,36,607,31,626,44,640,60,647,77,651,111,655,143,662,159,674,175,680,181"/>
 <area shape="rect" id="Node000005" href="$classBitBully_1_1Board.html#aa96ec2fe5bd7d067759e115861c8504a" title="Apply a sequence of column&#45;index moves." alt="" coords="456,57,609,85"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="678,182,671,179,654,160,646,141,638,123,623,105,592,88,592,83,626,101,643,120,651,139,658,157,674,174,683,182"/>
 <area shape="rect" id="Node000006" href="$classBitBully_1_1Board.html#aa97d678ff348e390ff66a66a6bd7f034" title="Apply a move given by column index on a copy of this board." alt="" coords="204,90,393,135"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="691,184,671,179,647,167,623,156,565,142,505,131,394,119,393,114,506,126,566,137,625,151,650,162,673,174,696,184"/>
-<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="664,199,624,200,414,199,204,211,157,216,155,211,203,206,414,193,624,195,669,199"/>
+<area shape="poly" id="edge8_Node000003_Node000007" title=" " alt="" coords="664,199,624,200,414,199,204,211,157,216,155,211,203,206,414,193,624,195,669,199"/>
 <area shape="rect" id="Node000008" href="$classBitBully_1_1BitBully.html#a8c405dc66e7e933d1a46b43ddd2492a8" title="Evaluate the move that drops a stone in column." alt="" coords="468,210,598,255"/>
-<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="664,216,599,227,598,221,670,214"/>
+<area shape="poly" id="edge9_Node000003_Node000008" title=" " alt="" coords="664,216,599,227,598,221,670,214"/>
 <area shape="rect" id="Node000010" href="$classBitBully_1_1Board.html#af68094c778fb01a6956eec5b853671c2" title="String&#45;based variant of setBoard(const std::vector&lt;int&gt;&amp;)." alt="" coords="441,279,624,306"/>
-<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="720,224,625,270,592,281,591,275,623,265,715,225"/>
+<area shape="poly" id="edge13_Node000003_Node000010" title=" " alt="" coords="720,224,625,270,592,281,591,275,623,265,715,225"/>
 <area shape="rect" id="Node000011" href="$classBitBully_1_1Board.html#a9a71192a965bd34a2046d202c2d4f80e" title="Replay a move sequence onto a fresh board and copy the result." alt="" coords="441,331,624,358"/>
-<area shape="poly" id="edge13_Node000003_Node000011" title=" " alt="" coords="737,227,688,276,658,300,626,320,596,333,595,328,623,315,655,295,685,272,732,230"/>
+<area shape="poly" id="edge14_Node000003_Node000011" title=" " alt="" coords="737,227,688,276,658,300,626,320,596,333,595,328,623,315,655,295,685,272,732,230"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="227,143,205,156,107,211,104,207,202,151,231,140"/>
-<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="451,233,156,227,156,222,453,228"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="116,195,105,190,80,188,58,190,45,195,42,200,48,208,43,209,37,200,42,191,57,185,81,183,106,185,121,193"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="451,233,156,227,156,222,453,228"/>
 <area shape="rect" id="Node000009" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="233,261,364,306"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="450,250,364,272,363,267,455,249"/>
-<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="216,263,134,240,134,235,221,260"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="450,250,364,272,363,267,455,249"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="216,263,134,240,134,235,221,260"/>
 </map>

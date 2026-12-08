@@ -6,7 +6,7 @@
 <!-- Title: GameSolver::Connect4::TranspositionTable&lt; partial_key_t, key_t, value_t, log_size &gt; Pages: 1 -->
 <svg width="136pt" height="149pt"
  viewBox="0.00 0.00 136.00 149.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 145.25)">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 145.25)">
 <title>GameSolver::Connect4::TranspositionTable&lt; partial_key_t, key_t, value_t, log_size &gt;</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">

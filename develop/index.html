@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -8,18 +10,22 @@
       
       
       
+        <link rel="canonical" href="https://markusthill.github.io/BitBully/develop/">
+      
+      
+      
       
         <link rel="prev" href="../bitbully_core/">
       
       
-        <link rel="next" href="../cpp/html/">
+        <link rel="next" href="../cpp/html/index.html">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -27,7 +33,11 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.616b03a6.min.css">
+      
       
       
 
@@ -41,14 +51,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -62,14 +70,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#development-basic" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -78,11 +83,9 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="BitBully Docs" class="md-header__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
+    <a href="./.." title="BitBully Docs" class="md-header__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -91,6 +94,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -119,42 +123,18 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
 </header>
@@ -163,6 +143,103 @@
       
       
         
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting_started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../solver/" class="md-tabs__link">
+          
+  
+  BitBully API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="././" class="md-tabs__link">
+        
+  
+  Develop
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cpp/html/index.html" class="md-tabs__link">
+        
+  
+  C++ Docs
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
           
         
       
@@ -177,10 +254,12 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="BitBully Docs" class="md-nav__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
+    <a href="./.." title="BitBully Docs" class="md-nav__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -198,15 +277,14 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -232,8 +310,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -254,6 +331,9 @@
     
     
     
+    
+      
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -270,8 +350,7 @@
   <span class="md-ellipsis">
     
   
-    BitBully API Reference
-  
+  BitBully API Reference
 
     
   </span>
@@ -281,19 +360,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    BitBully API Reference
-  
+  BitBully API Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -306,8 +385,7 @@
   <span class="md-ellipsis">
     
   
-    solver
-  
+  solver
 
     
   </span>
@@ -318,10 +396,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -334,8 +412,7 @@
   <span class="md-ellipsis">
     
   
-    agent interface
-  
+  agent interface
 
     
   </span>
@@ -346,10 +423,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -362,8 +439,7 @@
   <span class="md-ellipsis">
     
   
-    board
-  
+  board
 
     
   </span>
@@ -374,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -390,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    gui_c4
-  
+  gui_c4
 
     
   </span>
@@ -402,10 +477,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -418,8 +493,7 @@
   <span class="md-ellipsis">
     
   
-    bitbully_core
-  
+  bitbully_core
 
     
   </span>
@@ -430,10 +504,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -449,7 +524,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -462,8 +539,7 @@
   <span class="md-ellipsis">
     
   
-    Develop
-  
+  Develop
 
     
   </span>
@@ -473,15 +549,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Develop
-  
+  Develop
 
     
   </span>
@@ -492,7 +567,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -501,16 +577,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#1-clone-the-repository" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Clone the repository
-      
+      </span>
     </span>
   </a>
   
@@ -519,9 +595,9 @@
         <li class="md-nav__item">
   <a href="#2-create-and-activate-a-virtual-environment-recommended" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. Create and activate a virtual environment (recommended)
-      
+      </span>
     </span>
   </a>
   
@@ -530,20 +606,20 @@
         <li class="md-nav__item">
   <a href="#3-install-development-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. Install development dependencies
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-install-git-hooks-pre-commit" class="md-nav__link">
+  <a href="#4-install-git-hooks-prek" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        4. Install Git hooks (pre-commit)
-      
+      <span class="md-typeset">
+        4. Install Git hooks (prek)
+      </span>
     </span>
   </a>
   
@@ -552,9 +628,9 @@
         <li class="md-nav__item">
   <a href="#5-running-tests" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. Running tests
-      
+      </span>
     </span>
   </a>
   
@@ -563,9 +639,9 @@
         <li class="md-nav__item">
   <a href="#6-building-wheels-locally-optional" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. Building wheels locally (optional)
-      
+      </span>
     </span>
   </a>
   
@@ -586,15 +662,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../cpp/html/" class="md-nav__link">
+      <a href="../cpp/html/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    C++ Docs
-  
+  C++ Docs
 
     
   </span>
@@ -616,10 +691,12 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -628,16 +705,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#1-clone-the-repository" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         1. Clone the repository
-      
+      </span>
     </span>
   </a>
   
@@ -646,9 +723,9 @@
         <li class="md-nav__item">
   <a href="#2-create-and-activate-a-virtual-environment-recommended" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         2. Create and activate a virtual environment (recommended)
-      
+      </span>
     </span>
   </a>
   
@@ -657,20 +734,20 @@
         <li class="md-nav__item">
   <a href="#3-install-development-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         3. Install development dependencies
-      
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-install-git-hooks-pre-commit" class="md-nav__link">
+  <a href="#4-install-git-hooks-prek" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        4. Install Git hooks (pre-commit)
-      
+      <span class="md-typeset">
+        4. Install Git hooks (prek)
+      </span>
     </span>
   </a>
   
@@ -679,9 +756,9 @@
         <li class="md-nav__item">
   <a href="#5-running-tests" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         5. Running tests
-      
+      </span>
     </span>
   </a>
   
@@ -690,9 +767,9 @@
         <li class="md-nav__item">
   <a href="#6-building-wheels-locally-optional" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         6. Building wheels locally (optional)
-      
+      </span>
     </span>
   </a>
   
@@ -710,9 +787,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
 
 <h1 id="development-basic">Development (Basic)</h1>
@@ -735,50 +812,55 @@ If you already cloned earlier without them, run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev<span class="o">]</span>
 </span></code></pre></div>
 <p>This installs BitBully in editable mode plus all development tooling
-(ruff, mypy, pytest, coverage, commitizen, pre-commit, etc.).</p>
-<h2 id="4-install-git-hooks-pre-commit">4. Install Git hooks (pre-commit)</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pre-commit<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+(Ruff, ty, pytest, coverage, Commitizen, and prek).</p>
+<h2 id="4-install-git-hooks-prek">4. Install Git hooks (prek)</h2>
+<p>Prek uses the existing <code>.pre-commit-config.yaml</code>; no configuration conversion
+is needed.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
 </span></code></pre></div>
 <p>This activates:</p>
 <ul>
-<li><strong>pre-commit</strong>: formatting, linting, static checks before each commit</li>
+<li><strong>pre-commit stage</strong>: formatting, linting, and static checks before each commit</li>
 <li><strong>commit-msg</strong>: Commitizen / conventional commit message validation</li>
-<li><strong>pre-push</strong>: optional checks before pushing (e.g., running tests)</li>
+<li><strong>pre-push</strong>: Commitizen branch and commit checks before pushing</li>
 </ul>
 <p>To run all hooks manually:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pre-commit<span class="w"> </span>run<span class="w"> </span>--all-files
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>prek<span class="w"> </span>run<span class="w"> </span>--all-files
+</span></code></pre></div>
+<p>To run the type checker directly:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ty<span class="w"> </span>check<span class="w"> </span>src/bitbully
 </span></code></pre></div>
 <h2 id="5-running-tests">5. Running tests</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv
 </span></code></pre></div>
 <h2 id="6-building-wheels-locally-optional">6. Building wheels locally (optional)</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>-m<span class="w"> </span>build
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>-m<span class="w"> </span>build
 </span></code></pre></div>
 <h1 id="testing-and-ci">Testing and CI</h1>
 <h2 id="running-tests">Running Tests</h2>
 <p>Run unit tests using <code>pytest</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pytest<span class="w"> </span>tests/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pytest<span class="w"> </span>tests/
 </span></code></pre></div>
 <p>For more detailed output:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-v<span class="w">          </span><span class="c1"># verbose: show each test</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv<span class="w">         </span><span class="c1"># very verbose: show full node IDs</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-v<span class="w">          </span><span class="c1"># verbose: show each test</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv<span class="w">         </span><span class="c1"># very verbose: show full node IDs</span>
 </span></code></pre></div>
 <p>Run only tests matching a pattern:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># A boolean expression that selects tests:</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1">#   - containing the substring board</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1">#   - but not containing the substring slow</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">"board and not slow"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># A boolean expression that selects tests:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1">#   - containing the substring board</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1">#   - but not containing the substring slow</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">"board and not slow"</span>
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pytest<span class="w"> </span>tests/test_opening_book_core.py
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pytest<span class="w"> </span>tests/test_opening_book_core.py
 </span></code></pre></div>
 <p>Run a specific test case:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pytest<span class="w"> </span>tests/test_board_core_basic.py::test_can_win_1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pytest<span class="w"> </span>tests/test_board_core_basic.py::test_can_win_1
 </span></code></pre></div>
 <p>Stop after the first failure:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-x
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-x
 </span></code></pre></div>
 <p>Run with coverage (requires <code>pytest-cov</code>):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>bitbully<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>bitbully<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
 </span></code></pre></div>
 <h2 id="github-actions">GitHub Actions</h2>
 <p>This project uses GitHub Actions to build and test the library. The wheel
@@ -787,26 +869,28 @@ macOS, and Windows. It also builds a source distribution.</p>
 <p>Pull-request and manually dispatched runs do not publish packages. Pushing a
 version tag starting with <code>v</code> starts the release workflow, which publishes
 stable releases to PyPI and prereleases to TestPyPI.</p>
-<p>The workflows are found under <code>.github/workflows/</code>.</p>
+<p>The workflows are found under <code>.github/workflows/</code>. Documentation pull requests
+build Doxygen and the Zensical site without deploying it. Stable version tags
+build and deploy the documentation.</p>
 <hr />
 <h1 id="contributing">Contributing</h1>
 <p>Contributions are welcome! Follow these steps:</p>
 <ol>
 <li>Fork the repository.</li>
 <li>Create a new branch for your changes:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-name
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-name
 </span></code></pre></div></li>
 <li>Install <code>dev</code> dependencies:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev<span class="o">]</span>
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev<span class="o">]</span>
 </span></code></pre></div></li>
-<li>Install pre-commit hooks:
-   <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+<li>Install prek hooks:
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 </span></code></pre></div></li>
 <li>Commit your changes:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: Add feature or fix description"</span>
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: Add feature or fix description"</span>
 </span></code></pre></div></li>
 <li>Push to your branch:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-name
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-name
 </span></code></pre></div></li>
 <li>Open a pull request.</li>
 </ol>
@@ -814,20 +898,20 @@ stable releases to PyPI and prereleases to TestPyPI.</p>
 <h1 id="development">Development</h1>
 <h2 id="usual-push-procedure">Usual Push Procedure</h2>
 <p>If possible, also try the build on a windows-native machine since there are some subtle differences in the build process:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span><span class="c1"># ensure that tests run through</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>mv<span class="w"> </span>dist/<span class="w"> </span>dist.old<span class="w"> </span><span class="c1"># if applicable</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span><span class="c1"># local build should pass</span>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># now build for the other specified platforms</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span><span class="c1"># Check package metadata in dist folder</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># Check package metadata in dist folder (strict)</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>pre-commit<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
-</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
-</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>cz<span class="w"> </span>bump
-</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
-</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="c1"># build will now be performed on GitHub Runners</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span><span class="c1"># ensure that tests run through</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>mv<span class="w"> </span>dist/<span class="w"> </span>dist.old<span class="w"> </span><span class="c1"># if applicable</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span><span class="c1"># local build should pass</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># now build for the other specified platforms</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span><span class="c1"># Check package metadata in dist folder</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># Check package metadata in dist folder (strict)</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>prek<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>cz<span class="w"> </span>bump
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="c1"># build will now be performed on GitHub Runners</span>
 </span></code></pre></div>
 <h2 id="merging-and-releasing">Merging and Releasing</h2>
 <p>Merging a pull request does not start the wheel workflow. The workflow in
@@ -837,9 +921,9 @@ pushed. After the pull request has been reviewed and its required checks pass:</
 <li>Merge the pull request into <code>master</code> using GitHub or <code>gh pr merge</code>.</li>
 <li>Update the local branch and make sure it is clean:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>git<span class="w"> </span>switch<span class="w"> </span>master
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>master
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git<span class="w"> </span>switch<span class="w"> </span>master
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>master
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
 </span></code></pre></div>
 <ol>
 <li>Preview the version bump, then apply it. Commitizen selects the bump from
@@ -847,98 +931,101 @@ pushed. After the pull request has been reviewed and its required checks pass:</
    an explicit option such as <code>--increment minor</code> only when that is the
    intended release level.</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>cz<span class="w"> </span>bump
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cz<span class="w"> </span>bump
 </span></code></pre></div>
 <p><code>cz bump</code> updates the configured version files, creates a release commit,
    and adds the corresponding <code>v...</code> tag. Check the resulting commit and tag
    before publishing them:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD
 </span></code></pre></div>
 <ol>
 <li>Push the release commit and its tag together. This pushes the exact tag
    attached to <code>HEAD</code> and avoids publishing only one of them:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
 </span></code></pre></div>
 <ol>
 <li>Confirm that the workflow started and watch its result:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="o">=</span>wheels.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>gh<span class="w"> </span>run<span class="w"> </span>watch<span class="w"> </span>&lt;run-id&gt;<span class="w"> </span>--exit-status
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="o">=</span>wheels.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>gh<span class="w"> </span>run<span class="w"> </span>watch<span class="w"> </span>&lt;run-id&gt;<span class="w"> </span>--exit-status
 </span></code></pre></div>
 <p>Stable <code>v...</code> tags build wheels for the configured platforms and an sdist,
    then publish to PyPI after the jobs succeed. Prerelease tags (for example
    <code>v1.2.3rc1</code>) publish to TestPyPI. GitHub may require approval for the
    <code>pypi</code> environment before publishing can proceed.</p>
 <p>In case you run into an error during <code>cibuildwheel</code>, like</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>CMake Error: The current CMakeCache.txt directory /project/build/temp.linux-x86_64-cpython-312/CMakeCache.txt is different than the directory /workspaces/BitBully/build/temp.linux-x86_64-cpython-312 where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>CMake Error: The source "/project/CMakeLists.txt" does not match the source "/workspaces/BitBully/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>CMake Error: The current CMakeCache.txt directory /project/build/temp.linux-x86_64-cpython-312/CMakeCache.txt is different than the directory /workspaces/BitBully/build/temp.linux-x86_64-cpython-312 where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>CMake Error: The source "/project/CMakeLists.txt" does not match the source "/workspaces/BitBully/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
 </span></code></pre></div>
 <p>it might help to clean up old builds:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>build/<span class="w"> </span>dist/<span class="w"> </span>src/bitbully/*.so<span class="w"> </span>src/bitbully/assets/*.so
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>build/<span class="w"> </span>dist/<span class="w"> </span>src/bitbully/*.so<span class="w"> </span>src/bitbully/assets/*.so
 </span></code></pre></div>
 <p>You can also build pre-release versions like this.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>alpha<span class="w">   </span><span class="c1"># Creates 1.2.3a0 if current is 1.2.3</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>beta
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc<span class="w"> </span>--increment<span class="w"> </span>minor<span class="w"> </span><span class="c1"># To bump the minor version and start a pre-release</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>alpha<span class="w">   </span><span class="c1"># Creates 1.2.3a0 if current is 1.2.3</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>beta
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc<span class="w"> </span>--increment<span class="w"> </span>minor<span class="w"> </span><span class="c1"># To bump the minor version and start a pre-release</span>
 </span></code></pre></div>
 <p>In this case, after pushing to the repository, only a small build for Python 3.15 (Linux and Windows) is performed and the resulting wheels are pushed to Test-PyPI instead of the real PyPi.</p>
 <h3 id="generating-python-type-stubs-for-pybind11-modules">Generating Python Type Stubs for Pybind11 Modules</h3>
-<p>To enable type checking with tools like <code>mypy</code> for Pybind11 compiled modules, you can generate a <strong><code>.pyi</code> stub file</strong> using <code>pybind11-stubgen</code>. For example:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pybind11-stubgen
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>pybind11-stubgen<span class="w"> </span>bitbully.bitbully_core<span class="w"> </span>-o<span class="w"> </span>src/
+<p>To enable type checking for Pybind11 compiled modules, you can generate a <strong><code>.pyi</code> stub file</strong> using <code>pybind11-stubgen</code>. For example:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pybind11-stubgen&gt;=3.0.0"</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>pybind11-stubgen<span class="w"> </span>bitbully.bitbully_core<span class="w"> </span>-o<span class="w"> </span>src/
 </span></code></pre></div>
-<p>Notes</p>
-<p>The generated .pyi file contains function and class signatures with type hints, which helps <code>mypy</code> and other type checkers.</p>
+<p><code>pybind11-stubgen</code> 3.0.0 and newer emit fixed-size shape metadata without an
+import from the stub-generator package. The checked-in stub widens the
+<code>BoardCore.__eq__</code> and <code>BoardCore.__ne__</code> arguments to <code>object</code>, matching the
+Python comparison protocol; preserve these signatures when regenerating it.</p>
+<p>The generated <code>.pyi</code> file contains function and class signatures with type
+hints for type checkers such as <code>ty</code>.</p>
 <h2 id="compiler">Compiler</h2>
 <p>The code was compiled with:
 gcc 13.1.0</p>
 <h3 id="configure-gov-13-to-match-g-13gcc-13">Configure gov-13 to match g++-13/gcc-13</h3>
 <p>The version of gcov has to match our compiler version, in order to be able to produce coverage reports:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-11<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="c1"># for compiler version 11</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-13<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="c1"># for compiler version 13 (as we have here)</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>gcov
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-11<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="c1"># for compiler version 11</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-13<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="c1"># for compiler version 13 (as we have here)</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>gcov
 </span></code></pre></div>
 <h1 id="development-debian-based-systems">Development (Debian-based Systems)</h1>
 <h2 id="install-python-3">Install Python 3</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11-venv
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11-venv
 </span></code></pre></div>
 <p>Configure alternatives, if you have other versions of python installed:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
-</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>
-</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python
-</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a>
-</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python3
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>
+</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python3
 </span></code></pre></div>
 <h2 id="install-activate-virtualenv">Install &amp; Activate virtualenv</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="nb">source</span><span class="w"> </span>venv/bin/activate
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="nb">source</span><span class="w"> </span>venv/bin/activate
 </span></code></pre></div>
 <h2 id="install-dependencies">Install Dependencies</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,ci<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,ci<span class="o">]</span>
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>pre-commit<span class="w"> </span>install
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>pre-commit<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
 </span></code></pre></div>
-<p>You can run pre-commit before a commit with:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>pre-commit<span class="w"> </span>run
+<p>You can run the hooks manually with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>prek<span class="w"> </span>run
 </span></code></pre></div>
 <h2 id="commitizen">Commitizen</h2>
 <h3 id="bump-version">Bump Version</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run<span class="w"> </span><span class="c1"># first perform a dry run</span>
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>cz<span class="w"> </span>bump
-</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>tag<span class="w"> </span>x.x.x
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run<span class="w"> </span><span class="c1"># first perform a dry run</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>cz<span class="w"> </span>bump
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>tag<span class="w"> </span>x.x.x
 </span></code></pre></div>
 <h3 id="push-commit-and-tag-atomically">Push commit and tag atomically</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>v0.0.14
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>v0.0.14
 </span></code></pre></div>
 <h3 id="commit-types">Commit types</h3>
 <table>
@@ -1040,88 +1127,88 @@ gcc 13.1.0</p>
 <li>Set up 2FA (Two-Factor Authentication) for enhanced security.</li>
 <li>Install Required Tools: Ensure you have build and twine installed for building and publishing:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
 </span></code></pre></div>
 <ol>
 <li>Update your <code>~/.pypirc File</code>:</li>
 </ol>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">distutils</span><span class="w"> </span><span class="p p-Indicator">]</span>
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">index-servers =</span>
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">pypi</span>
-</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">testpypi</span>
-</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>
-</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">[ testpypi ]</span>
-</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">repository = https://test.pypi.org/legacy/</span>
-</span><span id="__span-40-8"><a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">username = __token__</span>
-</span><span id="__span-40-9"><a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">password = &lt;your_api_token&gt;</span>
-</span><span id="__span-40-10"><a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>
-</span><span id="__span-40-11"><a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">[ pypi ]</span>
-</span><span id="__span-40-12"><a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">repository = https://upload.pypi.org/legacy/</span>
-</span><span id="__span-40-13"><a id="__codelineno-40-13" name="__codelineno-40-13" href="#__codelineno-40-13"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">username = __token__</span>
-</span><span id="__span-40-14"><a id="__codelineno-40-14" name="__codelineno-40-14" href="#__codelineno-40-14"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">password = &lt;your_api_token&gt;</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">distutils</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">index-servers =</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">pypi</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">testpypi</span>
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">[ testpypi ]</span>
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">repository = https://test.pypi.org/legacy/</span>
+</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">username = __token__</span>
+</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">password = &lt;your_api_token&gt;</span>
+</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>
+</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">[ pypi ]</span>
+</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">repository = https://upload.pypi.org/legacy/</span>
+</span><span id="__span-41-13"><a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">username = __token__</span>
+</span><span id="__span-41-14"><a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">password = &lt;your_api_token&gt;</span>
 </span></code></pre></div>
 <h2 id="build-the-package">Build the Package</h2>
 <h3 id="check-the-readme">Check the Readme</h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>pip install readme_renderer[md]
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>python -m readme_renderer README.md
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>python -m build
+<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>pip install readme_renderer[md]
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>python -m readme_renderer README.md
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>python -m build
 </span></code></pre></div>
 <h3 id="build">Build</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="nb">cd</span><span class="w"> </span>/path/to/project
-</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>python<span class="w"> </span>-m<span class="w"> </span>build
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="nb">cd</span><span class="w"> </span>/path/to/project
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>python<span class="w"> </span>-m<span class="w"> </span>build
 </span></code></pre></div>
 <h3 id="upload-to-test-pypi">Upload to Test PyPI</h3>
 <p>Upload to Test pypi first:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>twine<span class="w"> </span>upload<span class="w"> </span>--repository<span class="w"> </span>testpypi<span class="w"> </span>dist/*
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>twine<span class="w"> </span>upload<span class="w"> </span>--repository<span class="w"> </span>testpypi<span class="w"> </span>dist/*
 </span></code></pre></div>
 <p>Test installation:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span>bitbully
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span>bitbully
 </span></code></pre></div>
 <h3 id="publish-to-pypi_1">Publish to PyPI</h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>twine upload dist/*
+<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>twine upload dist/*
 </span></code></pre></div>
 <p>Test installation from PyPI:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>pip<span class="w"> </span>install<span class="w"> </span>bitbully
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>pip<span class="w"> </span>install<span class="w"> </span>bitbully
 </span></code></pre></div>
 <h2 id="compile-libs-using-cmake">Compile Libs using CMake</h2>
 <p>CMake 3.16 or newer is required, including by the GoogleTest submodule.</p>
 <h3 id="compile-and-run-google-tests">Compile and run Google Tests</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="c1"># run in project root</span>
-</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>gtest_run<span class="w"> </span>--config<span class="w"> </span>Release
-</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="c1"># navigate into build directory</span>
-</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a>./gtests/gtest_run<span class="w"> </span><span class="c1"># run tests</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="c1"># run in project root</span>
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>gtest_run<span class="w"> </span>--config<span class="w"> </span>Release
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="c1"># navigate into build directory</span>
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a>./gtests/gtest_run<span class="w"> </span><span class="c1"># run tests</span>
 </span></code></pre></div>
 <h2 id="updates">Updates</h2>
 <h3 id="update-pybind11-submodule">Update pybind11 Submodule</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>remote<span class="w"> </span>-v
-</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="s2">"v3.*"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="c1"># adapt to v4.* etc., depending on your needs</span>
-</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>status<span class="w"> </span>--porcelain
-</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin
-</span><span id="__span-48-5"><a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list
-</span><span id="__span-48-6"><a id="__codelineno-48-6" name="__codelineno-48-6" href="#__codelineno-48-6"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>checkout<span class="w"> </span>v3.0.1<span class="w"> </span><span class="c1"># adapt to the version that you wish to checkout</span>
-</span><span id="__span-48-7"><a id="__codelineno-48-7" name="__codelineno-48-7" href="#__codelineno-48-7"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/pybind11
-</span><span id="__span-48-8"><a id="__codelineno-48-8" name="__codelineno-48-8" href="#__codelineno-48-8"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update pybind11 submodule to vx.x.x"</span><span class="w"> </span><span class="c1"># adapt the version in the message</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>remote<span class="w"> </span>-v
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="s2">"v3.*"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="c1"># adapt to v4.* etc., depending on your needs</span>
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>status<span class="w"> </span>--porcelain
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list
+</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>checkout<span class="w"> </span>v3.0.1<span class="w"> </span><span class="c1"># adapt to the version that you wish to checkout</span>
+</span><span id="__span-49-7"><a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/pybind11
+</span><span id="__span-49-8"><a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update pybind11 submodule to vx.x.x"</span><span class="w"> </span><span class="c1"># adapt the version in the message</span>
 </span></code></pre></div>
 <h3 id="update-googletests-submodule">Update GoogleTests Submodule</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>remote<span class="w"> </span>-v
-</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-V<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span>
-</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span><span class="c1"># check status</span>
-</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="c1"># fetch remote tags (if not done already)</span>
-</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>checkout<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># select a tag you want to check out</span>
-</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/googletest
-</span><span id="__span-49-7"><a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update googletest submodule to vx.x.x"</span><span class="w"> </span><span class="c1"># adapt the tag here</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>remote<span class="w"> </span>-v
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-V<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span>
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span><span class="c1"># check status</span>
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="c1"># fetch remote tags (if not done already)</span>
+</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>checkout<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># select a tag you want to check out</span>
+</span><span id="__span-50-6"><a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/googletest
+</span><span id="__span-50-7"><a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update googletest submodule to vx.x.x"</span><span class="w"> </span><span class="c1"># adapt the tag here</span>
 </span></code></pre></div>
 <h2 id="update-doxygen-awesome-css-submodule">Update doxygen-awesome-css Submodule</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>remote<span class="w"> </span>-v
-</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-V<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span>
-</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>
-</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>
-</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span><span class="c1"># 1. Check status</span>
-</span><span id="__span-50-6"><a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="c1"># 2. Fetch remote tags (if not already done)</span>
-</span><span id="__span-50-7"><a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>checkout<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># 3. Checkout a tag (e.g., v2.4.1 for the latest)</span>
-</span><span id="__span-50-8"><a id="__codelineno-50-8" name="__codelineno-50-8" href="#__codelineno-50-8"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span><span class="c1"># 4. Update superproject reference</span>
-</span><span id="__span-50-9"><a id="__codelineno-50-9" name="__codelineno-50-9" href="#__codelineno-50-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update doxygen-awesome-css submodule to vx.x.x"</span>
-</span><span id="__span-50-10"><a id="__codelineno-50-10" name="__codelineno-50-10" href="#__codelineno-50-10"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>HEAD<span class="w"> </span><span class="c1"># 5. Push</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>remote<span class="w"> </span>-v
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-V<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span>
+</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>
+</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a>
+</span><span id="__span-51-5"><a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span><span class="c1"># 1. Check status</span>
+</span><span id="__span-51-6"><a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="c1"># 2. Fetch remote tags (if not already done)</span>
+</span><span id="__span-51-7"><a id="__codelineno-51-7" name="__codelineno-51-7" href="#__codelineno-51-7"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>checkout<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># 3. Checkout a tag (e.g., v2.5.0 for the latest)</span>
+</span><span id="__span-51-8"><a id="__codelineno-51-8" name="__codelineno-51-8" href="#__codelineno-51-8"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span><span class="c1"># 4. Update superproject reference</span>
+</span><span id="__span-51-9"><a id="__codelineno-51-9" name="__codelineno-51-9" href="#__codelineno-51-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update doxygen-awesome-css submodule to vx.x.x"</span>
+</span><span id="__span-51-10"><a id="__codelineno-51-10" name="__codelineno-51-10" href="#__codelineno-51-10"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>HEAD<span class="w"> </span><span class="c1"># 5. Push</span>
 </span></code></pre></div>
 <h2 id="cheatsheet-most-useful-commands">Cheatsheet: Most Useful Commands</h2>
 <h3 id="version-control-git"><strong>Version Control (Git)</strong></h3>
@@ -1206,17 +1293,16 @@ gcc 13.1.0</p>
 <li><code>cibuildwheel --output-dir &lt;dir&gt; --platform &lt;platform&gt;</code> – Specify a platform for the build (e.g., <code>linux</code>, <code>macos</code>,
    or <code>windows</code>). However, usually, defined in the <code>pyproject.toml</code>.</li>
 </ol>
-<h3 id="pre-commit-commands"><strong>Pre-Commit Commands</strong></h3>
+<h3 id="prek-commands"><strong>Prek Commands</strong></h3>
 <ol>
-<li><code>pre-commit install --hook-type &lt;type&gt;</code> – Install specific pre-commit hooks (e.g., <code>commit-msg</code>, <code>pre-push</code>).</li>
-<li><code>pre-commit migrate-config</code> – Migrate <code>.pre-commit-config.yaml</code> to the latest format.</li>
-<li><code>pre-commit autoupdate</code> – Update all pre-commit hooks to their latest versions.</li>
-<li><code>pre-commit run --all-files</code> – Run hooks on all files.</li>
+<li><code>prek install --hook-type &lt;type&gt;</code> – Install a Git hook (e.g., <code>commit-msg</code>, <code>pre-push</code>).</li>
+<li><code>prek update</code> – Update hook repository revisions in <code>.pre-commit-config.yaml</code>.</li>
+<li><code>prek run --all-files</code> – Run hooks on all tracked files.</li>
 </ol>
 <h3 id="testing-and-cicd"><strong>Testing and CI/CD</strong></h3>
 <ol>
-<li><code>pre-commit install</code> – Install pre-commit hooks.</li>
-<li><code>pre-commit run</code> – Run all pre-commit hooks.</li>
+<li><code>prek install</code> – Install prek Git hooks.</li>
+<li><code>prek run</code> – Run the applicable hooks.</li>
 <li><code>ctest</code> – Run CMake-based tests.</li>
 <li><code>cibuildwheel --output-dir dist</code> – Build Python wheels.</li>
 </ol>
@@ -1228,27 +1314,20 @@ gcc 13.1.0</p>
 </ol>
 <h3 id="doxygen"><strong>Doxygen</strong></h3>
 <ol>
-<li><code>sudo apt install doxygen</code>  – Install Doxygen using APT</li>
-<li><code>apt show doxygen</code> – displays detailed information about the doxygen package</li>
-<li><code>doxygen -g Doxyfile</code> – generates a default configuration file named Doxyfile for Doxygen</li>
-<li><code>doxygen Doxyfile</code> – Generate Doxgen Docs based on configuration in <code>Doxyfile</code></li>
-<li><code>python3 -m http.server 8000 --directory docs/html/</code> – Serve documentation locally on port <code>8000</code></li>
-<li><code>doxygen -w html header.html footer.html style.css</code> – Generate template files for customizing Doxygen's output.</li>
-<li><code>doxygen --version</code> - get version</li>
+<li><code>apt show doxygen</code> – Display details about the distribution package.</li>
+<li><code>doxygen --version</code> – Check the installed version.</li>
+<li><code>doxygen Doxyfile</code> – Generate the C++ reference in <code>docs/cpp/html/</code>.</li>
+<li><code>doxygen -w html header.html footer.html style.css</code> – Generate templates for
+   customizing Doxygen's output.</li>
 </ol>
-<p>Installation script (used in <code>doxygen.yml</code>):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DOXY_VERSION</span><span class="o">=</span><span class="m">1</span>.13.1
-</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Installing doxgen v</span><span class="nv">$DOXY_VERSION</span><span class="s2">"</span>
-</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>graphviz
-</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a>mkdir<span class="w"> </span>doxygen-installer
-</span><span id="__span-51-5"><a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a>wget<span class="w"> </span><span class="s2">"https://www.doxygen.nl/files/doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz"</span>
-</span><span id="__span-51-6"><a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a>mv<span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz"</span><span class="w"> </span>doxygen-installer
-</span><span id="__span-51-7"><a id="__codelineno-51-7" name="__codelineno-51-7" href="#__codelineno-51-7"></a><span class="nb">cd</span><span class="w"> </span>doxygen-installer
-</span><span id="__span-51-8"><a id="__codelineno-51-8" name="__codelineno-51-8" href="#__codelineno-51-8"></a>gunzip<span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz"</span>
-</span><span id="__span-51-9"><a id="__codelineno-51-9" name="__codelineno-51-9" href="#__codelineno-51-9"></a>tar<span class="w"> </span>xf<span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar"</span>
-</span><span id="__span-51-10"><a id="__codelineno-51-10" name="__codelineno-51-10" href="#__codelineno-51-10"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="__span-51-11"><a id="__codelineno-51-11" name="__codelineno-51-11" href="#__codelineno-51-11"></a>ls<span class="w"> </span>-laht
-</span><span id="__span-51-12"><a id="__codelineno-51-12" name="__codelineno-51-12" href="#__codelineno-51-12"></a>sudo<span class="w"> </span>make<span class="w"> </span>install
+<p>Install the same Doxygen version used by CI on Debian/Ubuntu:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>graphviz<span class="w"> </span>wget
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a>wget<span class="w"> </span>-q<span class="w"> </span><span class="s2">"https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="w">  </span>-O<span class="w"> </span>/tmp/doxygen-1.18.0.linux.bin.tar.gz
+</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>/tmp/doxygen-1.18.0.linux.bin.tar.gz<span class="w"> </span>-C<span class="w"> </span>/tmp
+</span><span id="__span-52-6"><a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a>sudo<span class="w"> </span>make<span class="w"> </span>-C<span class="w"> </span>/tmp/doxygen-1.18.0<span class="w"> </span>install
+</span><span id="__span-52-7"><a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a>doxygen<span class="w"> </span>--version
 </span></code></pre></div>
 <h3 id="configuration-and-logs"><strong>Configuration and Logs</strong></h3>
 <ol>
@@ -1257,12 +1336,28 @@ gcc 13.1.0</p>
 <li><code>pip show &lt;package&gt;</code> – Display package details.</li>
 <li><code>sudo apt install &lt;package&gt;</code> – Install a package using APT.</li>
 </ol>
-<h3 id="mkdocs"><strong>mkdocs</strong></h3>
-<ol>
-<li><code>pip install mkdocs-material mkdocstrings[python] pymdown-extensions</code> - mkdocs extensions</li>
-<li><code>mkdocs build</code></li>
-<li><code>mkdocs serve</code></li>
-</ol>
+<h3 id="documentation-site-zensical"><strong>Documentation site: Zensical</strong></h3>
+<p>Zensical builds and serves the documentation site. It reads the existing
+<code>mkdocs.yml</code> configuration; the filename is retained for compatibility, but
+MkDocs is no longer used.</p>
+<p>From the repository root, activate your development environment and run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
+</span></code></pre></div>
+<p>To generate the C++ reference and build the complete site:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>doxygen<span class="w"> </span>Doxyfile
+</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>zensical<span class="w"> </span>build
+</span></code></pre></div>
+<p>To preview the site locally:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>zensical<span class="w"> </span>serve
+</span></code></pre></div>
+<p>Open <code>http://127.0.0.1:8000</code> in a browser. <code>doxygen Doxyfile</code> writes the C++
+HTML reference into <code>docs/cpp/html/</code>, which Zensical includes in the site.
+The site enables instant navigation with a progress indicator, anchor tracking,
+top-level navigation tabs, and highlighted search matches. When reviewing it,
+check page transitions (including into and out of the C++ reference), browser
+back/forward, heading links while scrolling, search results, and the navigation
+layout on both desktop and mobile.</p>
 <h3 id="nodejs-and-npm"><strong>Node.js and NPM</strong></h3>
 <ol>
 <li><code>nvm install &lt;version&gt;</code> – Install a specific Node.js version.</li>
@@ -1317,6 +1412,8 @@ gcc 13.1.0</p>
 
 
 
+
+
                 
               </article>
             </div>
@@ -1335,8 +1432,8 @@ gcc 13.1.0</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -1346,18 +1443,26 @@ gcc 13.1.0</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "content.code.select"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","content.code.select","navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>

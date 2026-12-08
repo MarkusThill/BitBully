@@ -1,5 +1,7 @@
 <map id="writeToCSV" name="writeToCSV">
-<area shape="rect" id="Node000001" title="Persist per&#45;position timing pairs to a CSV file." alt="" coords="108,5,202,33"/>
-<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="5,5,60,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,20,60,22,60,17,95,18"/>
+<area shape="rect" id="Node000001" title="Persist per&#45;position timing pairs to a CSV file." alt="" coords="108,29,202,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="173,13,167,10,155,8,143,10,136,14,135,20,138,30,133,28,129,20,132,11,141,5,155,3,170,5,179,14"/>
+<area shape="rect" id="Node000002" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="5,29,60,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,44,60,46,60,41,95,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="51,14,45,10,32,8,20,10,14,14,12,20,15,28,10,29,7,20,10,11,18,5,33,3,47,5,56,13"/>
 </map>

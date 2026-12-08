@@ -1,10 +1,16 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://markusthill.github.io/BitBully/board/">
       
       
       
@@ -19,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -27,7 +33,11 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.616b03a6.min.css">
+      
       
       
 
@@ -41,14 +51,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -62,14 +70,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#src.bitbully.board" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -78,11 +83,9 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="BitBully Docs" class="md-header__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
+    <a href="./.." title="BitBully Docs" class="md-header__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -91,6 +94,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -119,42 +123,18 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
 </header>
@@ -163,6 +143,103 @@
       
       
         
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting_started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../solver/" class="md-tabs__link">
+          
+  
+  BitBully API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../develop/" class="md-tabs__link">
+        
+  
+  Develop
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cpp/html/index.html" class="md-tabs__link">
+        
+  
+  C++ Docs
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
           
         
       
@@ -177,10 +254,12 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="BitBully Docs" class="md-nav__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
+    <a href="./.." title="BitBully Docs" class="md-nav__button md-logo" aria-label="BitBully Docs" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -198,15 +277,14 @@
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -232,8 +310,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -257,23 +334,28 @@
     
     
     
+      
+        
+        
+      
+      
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    BitBully API Reference
-  
+  BitBully API Reference
 
     
   </span>
@@ -283,19 +365,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    BitBully API Reference
-  
+  BitBully API Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -308,8 +390,7 @@
   <span class="md-ellipsis">
     
   
-    solver
-  
+  solver
 
     
   </span>
@@ -320,10 +401,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -336,8 +417,7 @@
   <span class="md-ellipsis">
     
   
-    agent interface
-  
+  agent interface
 
     
   </span>
@@ -348,10 +428,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -360,7 +440,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -373,8 +455,7 @@
   <span class="md-ellipsis">
     
   
-    board
-  
+  board
 
     
   </span>
@@ -384,15 +465,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    board
-  
+  board
 
     
   </span>
@@ -403,7 +483,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -412,28 +493,28 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#src.bitbully.board.Board" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Board">
+    <nav class="md-nav" aria-label="Board">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board(init_with)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;init_with
-      
+      </span>
     </span>
   </a>
   
@@ -442,9 +523,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.N_COLUMNS" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;N_COLUMNS
-      
+      </span>
     </span>
   </a>
   
@@ -453,9 +534,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.N_ROWS" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;N_ROWS
-      
+      </span>
     </span>
   </a>
   
@@ -464,9 +545,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.Player" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;Player
-      
+      </span>
     </span>
   </a>
   
@@ -475,9 +556,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.native" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;native
-      
+      </span>
     </span>
   </a>
   
@@ -486,21 +567,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__eq__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__eq__
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" __eq__">
+    <nav class="md-nav" aria-label="__eq__">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__eq__(value)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;value
-      
+      </span>
     </span>
   </a>
   
@@ -514,9 +595,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__hash__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__hash__
-      
+      </span>
     </span>
   </a>
   
@@ -525,21 +606,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__ne__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__ne__
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" __ne__">
+    <nav class="md-nav" aria-label="__ne__">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__ne__(value)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;value
-      
+      </span>
     </span>
   </a>
   
@@ -553,9 +634,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__repr__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__repr__
-      
+      </span>
     </span>
   </a>
   
@@ -564,9 +645,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__str__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__
-      
+      </span>
     </span>
   </a>
   
@@ -575,21 +656,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.all_positions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;all_positions
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" all_positions">
+    <nav class="md-nav" aria-label="all_positions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.all_positions(up_to_n_ply)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;up_to_n_ply
-      
+      </span>
     </span>
   </a>
   
@@ -598,9 +679,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.all_positions(exactly_n)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;exactly_n
-      
+      </span>
     </span>
   </a>
   
@@ -614,21 +695,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.can_win_next" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;can_win_next
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" can_win_next">
+    <nav class="md-nav" aria-label="can_win_next">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.can_win_next(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -642,9 +723,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.copy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;copy
-      
+      </span>
     </span>
   </a>
   
@@ -653,9 +734,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.count_tokens" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;count_tokens
-      
+      </span>
     </span>
   </a>
   
@@ -664,9 +745,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.current_player" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;current_player
-      
+      </span>
     </span>
   </a>
   
@@ -675,21 +756,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_array" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_array
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" from_array">
+    <nav class="md-nav" aria-label="from_array">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_array(arr)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;arr
-      
+      </span>
     </span>
   </a>
   
@@ -703,21 +784,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_moves" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_moves
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" from_moves">
+    <nav class="md-nav" aria-label="from_moves">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_moves(moves)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;moves
-      
+      </span>
     </span>
   </a>
   
@@ -731,21 +812,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.get_column_height" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get_column_height
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" get_column_height">
+    <nav class="md-nav" aria-label="get_column_height">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.get_column_height(column)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;column
-      
+      </span>
     </span>
   </a>
   
@@ -759,9 +840,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.get_column_heights" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get_column_heights
-      
+      </span>
     </span>
   </a>
   
@@ -770,9 +851,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.has_win" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;has_win
-      
+      </span>
     </span>
   </a>
   
@@ -781,9 +862,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_full" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_full
-      
+      </span>
     </span>
   </a>
   
@@ -792,9 +873,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_game_over" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over
-      
+      </span>
     </span>
   </a>
   
@@ -803,21 +884,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_legal_move" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_legal_move
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" is_legal_move">
+    <nav class="md-nav" aria-label="is_legal_move">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_legal_move(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -831,21 +912,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.legal_moves" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;legal_moves
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" legal_moves">
+    <nav class="md-nav" aria-label="legal_moves">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.legal_moves(non_losing)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;non_losing
-      
+      </span>
     </span>
   </a>
   
@@ -854,9 +935,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.legal_moves(order_moves)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;order_moves
-      
+      </span>
     </span>
   </a>
   
@@ -870,9 +951,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.mirror" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mirror
-      
+      </span>
     </span>
   </a>
   
@@ -881,9 +962,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.moves_left" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;moves_left
-      
+      </span>
     </span>
   </a>
   
@@ -892,21 +973,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;play
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" play">
+    <nav class="md-nav" aria-label="play">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -920,21 +1001,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play_on_copy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;play_on_copy
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" play_on_copy">
+    <nav class="md-nav" aria-label="play_on_copy">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play_on_copy(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -948,21 +1029,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.random_board" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;random_board
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" random_board">
+    <nav class="md-nav" aria-label="random_board">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.random_board(n_ply)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;n_ply
-      
+      </span>
     </span>
   </a>
   
@@ -971,9 +1052,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.random_board(forbid_direct_win)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;forbid_direct_win
-      
+      </span>
     </span>
   </a>
   
@@ -987,21 +1068,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.reset_board" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;reset_board
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" reset_board">
+    <nav class="md-nav" aria-label="reset_board">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.reset_board(board)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;board
-      
+      </span>
     </span>
   </a>
   
@@ -1015,21 +1096,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_array" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_array
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" to_array">
+    <nav class="md-nav" aria-label="to_array">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_array(column_major_layout)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;column_major_layout
-      
+      </span>
     </span>
   </a>
   
@@ -1043,9 +1124,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_huffman" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_huffman
-      
+      </span>
     </span>
   </a>
   
@@ -1054,9 +1135,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_string" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_string
-      
+      </span>
     </span>
   </a>
   
@@ -1065,9 +1146,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.uid" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uid
-      
+      </span>
     </span>
   </a>
   
@@ -1076,9 +1157,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.winner" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;winner
-      
+      </span>
     </span>
   </a>
   
@@ -1096,10 +1177,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1112,8 +1193,7 @@
   <span class="md-ellipsis">
     
   
-    gui_c4
-  
+  gui_c4
 
     
   </span>
@@ -1124,10 +1204,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1140,8 +1220,7 @@
   <span class="md-ellipsis">
     
   
-    bitbully_core
-  
+  bitbully_core
 
     
   </span>
@@ -1152,10 +1231,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1175,8 +1255,7 @@
   <span class="md-ellipsis">
     
   
-    Develop
-  
+  Develop
 
     
   </span>
@@ -1195,15 +1274,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../cpp/html/" class="md-nav__link">
+      <a href="../cpp/html/index.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    C++ Docs
-  
+  C++ Docs
 
     
   </span>
@@ -1225,10 +1303,12 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1237,28 +1317,28 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#src.bitbully.board.Board" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Board">
+    <nav class="md-nav" aria-label="Board">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board(init_with)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;init_with
-      
+      </span>
     </span>
   </a>
   
@@ -1267,9 +1347,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.N_COLUMNS" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;N_COLUMNS
-      
+      </span>
     </span>
   </a>
   
@@ -1278,9 +1358,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.N_ROWS" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;N_ROWS
-      
+      </span>
     </span>
   </a>
   
@@ -1289,9 +1369,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.Player" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;Player
-      
+      </span>
     </span>
   </a>
   
@@ -1300,9 +1380,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.native" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;native
-      
+      </span>
     </span>
   </a>
   
@@ -1311,21 +1391,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__eq__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__eq__
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" __eq__">
+    <nav class="md-nav" aria-label="__eq__">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__eq__(value)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;value
-      
+      </span>
     </span>
   </a>
   
@@ -1339,9 +1419,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__hash__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__hash__
-      
+      </span>
     </span>
   </a>
   
@@ -1350,21 +1430,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__ne__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__ne__
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" __ne__">
+    <nav class="md-nav" aria-label="__ne__">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__ne__(value)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;value
-      
+      </span>
     </span>
   </a>
   
@@ -1378,9 +1458,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__repr__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__repr__
-      
+      </span>
     </span>
   </a>
   
@@ -1389,9 +1469,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.__str__" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__
-      
+      </span>
     </span>
   </a>
   
@@ -1400,21 +1480,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.all_positions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;all_positions
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" all_positions">
+    <nav class="md-nav" aria-label="all_positions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.all_positions(up_to_n_ply)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;up_to_n_ply
-      
+      </span>
     </span>
   </a>
   
@@ -1423,9 +1503,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.all_positions(exactly_n)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;exactly_n
-      
+      </span>
     </span>
   </a>
   
@@ -1439,21 +1519,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.can_win_next" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;can_win_next
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" can_win_next">
+    <nav class="md-nav" aria-label="can_win_next">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.can_win_next(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -1467,9 +1547,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.copy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;copy
-      
+      </span>
     </span>
   </a>
   
@@ -1478,9 +1558,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.count_tokens" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;count_tokens
-      
+      </span>
     </span>
   </a>
   
@@ -1489,9 +1569,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.current_player" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;current_player
-      
+      </span>
     </span>
   </a>
   
@@ -1500,21 +1580,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_array" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_array
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" from_array">
+    <nav class="md-nav" aria-label="from_array">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_array(arr)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;arr
-      
+      </span>
     </span>
   </a>
   
@@ -1528,21 +1608,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_moves" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_moves
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" from_moves">
+    <nav class="md-nav" aria-label="from_moves">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.from_moves(moves)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;moves
-      
+      </span>
     </span>
   </a>
   
@@ -1556,21 +1636,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.get_column_height" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get_column_height
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" get_column_height">
+    <nav class="md-nav" aria-label="get_column_height">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.get_column_height(column)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;column
-      
+      </span>
     </span>
   </a>
   
@@ -1584,9 +1664,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.get_column_heights" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;get_column_heights
-      
+      </span>
     </span>
   </a>
   
@@ -1595,9 +1675,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.has_win" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;has_win
-      
+      </span>
     </span>
   </a>
   
@@ -1606,9 +1686,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_full" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_full
-      
+      </span>
     </span>
   </a>
   
@@ -1617,9 +1697,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_game_over" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over
-      
+      </span>
     </span>
   </a>
   
@@ -1628,21 +1708,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_legal_move" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_legal_move
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" is_legal_move">
+    <nav class="md-nav" aria-label="is_legal_move">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.is_legal_move(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -1656,21 +1736,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.legal_moves" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;legal_moves
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" legal_moves">
+    <nav class="md-nav" aria-label="legal_moves">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.legal_moves(non_losing)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;non_losing
-      
+      </span>
     </span>
   </a>
   
@@ -1679,9 +1759,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.legal_moves(order_moves)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;order_moves
-      
+      </span>
     </span>
   </a>
   
@@ -1695,9 +1775,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.mirror" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mirror
-      
+      </span>
     </span>
   </a>
   
@@ -1706,9 +1786,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.moves_left" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;moves_left
-      
+      </span>
     </span>
   </a>
   
@@ -1717,21 +1797,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;play
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" play">
+    <nav class="md-nav" aria-label="play">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -1745,21 +1825,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play_on_copy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;play_on_copy
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" play_on_copy">
+    <nav class="md-nav" aria-label="play_on_copy">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.play_on_copy(move)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;move
-      
+      </span>
     </span>
   </a>
   
@@ -1773,21 +1853,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.random_board" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;random_board
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" random_board">
+    <nav class="md-nav" aria-label="random_board">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.random_board(n_ply)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;n_ply
-      
+      </span>
     </span>
   </a>
   
@@ -1796,9 +1876,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.random_board(forbid_direct_win)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;forbid_direct_win
-      
+      </span>
     </span>
   </a>
   
@@ -1812,21 +1892,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.reset_board" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;reset_board
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" reset_board">
+    <nav class="md-nav" aria-label="reset_board">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.reset_board(board)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;board
-      
+      </span>
     </span>
   </a>
   
@@ -1840,21 +1920,21 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_array" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_array
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" to_array">
+    <nav class="md-nav" aria-label="to_array">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_array(column_major_layout)" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;column_major_layout
-      
+      </span>
     </span>
   </a>
   
@@ -1868,9 +1948,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_huffman" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_huffman
-      
+      </span>
     </span>
   </a>
   
@@ -1879,9 +1959,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.to_string" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;to_string
-      
+      </span>
     </span>
   </a>
   
@@ -1890,9 +1970,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.uid" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;uid
-      
+      </span>
     </span>
   </a>
   
@@ -1901,9 +1981,9 @@
           <li class="md-nav__item">
   <a href="#src.bitbully.board.Board.winner" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;winner
-      
+      </span>
     </span>
   </a>
   
@@ -1926,9 +2006,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
 
 <div class="doc doc-object doc-module">
@@ -1965,7 +2045,7 @@
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Represents the state of a Connect Four board. Mostly a thin wrapper around BoardCore.</p>
@@ -2000,7 +2080,7 @@
 
 
 </h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">Board</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="init_with (src.bitbully.board.Board(init_with))" href="#src.bitbully.board.Board(init_with)">init_with</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">Board</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="init_with (src.bitbully.board.Board(init_with))" href="./#src.bitbully.board.Board(init_with)">init_with</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2270,23 +2350,23 @@ Expected output:
             <ul class="doc doc-backlink-list">
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <ul class="doc doc-backlink-list">
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.from_array"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_array</a>
+      <a href="./#src.bitbully.board.Board.from_array"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_array</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.reset_board"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;reset_board</a>
+      <a href="./#src.bitbully.board.Board.reset_board"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;reset_board</a>
   </span>
 
       </li>
@@ -2316,53 +2396,53 @@ Expected output:
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <ul class="doc doc-backlink-list">
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.all_positions"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;all_positions</a>
+      <a href="./#src.bitbully.board.Board.all_positions"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;all_positions</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.copy"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;copy</a>
+      <a href="./#src.bitbully.board.Board.copy"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;copy</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.from_array"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_array</a>
+      <a href="./#src.bitbully.board.Board.from_array"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_array</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.from_moves"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_moves</a>
+      <a href="./#src.bitbully.board.Board.from_moves"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_moves</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.mirror"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mirror</a>
+      <a href="./#src.bitbully.board.Board.mirror"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;mirror</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.play_on_copy"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;play_on_copy</a>
+      <a href="./#src.bitbully.board.Board.play_on_copy"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;play_on_copy</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.random_board"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;random_board</a>
+      <a href="./#src.bitbully.board.Board.random_board"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;random_board</a>
   </span>
 
       </li>
@@ -2493,7 +2573,7 @@ Expected output:
       </thead>
       <tbody>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            __eq__ (src.bitbully.board.Board.__eq__)" href="#src.bitbully.board.Board.__eq__">__eq__</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            __eq__ (src.bitbully.board.Board.__eq__)" href="./#src.bitbully.board.Board.__eq__">__eq__</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks equality between two Board instances.</p>
@@ -2501,7 +2581,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            __hash__ (src.bitbully.board.Board.__hash__)" href="#src.bitbully.board.Board.__hash__">__hash__</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            __hash__ (src.bitbully.board.Board.__hash__)" href="./#src.bitbully.board.Board.__hash__">__hash__</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a hash of the Board instance for use in hash-based collections.</p>
@@ -2509,7 +2589,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            __ne__ (src.bitbully.board.Board.__ne__)" href="#src.bitbully.board.Board.__ne__">__ne__</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            __ne__ (src.bitbully.board.Board.__ne__)" href="./#src.bitbully.board.Board.__ne__">__ne__</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks inequality between two Board instances.</p>
@@ -2517,7 +2597,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            __repr__ (src.bitbully.board.Board.__repr__)" href="#src.bitbully.board.Board.__repr__">__repr__</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            __repr__ (src.bitbully.board.Board.__repr__)" href="./#src.bitbully.board.Board.__repr__">__repr__</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a string representation of the Board instance.</p>
@@ -2525,7 +2605,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            __str__ (src.bitbully.board.Board.__str__)" href="#src.bitbully.board.Board.__str__">__str__</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            __str__ (src.bitbully.board.Board.__str__)" href="./#src.bitbully.board.Board.__str__">__str__</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Return a human-readable ASCII representation (same as to_string()).</p>
@@ -2533,7 +2613,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            all_positions (src.bitbully.board.Board.all_positions)" href="#src.bitbully.board.Board.all_positions">all_positions</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            all_positions (src.bitbully.board.Board.all_positions)" href="./#src.bitbully.board.Board.all_positions">all_positions</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Find all positions reachable from the current position up to a given ply.</p>
@@ -2541,7 +2621,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            can_win_next (src.bitbully.board.Board.can_win_next)" href="#src.bitbully.board.Board.can_win_next">can_win_next</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            can_win_next (src.bitbully.board.Board.can_win_next)" href="./#src.bitbully.board.Board.can_win_next">can_win_next</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks if the current player can win in the next move.</p>
@@ -2549,7 +2629,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            copy (src.bitbully.board.Board.copy)" href="#src.bitbully.board.Board.copy">copy</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            copy (src.bitbully.board.Board.copy)" href="./#src.bitbully.board.Board.copy">copy</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Creates a copy of the current Board instance.</p>
@@ -2557,7 +2637,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            count_tokens (src.bitbully.board.Board.count_tokens)" href="#src.bitbully.board.Board.count_tokens">count_tokens</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            count_tokens (src.bitbully.board.Board.count_tokens)" href="./#src.bitbully.board.Board.count_tokens">count_tokens</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Counts the total number of tokens currently placed on the board.</p>
@@ -2565,7 +2645,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            current_player (src.bitbully.board.Board.current_player)" href="#src.bitbully.board.Board.current_player">current_player</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            current_player (src.bitbully.board.Board.current_player)" href="./#src.bitbully.board.Board.current_player">current_player</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns the player whose turn it is to move.</p>
@@ -2578,7 +2658,7 @@ Expected output:
 
   
       classmethod
-   (src.bitbully.board.Board.from_array)" href="#src.bitbully.board.Board.from_array">from_array</a></code></td>
+   (src.bitbully.board.Board.from_array)" href="./#src.bitbully.board.Board.from_array">from_array</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Creates a board directly from a 2D array representation.</p>
@@ -2591,7 +2671,7 @@ Expected output:
 
   
       classmethod
-   (src.bitbully.board.Board.from_moves)" href="#src.bitbully.board.Board.from_moves">from_moves</a></code></td>
+   (src.bitbully.board.Board.from_moves)" href="./#src.bitbully.board.Board.from_moves">from_moves</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Creates a board by replaying a sequence of moves from the empty position.</p>
@@ -2599,7 +2679,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            get_column_height (src.bitbully.board.Board.get_column_height)" href="#src.bitbully.board.Board.get_column_height">get_column_height</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            get_column_height (src.bitbully.board.Board.get_column_height)" href="./#src.bitbully.board.Board.get_column_height">get_column_height</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns the height of a specific column on the board.</p>
@@ -2607,7 +2687,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            get_column_heights (src.bitbully.board.Board.get_column_heights)" href="#src.bitbully.board.Board.get_column_heights">get_column_heights</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            get_column_heights (src.bitbully.board.Board.get_column_heights)" href="./#src.bitbully.board.Board.get_column_heights">get_column_heights</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a list of heights for each column on the board.</p>
@@ -2615,7 +2695,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            has_win (src.bitbully.board.Board.has_win)" href="#src.bitbully.board.Board.has_win">has_win</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            has_win (src.bitbully.board.Board.has_win)" href="./#src.bitbully.board.Board.has_win">has_win</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks if the current player has a winning position.</p>
@@ -2623,7 +2703,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            is_full (src.bitbully.board.Board.is_full)" href="#src.bitbully.board.Board.is_full">is_full</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            is_full (src.bitbully.board.Board.is_full)" href="./#src.bitbully.board.Board.is_full">is_full</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks whether the board has any empty cells left.</p>
@@ -2631,7 +2711,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            is_game_over (src.bitbully.board.Board.is_game_over)" href="#src.bitbully.board.Board.is_game_over">is_game_over</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            is_game_over (src.bitbully.board.Board.is_game_over)" href="./#src.bitbully.board.Board.is_game_over">is_game_over</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks whether the game has ended (win or draw).</p>
@@ -2639,7 +2719,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            is_legal_move (src.bitbully.board.Board.is_legal_move)" href="#src.bitbully.board.Board.is_legal_move">is_legal_move</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            is_legal_move (src.bitbully.board.Board.is_legal_move)" href="./#src.bitbully.board.Board.is_legal_move">is_legal_move</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Checks if a move (column) is legal in the current position.</p>
@@ -2647,7 +2727,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            legal_moves (src.bitbully.board.Board.legal_moves)" href="#src.bitbully.board.Board.legal_moves">legal_moves</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            legal_moves (src.bitbully.board.Board.legal_moves)" href="./#src.bitbully.board.Board.legal_moves">legal_moves</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a list of all legal moves (non-full columns) for the current board state.</p>
@@ -2655,7 +2735,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            mirror (src.bitbully.board.Board.mirror)" href="#src.bitbully.board.Board.mirror">mirror</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            mirror (src.bitbully.board.Board.mirror)" href="./#src.bitbully.board.Board.mirror">mirror</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a new Board instance that is the mirror image of the current board.</p>
@@ -2663,7 +2743,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            moves_left (src.bitbully.board.Board.moves_left)" href="#src.bitbully.board.Board.moves_left">moves_left</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            moves_left (src.bitbully.board.Board.moves_left)" href="./#src.bitbully.board.Board.moves_left">moves_left</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns the number of moves left until the board is full.</p>
@@ -2671,7 +2751,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            play (src.bitbully.board.Board.play)" href="#src.bitbully.board.Board.play">play</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            play (src.bitbully.board.Board.play)" href="./#src.bitbully.board.Board.play">play</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Plays one or more moves for the current player.</p>
@@ -2679,7 +2759,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            play_on_copy (src.bitbully.board.Board.play_on_copy)" href="#src.bitbully.board.Board.play_on_copy">play_on_copy</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            play_on_copy (src.bitbully.board.Board.play_on_copy)" href="./#src.bitbully.board.Board.play_on_copy">play_on_copy</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Return a new board with the given move applied, leaving the current board unchanged.</p>
@@ -2692,7 +2772,7 @@ Expected output:
 
   
       staticmethod
-   (src.bitbully.board.Board.random_board)" href="#src.bitbully.board.Board.random_board">random_board</a></code></td>
+   (src.bitbully.board.Board.random_board)" href="./#src.bitbully.board.Board.random_board">random_board</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Generates a random board state by playing a specified number of random moves.</p>
@@ -2700,7 +2780,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            reset_board (src.bitbully.board.Board.reset_board)" href="#src.bitbully.board.Board.reset_board">reset_board</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            reset_board (src.bitbully.board.Board.reset_board)" href="./#src.bitbully.board.Board.reset_board">reset_board</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Resets the board or sets (overrides) the board to a specific state.</p>
@@ -2708,7 +2788,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            to_array (src.bitbully.board.Board.to_array)" href="#src.bitbully.board.Board.to_array">to_array</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            to_array (src.bitbully.board.Board.to_array)" href="./#src.bitbully.board.Board.to_array">to_array</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns the board state as a 2D array (list of lists).</p>
@@ -2716,7 +2796,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            to_huffman (src.bitbully.board.Board.to_huffman)" href="#src.bitbully.board.Board.to_huffman">to_huffman</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            to_huffman (src.bitbully.board.Board.to_huffman)" href="./#src.bitbully.board.Board.to_huffman">to_huffman</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Encode the current board position into a Huffman-compressed byte sequence.</p>
@@ -2724,7 +2804,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            to_string (src.bitbully.board.Board.to_string)" href="#src.bitbully.board.Board.to_string">to_string</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            to_string (src.bitbully.board.Board.to_string)" href="./#src.bitbully.board.Board.to_string">to_string</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a human-readable ASCII representation of the board.</p>
@@ -2732,7 +2812,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            uid (src.bitbully.board.Board.uid)" href="#src.bitbully.board.Board.uid">uid</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            uid (src.bitbully.board.Board.uid)" href="./#src.bitbully.board.Board.uid">uid</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns a unique identifier for the current board state.</p>
@@ -2740,7 +2820,7 @@ Expected output:
               </td>
             </tr>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            winner (src.bitbully.board.Board.winner)" href="#src.bitbully.board.Board.winner">winner</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            winner (src.bitbully.board.Board.winner)" href="./#src.bitbully.board.Board.winner">winner</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Returns the winning player, if the game has been won.</p>
@@ -2769,7 +2849,7 @@ Expected output:
 
   
       class-attribute
-   (src.bitbully.board.Board.N_COLUMNS)" href="#src.bitbully.board.Board.N_COLUMNS">N_COLUMNS</a></code></td>
+   (src.bitbully.board.Board.N_COLUMNS)" href="./#src.bitbully.board.Board.N_COLUMNS">N_COLUMNS</a></code></td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
             </td>
@@ -2785,7 +2865,7 @@ Expected output:
 
   
       class-attribute
-   (src.bitbully.board.Board.N_ROWS)" href="#src.bitbully.board.Board.N_ROWS">N_ROWS</a></code></td>
+   (src.bitbully.board.Board.N_ROWS)" href="./#src.bitbully.board.Board.N_ROWS">N_ROWS</a></code></td>
             <td>
                   <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
             </td>
@@ -2802,7 +2882,7 @@ Expected output:
   
       class-attribute
       instance-attribute
-   (src.bitbully.board.Board.Player)" href="#src.bitbully.board.Board.Player">Player</a></code></td>
+   (src.bitbully.board.Board.Player)" href="./#src.bitbully.board.Board.Player">Player</a></code></td>
             <td>
             </td>
             <td>
@@ -2817,7 +2897,7 @@ Expected output:
 
   
       property
-   (src.bitbully.board.Board.native)" href="#src.bitbully.board.Board.native">native</a></code></td>
+   (src.bitbully.board.Board.native)" href="./#src.bitbully.board.Board.native">native</a></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="            BoardCore (src.bitbully.bitbully_core.BoardCore)" href="../bitbully_core/#src.bitbully.bitbully_core.BoardCore">BoardCore</a></code>
             </td>
@@ -3409,7 +3489,7 @@ treated as read-only by users.</p>
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__eq__</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="value (src.bitbully.board.Board.__eq__(value))" href="#src.bitbully.board.Board.__eq__(value)">value</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__eq__</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="value (src.bitbully.board.Board.__eq__(value))" href="./#src.bitbully.board.Board.__eq__(value)">value</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3547,15 +3627,15 @@ treated as read-only by users.</p>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.__ne__"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__ne__</a>
+      <a href="./#src.bitbully.board.Board.__ne__"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__ne__</a>
   </span>
 
       </li>
@@ -3822,13 +3902,13 @@ Expected output:
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__ne__</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="value (src.bitbully.board.Board.__ne__(value))" href="#src.bitbully.board.Board.__ne__(value)">value</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__ne__</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="value (src.bitbully.board.Board.__ne__(value))" href="./#src.bitbully.board.Board.__ne__(value)">value</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#object">object</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Checks inequality between two Board instances.</p>
-<p>See the documentation for <a class="autorefs autorefs-internal" title="            __eq__" href="#src.bitbully.board.Board.__eq__">Board.<strong>eq</strong></a> for details.</p>
+<p>See the documentation for <a class="autorefs autorefs-internal" title="            __eq__" href="./#src.bitbully.board.Board.__eq__">Board.<strong>eq</strong></a> for details.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -3961,7 +4041,7 @@ Expected output:
     <div class="doc doc-contents ">
 
         <p>Return a human-readable ASCII representation (same as to_string()).</p>
-<p>See the documentation for <a class="autorefs autorefs-internal" title="            to_string" href="#src.bitbully.board.Board.to_string">Board.to_string</a> for details.</p>
+<p>See the documentation for <a class="autorefs autorefs-internal" title="            to_string" href="./#src.bitbully.board.Board.to_string">Board.to_string</a> for details.</p>
 
           
 
@@ -3992,7 +4072,7 @@ Expected output:
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">all_positions</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="up_to_n_ply (src.bitbully.board.Board.all_positions(up_to_n_ply))" href="#src.bitbully.board.Board.all_positions(up_to_n_ply)">up_to_n_ply</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="exactly_n (src.bitbully.board.Board.all_positions(exactly_n))" href="#src.bitbully.board.Board.all_positions(exactly_n)">exactly_n</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">all_positions</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="up_to_n_ply (src.bitbully.board.Board.all_positions(up_to_n_ply))" href="./#src.bitbully.board.Board.all_positions(up_to_n_ply)">up_to_n_ply</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="exactly_n (src.bitbully.board.Board.all_positions(exactly_n))" href="./#src.bitbully.board.Board.all_positions(exactly_n)">exactly_n</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4079,7 +4159,7 @@ included.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a>]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4089,7 +4169,7 @@ included.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a>]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4306,7 +4386,7 @@ included.</p>
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">can_win_next</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.can_win_next(move))" href="#src.bitbully.board.Board.can_win_next(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">can_win_next</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.can_win_next(move))" href="./#src.bitbully.board.Board.can_win_next(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4366,7 +4446,7 @@ included.</p>
           </tr>
       </tbody>
     </table>
-        <p>See also: <a class="autorefs autorefs-internal" title="            has_win" href="#src.bitbully.board.Board.has_win"><code>Board.has_win</code></a>.</p>
+        <p>See also: <a class="autorefs autorefs-internal" title="            has_win" href="./#src.bitbully.board.Board.has_win"><code>Board.has_win</code></a>.</p>
 
 
 <details class="example" open>
@@ -4415,15 +4495,15 @@ The board we created above looks like this:
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.has_win"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;has_win</a>
+      <a href="./#src.bitbully.board.Board.has_win"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;has_win</a>
   </span>
 
       </li>
@@ -4545,7 +4625,7 @@ The board we created above looks like this:
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">copy</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">copy</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4568,7 +4648,7 @@ independent.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>Board</code></td>            <td>
-                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -5259,13 +5339,13 @@ on the board:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">from_array</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="arr (src.bitbully.board.Board.from_array(arr))" href="#src.bitbully.board.Board.from_array(arr)">arr</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">from_array</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="arr (src.bitbully.board.Board.from_array(arr))" href="./#src.bitbully.board.Board.from_array(arr)">arr</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Creates a board directly from a 2D array representation.</p>
-<p>This is a convenience wrapper around the main constructor <a class="autorefs autorefs-internal" title="            Board" href="#src.bitbully.board.Board">board.Board</a>
+<p>This is a convenience wrapper around the main constructor <a class="autorefs autorefs-internal" title="            Board" href="./#src.bitbully.board.Board">board.Board</a>
 and accepts the same array formats:</p>
 <ul>
 <li><strong>Row-major</strong>: 6 x 7 (<code>[row][column]</code>), top row first.</li>
@@ -5301,7 +5381,7 @@ and accepts the same array formats:</p>
               <div class="doc-md-description">
                 <p>A 2D array describing the board state, either in row-major or
 column-major layout. See the examples in
-<a class="autorefs autorefs-internal" title="            Board" href="#src.bitbully.board.Board">Board</a> for details.</p>
+<a class="autorefs autorefs-internal" title="            Board" href="./#src.bitbully.board.Board">Board</a> for details.</p>
               </div>
             </td>
             <td>
@@ -5323,7 +5403,7 @@ column-major layout. See the examples in
       <tbody>
           <tr class="doc-section-item">
 <td><code>Board</code></td>            <td>
-                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -5528,13 +5608,13 @@ column-major layout. See the examples in
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">from_moves</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="moves (src.bitbully.board.Board.from_moves(moves))" href="#src.bitbully.board.Board.from_moves(moves)">moves</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">from_moves</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="moves (src.bitbully.board.Board.from_moves(moves))" href="./#src.bitbully.board.Board.from_moves(moves)">moves</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Creates a board by replaying a sequence of moves from the empty position.</p>
-<p>This is a convenience constructor around <a class="autorefs autorefs-internal" title="            play" href="#src.bitbully.board.Board.play">Board.play</a>.
+<p>This is a convenience constructor around <a class="autorefs autorefs-internal" title="            play" href="./#src.bitbully.board.Board.play">Board.play</a>.
 It starts from an empty board and applies the given move sequence, assuming
 it is <strong>legal</strong> (no out-of-range columns, no moves in full columns, etc.).</p>
 
@@ -5587,7 +5667,7 @@ automatically between moves.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>Board</code></td>            <td>
-                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -5717,7 +5797,7 @@ after all moves have been applied.</p>
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_column_height</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="column (src.bitbully.board.Board.get_column_height(column))" href="#src.bitbully.board.Board.get_column_height(column)">column</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_column_height</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="column (src.bitbully.board.Board.get_column_height(column))" href="./#src.bitbully.board.Board.get_column_height(column)">column</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -6027,7 +6107,7 @@ on their next move, the <code>has_win()</code> method determines whether a winni
 condition already exists on the board.
 This method is typically used right after a move to verify whether the game
 has been won.</p>
-<p>See also: <a class="autorefs autorefs-internal" title="            can_win_next" href="#src.bitbully.board.Board.can_win_next"><code>Board.can_win_next</code></a>.</p>
+<p>See also: <a class="autorefs autorefs-internal" title="            can_win_next" href="./#src.bitbully.board.Board.can_win_next"><code>Board.can_win_next</code></a>.</p>
 
 
 <details class="example" open>
@@ -6078,35 +6158,35 @@ Expected output:
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <ul class="doc doc-backlink-list">
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.can_win_next"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;can_win_next</a>
+      <a href="./#src.bitbully.board.Board.can_win_next"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;can_win_next</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.is_game_over"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over</a>
+      <a href="./#src.bitbully.board.Board.is_game_over"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.is_legal_move"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_legal_move</a>
+      <a href="./#src.bitbully.board.Board.is_legal_move"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_legal_move</a>
   </span>
 
       </li>
       <li class="doc doc-backlink">
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.winner"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;winner</a>
+      <a href="./#src.bitbully.board.Board.winner"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;winner</a>
   </span>
 
       </li>
@@ -6245,7 +6325,7 @@ Expected output:
         <p>Checks whether the board has any empty cells left.</p>
 <p>A Connect Four board has 42 cells in total (7 columns x 6 rows).
 This method returns <code>True</code> if <strong>all</strong> cells are occupied, i.e.
-when  <a class="autorefs autorefs-internal" title="            moves_left" href="#src.bitbully.board.Board.moves_left">Board.moves_left</a> returns <code>0</code>.</p>
+when  <a class="autorefs autorefs-internal" title="            moves_left" href="./#src.bitbully.board.Board.moves_left">Board.moves_left</a> returns <code>0</code>.</p>
 
 
     <p><span class="doc-section-title">Returns:</span></p>
@@ -6303,15 +6383,15 @@ when  <a class="autorefs autorefs-internal" title="            moves_left" href=
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.is_game_over"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over</a>
+      <a href="./#src.bitbully.board.Board.is_game_over"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over</a>
   </span>
 
       </li>
@@ -6408,12 +6488,12 @@ when  <a class="autorefs autorefs-internal" title="            moves_left" href=
 <p>A game of Connect Four is considered <strong>over</strong> if:</p>
 <ul>
 <li>One of the players has a winning position
-  (see <a class="autorefs autorefs-internal" title="            has_win" href="#src.bitbully.board.Board.has_win">Board.has_win</a>), <strong>or</strong></li>
+  (see <a class="autorefs autorefs-internal" title="            has_win" href="./#src.bitbully.board.Board.has_win">Board.has_win</a>), <strong>or</strong></li>
 <li>The board is completely full and no further moves can be played
-  (see <a class="autorefs autorefs-internal" title="            is_full" href="#src.bitbully.board.Board.is_full">Board.is_full</a>).</li>
+  (see <a class="autorefs autorefs-internal" title="            is_full" href="./#src.bitbully.board.Board.is_full">Board.is_full</a>).</li>
 </ul>
 <p>This method does <strong>not</strong> indicate <em>who</em> won; for that, use
-<a class="autorefs autorefs-internal" title="            winner" href="#src.bitbully.board.Board.winner">Board.winner</a>.</p>
+<a class="autorefs autorefs-internal" title="            winner" href="./#src.bitbully.board.Board.winner">Board.winner</a>.</p>
 
 
     <p><span class="doc-section-title">Returns:</span></p>
@@ -6574,7 +6654,7 @@ when  <a class="autorefs autorefs-internal" title="            moves_left" href=
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_legal_move</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.is_legal_move(move))" href="#src.bitbully.board.Board.is_legal_move(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_legal_move</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.is_legal_move(move))" href="./#src.bitbully.board.Board.is_legal_move(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -6590,7 +6670,7 @@ leaving an immediate win to the opponent, nor does it stop being
 usable once a player has already won. It purely validates whether a
 token can be dropped into the given column according to the basic
 rules of Connect Four. You have to check for wins separately using
-<a class="autorefs autorefs-internal" title="            has_win" href="#src.bitbully.board.Board.has_win">Board.has_win</a>.</p>
+<a class="autorefs autorefs-internal" title="            has_win" href="./#src.bitbully.board.Board.has_win">Board.has_win</a>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6917,7 +6997,7 @@ Expected output:
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">legal_moves</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="non_losing (src.bitbully.board.Board.legal_moves(non_losing))" href="#src.bitbully.board.Board.legal_moves(non_losing)">non_losing</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="order_moves (src.bitbully.board.Board.legal_moves(order_moves))" href="#src.bitbully.board.Board.legal_moves(order_moves)">order_moves</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">legal_moves</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="non_losing (src.bitbully.board.Board.legal_moves(non_losing))" href="./#src.bitbully.board.Board.legal_moves(non_losing)">non_losing</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="order_moves (src.bitbully.board.Board.legal_moves(order_moves))" href="./#src.bitbully.board.Board.legal_moves(order_moves)">order_moves</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7139,7 +7219,7 @@ If <code>False</code>, all legal moves are returned.</p>
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">mirror</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">mirror</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7166,7 +7246,7 @@ arrangement of the tokens is mirrored. The original board remains unchanged;
       <tbody>
           <tr class="doc-section-item">
 <td><code>Board</code></td>            <td>
-                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -7510,15 +7590,15 @@ but implemented efficiently in the underlying C++ core.</p>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.is_full"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_full</a>
+      <a href="./#src.bitbully.board.Board.is_full"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_full</a>
   </span>
 
       </li>
@@ -7634,7 +7714,7 @@ but implemented efficiently in the underlying C++ core.</p>
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">play</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.play(move))" href="#src.bitbully.board.Board.play(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">play</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.play(move))" href="./#src.bitbully.board.Board.play(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -7769,15 +7849,15 @@ Expected output:
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.from_moves"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_moves</a>
+      <a href="./#src.bitbully.board.Board.from_moves"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_moves</a>
   </span>
 
       </li>
@@ -7975,7 +8055,7 @@ Expected output:
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">play_on_copy</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.play_on_copy(move))" href="#src.bitbully.board.Board.play_on_copy(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">play_on_copy</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="move (src.bitbully.board.Board.play_on_copy(move))" href="./#src.bitbully.board.Board.play_on_copy(move)">move</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8025,7 +8105,7 @@ Expected output:
       <tbody>
           <tr class="doc-section-item">
 <td><code>Board</code></td>            <td>
-                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></code>
+                  <code><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8176,7 +8256,7 @@ Expected output:
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">random_board</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="n_ply (src.bitbully.board.Board.random_board(n_ply))" href="#src.bitbully.board.Board.random_board(n_ply)">n_ply</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="forbid_direct_win (src.bitbully.board.Board.random_board(forbid_direct_win))" href="#src.bitbully.board.Board.random_board(forbid_direct_win)">forbid_direct_win</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">random_board</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="n_ply (src.bitbully.board.Board.random_board(n_ply))" href="./#src.bitbully.board.Board.random_board(n_ply)">n_ply</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="forbid_direct_win (src.bitbully.board.Board.random_board(forbid_direct_win))" href="./#src.bitbully.board.Board.random_board(forbid_direct_win)">forbid_direct_win</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8244,7 +8324,7 @@ Expected output:
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a>[<a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="#src.bitbully.board.Board">Board</a>, <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a>]]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a>[<a class="autorefs autorefs-internal" title="            Board (src.bitbully.board.Board)" href="./#src.bitbully.board.Board">Board</a>, <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a>]]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -8540,7 +8620,7 @@ and <code>moves</code> are the exact random moves performed.</p>
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">reset_board</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="board (src.bitbully.board.Board.reset_board(board))" href="#src.bitbully.board.Board.reset_board(board)">board</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">reset_board</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="board (src.bitbully.board.Board.reset_board(board))" href="./#src.bitbully.board.Board.reset_board(board)">board</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8663,7 +8743,7 @@ Expected output:
 <details class="example" open>
   <summary>Example</summary>
   <p>You can also set the board using other formats, such as a 2D array or a string.
-See the examples in the <a class="autorefs autorefs-internal" title="            Board" href="#src.bitbully.board.Board">Board</a> docstring for details.</p>
+See the examples in the <a class="autorefs autorefs-internal" title="            Board" href="./#src.bitbully.board.Board">Board</a> docstring for details.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="src.bitbully.board.Board.reset_board--__span-0-1"><a id="src.bitbully.board.Board.reset_board--__codelineno-0-1" name="src.bitbully.board.Board.reset_board--__codelineno-0-1" href="#src.bitbully.board.Board.reset_board--__codelineno-0-1"></a><span class="c1"># Briefly demonstrate the different input formats accepted by `reset_board()`.</span>
 </span><span id="src.bitbully.board.Board.reset_board--__span-0-2"><a id="src.bitbully.board.Board.reset_board--__codelineno-0-2" name="src.bitbully.board.Board.reset_board--__codelineno-0-2" href="#src.bitbully.board.Board.reset_board--__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">bitbully</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bb</span>
 </span><span id="src.bitbully.board.Board.reset_board--__span-0-3"><a id="src.bitbully.board.Board.reset_board--__codelineno-0-3" name="src.bitbully.board.Board.reset_board--__codelineno-0-3" href="#src.bitbully.board.Board.reset_board--__codelineno-0-3"></a>
@@ -9019,7 +9099,7 @@ See the examples in the <a class="autorefs autorefs-internal" title="           
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">to_array</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="column_major_layout (src.bitbully.board.Board.to_array(column_major_layout))" href="#src.bitbully.board.Board.to_array(column_major_layout)">column_major_layout</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">to_array</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="column_major_layout (src.bitbully.board.Board.to_array(column_major_layout))" href="./#src.bitbully.board.Board.to_array(column_major_layout)">column_major_layout</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -9613,15 +9693,15 @@ of relying on <code>print(board)</code> or <code>repr(board)</code>.</p>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.__str__"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__</a>
+      <a href="./#src.bitbully.board.Board.__str__"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;__str__</a>
   </span>
 
       </li>
@@ -10043,13 +10123,13 @@ prefer <code>__hash__()</code> since it provides a higher-quality hash distribut
 
         <p>Returns the winning player, if the game has been won.</p>
 <p>This helper interprets the current board under the assumption that
-<a class="autorefs autorefs-internal" title="            has_win" href="#src.bitbully.board.Board.has_win">Board.has_win</a> indicates <strong>the last move</strong> created a
+<a class="autorefs autorefs-internal" title="            has_win" href="./#src.bitbully.board.Board.has_win">Board.has_win</a> indicates <strong>the last move</strong> created a
 winning configuration. In that case, the winner is the <em>previous</em> player:</p>
 <ul>
 <li>If it is currently Player 1's turn, then Player 2 must have just won.</li>
 <li>If it is currently Player 2's turn, then Player 1 must have just won.</li>
 </ul>
-<p>If there is no winner (i.e. <a class="autorefs autorefs-internal" title="            has_win" href="#src.bitbully.board.Board.has_win">Board.has_win</a> is <code>False</code>),
+<p>If there is no winner (i.e. <a class="autorefs autorefs-internal" title="            has_win" href="./#src.bitbully.board.Board.has_win">Board.has_win</a> is <code>False</code>),
 this method returns <code>None</code>.</p>
 
 
@@ -10127,15 +10207,15 @@ The winning player, or <code>None</code> if there is no winner.</p>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
+      <a href="./#src.bitbully.board"><code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;board</a>
   </span>
 
             <span class="doc doc-backlink-crumb">
-      <a href="#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
+      <a href="./#src.bitbully.board.Board"><code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Board</a>
   </span>
 
             <span class="doc doc-backlink-crumb last">
-      <a href="#src.bitbully.board.Board.is_game_over"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over</a>
+      <a href="./#src.bitbully.board.Board.is_game_over"><code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;is_game_over</a>
   </span>
 
       </li>
@@ -10293,6 +10373,8 @@ The winning player, or <code>None</code> if there is no winner.</p>
 
 
 
+
+
                 
               </article>
             </div>
@@ -10311,8 +10393,8 @@ The winning player, or <code>None</code> if there is no winner.</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -10322,18 +10404,26 @@ The winning player, or <code>None</code> if there is no winner.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "content.code.select"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","content.code.select","navigation.instant","navigation.instant.progress","navigation.tracking","navigation.tabs","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>

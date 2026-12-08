@@ -1,7 +1,8 @@
 <map id="BitBully::Board::setBoard" name="BitBully::Board::setBoard">
-<area shape="rect" id="Node000001" title="Replace the current position with the one described by board." alt="" coords="237,32,420,60"/>
-<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="22,5,172,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,34,173,30,173,25,224,33"/>
-<area shape="rect" id="Node000003" href="$classBitBully_1_1Board.html#ab568cd8d26d7b86e6b9de74cad269e84" title="Row&#45;major variant of setBoard(const TBoardArray&amp;)." alt="" coords="5,57,189,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,58,189,64,189,58,224,57"/>
+<area shape="rect" id="Node000001" title="Replace the current position with the one described by board." alt="" coords="237,56,420,84"/>
+<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="22,29,172,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,58,173,54,173,49,224,57"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1Board.html#ab568cd8d26d7b86e6b9de74cad269e84" title="Row&#45;major variant of setBoard(const TBoardArray&amp;)." alt="" coords="5,81,189,109"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="219,82,189,88,189,82,224,81"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="135,15,123,10,97,8,73,10,60,15,56,20,62,29,57,29,51,20,56,11,72,5,97,3,124,5,140,14"/>
 </map>

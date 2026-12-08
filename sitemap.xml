@@ -1,3 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://markusthill.github.io/BitBully/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/bitbully_core/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/board/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/develop/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/getting_started/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/gui_c4/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/interface/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/solver/</loc>
+      </url>
+      <url>
+        <loc>https://markusthill.github.io/BitBully/user_guide/</loc>
+      </url>
 </urlset>

@@ -1,8 +1,9 @@
 <map id="BitBully::BitBully::scoreMove" name="BitBully::BitBully::scoreMove">
-<area shape="rect" id="Node000001" title="Evaluate the move that drops a stone in column." alt="" coords="382,5,512,50"/>
-<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,14,156,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="364,24,334,25,204,25,156,27,156,21,204,20,334,20,369,23"/>
-<area shape="rect" id="Node000003" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="204,35,334,79"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="369,41,335,49,334,44,364,41"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="185,45,156,42,156,37,191,44"/>
+<area shape="rect" id="Node000001" title="Evaluate the move that drops a stone in column." alt="" coords="382,21,512,66"/>
+<area shape="rect" id="Node000002" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,29,156,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="364,39,334,40,204,40,156,42,156,37,204,35,334,35,369,39"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="204,50,334,95"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="369,56,335,64,334,59,364,57"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="111,14,101,10,80,8,61,10,51,15,48,20,53,29,47,29,43,20,47,11,60,5,81,3,103,5,116,14"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="185,60,156,58,156,52,191,60"/>
 </map>

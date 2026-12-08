@@ -6,7 +6,7 @@
 <!-- Title: BitBully::OpeningBook::sign Pages: 1 -->
 <svg width="603pt" height="65pt"
  viewBox="0.00 0.00 603.00 65.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 60.5)">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 60.5)">
 <title>BitBully::OpeningBook::sign</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -66,9 +66,9 @@
 </g>
 </g>
 <!-- Node2&#45;&gt;Node4 -->
-<g id="edge4_Node000002_Node000004" class="edge">
+<g id="edge5_Node000002_Node000004" class="edge">
 <title>Node2&#45;&gt;Node4</title>
-<g id="a_edge4_Node000002_Node000004"><a xlink:title=" ">
+<g id="a_edge5_Node000002_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M297.62,-14.25C289.48,-14.05 281.32,-13.87 273.5,-13.75 218.06,-12.9 204.19,-12.84 148.75,-13.75 137.16,-13.94 124.76,-14.27 112.94,-14.63"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="297.46,-17.75 307.55,-14.52 297.65,-10.75 297.46,-17.75"/>
 </a>
@@ -80,6 +80,15 @@
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M137.31,-28.79C129.1,-27.55 120.83,-26.3 112.89,-25.11"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="136.53,-32.21 146.94,-30.24 137.57,-25.29 136.53,-32.21"/>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node4 -->
+<g id="edge4_Node000004_Node000004" class="edge">
+<title>Node4&#45;&gt;Node4</title>
+<g id="a_edge4_Node000004_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M83.61,-38.61C80,-42.45 70.92,-45.12 56.38,-45.12 29.78,-45.12 21.47,-36.18 31.44,-27.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="87.07,-38.09 81.62,-29 80.22,-39.51 87.07,-38.09"/>
 </a>
 </g>
 </g>

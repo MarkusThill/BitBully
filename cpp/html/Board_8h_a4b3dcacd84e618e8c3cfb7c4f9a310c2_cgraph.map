@@ -1,5 +1,7 @@
 <map id="bits_set" name="bits_set">
-<area shape="rect" id="Node000001" title="Decompose a bitboard into the indices of its set bits." alt="" coords="5,5,78,33"/>
-<area shape="rect" id="Node000002" href="$Board_8h.html#a7e77f1145f9bba1ec25679ad9a0e2f23" title="Count trailing zero bits of a 64&#45;bit integer." alt="" coords="126,5,197,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,17,113,19,107,20,78,22"/>
+<area shape="rect" id="Node000001" title="Decompose a bitboard into the indices of its set bits." alt="" coords="5,29,78,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="20,29,16,20,19,11,28,5,42,3,56,5,65,13,60,14,54,10,41,8,30,10,23,14,22,20,25,29"/>
+<area shape="rect" id="Node000002" href="$Board_8h.html#a7e77f1145f9bba1ec25679ad9a0e2f23" title="Count trailing zero bits of a 64&#45;bit integer." alt="" coords="126,29,197,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="78,41,113,43,107,44,78,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="140,28,136,20,139,11,148,5,161,3,176,5,185,14,180,13,174,10,161,8,150,10,143,14,142,20,144,30"/>
 </map>

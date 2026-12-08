@@ -3,29 +3,31 @@
 <area shape="rect" id="Node000002" href="$classBitBully_1_1OpeningBook.html#a8d285671ab0cbd1e0625ac219d8dbcf0" title="Translate a raw book value into the engine&#39;s score convention." alt="" coords="775,56,941,101"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1013,120,941,103,941,98,1018,120"/>
 <area shape="rect" id="Node000003" href="$classBitBully_1_1OpeningBook.html#ae1ebbea6e8f17a91990556d077c8d7a4" title="Retrieve the engine score for a position covered by the book." alt="" coords="560,5,727,50"/>
-<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="1055,114,1004,78,973,60,940,46,886,33,830,25,727,23,726,18,831,20,887,27,942,41,976,55,1007,74,1060,115"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="1055,114,1004,78,973,60,940,46,886,33,830,25,727,23,726,18,831,20,887,27,942,41,976,55,1007,74,1060,115"/>
 <area shape="rect" id="Node000004" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="5,200,156,228"/>
-<area shape="poly" id="edge19_Node000001_Node000004" title=" " alt="" coords="971,139,645,141,446,141,355,147,266,163,186,184,125,202,122,198,184,178,264,158,354,142,446,136,645,136,976,137"/>
+<area shape="poly" id="edge21_Node000001_Node000004" title=" " alt="" coords="971,139,645,141,446,141,355,147,266,163,186,184,125,202,122,198,184,178,264,158,354,142,446,136,645,136,976,137"/>
 <area shape="rect" id="Node000005" href="$classBitBully_1_1BitBully.html#ab560bedc498b3e70e5eddfef4a32b533" title="Negamax search with alpha&#45;beta pruning, transposition table and opening book consultation." alt="" coords="793,209,923,254"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="1038,158,915,211,914,206,1033,159"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="1038,158,915,211,914,206,1033,159"/>
 <area shape="rect" id="Node000010" href="$classBitBully_1_1BitBully.html#a9c73ca66a2a7660b5125cd3c36535002" title="Alternative driver based on a binary search of zero&#45;width windows." alt="" coords="578,296,709,341"/>
-<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="1066,163,1013,219,979,246,942,269,883,292,821,307,762,315,709,320,709,314,761,310,820,301,881,286,940,264,976,242,1010,215,1061,165"/>
+<area shape="poly" id="edge20_Node000001_Node000010" title=" " alt="" coords="1066,163,1013,219,979,246,942,269,883,292,821,307,762,315,710,320,709,314,761,310,820,301,881,286,940,264,976,242,1010,215,1061,165"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="757,55,727,50,727,45,762,55"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="757,78,620,81,460,87,310,100,250,110,205,122,172,139,141,160,97,202,93,198,138,156,169,134,203,117,249,105,310,95,460,82,620,76,762,77"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="542,17,467,17,380,22,290,39,246,53,205,71,165,100,133,136,108,172,91,201,86,199,103,170,128,133,162,96,202,67,244,48,288,34,379,17,467,12,547,15"/>
-<area shape="poly" id="edge17_Node000005_Node000004" title=" " alt="" coords="775,220,726,217,580,208,465,205,204,210,157,212,155,207,204,205,465,199,580,202,727,212,780,219"/>
-<area shape="poly" id="edge14_Node000005_Node000005" title=" " alt="" coords="891,194,880,190,858,188,838,190,826,195,821,201,822,210,817,207,815,199,822,190,837,185,858,183,881,185,896,194"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="757,78,620,81,460,87,310,100,250,110,205,122,172,139,141,160,97,202,93,198,138,156,169,134,203,117,249,105,310,95,460,82,620,76,762,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="542,18,467,17,380,22,290,39,246,53,205,71,165,100,133,136,108,172,91,201,86,199,103,170,128,133,162,96,202,67,244,48,288,34,379,17,467,12,547,15"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="111,186,101,181,80,179,61,181,51,186,48,191,53,199,48,200,43,192,47,182,60,176,81,174,103,176,116,184"/>
+<area shape="poly" id="edge19_Node000005_Node000004" title=" " alt="" coords="775,220,726,217,580,208,465,205,204,210,157,212,155,207,204,205,465,199,580,202,727,212,780,219"/>
+<area shape="poly" id="edge16_Node000005_Node000005" title=" " alt="" coords="891,194,880,190,858,188,838,190,826,195,821,201,822,210,817,207,815,199,822,190,837,185,858,183,881,185,896,194"/>
 <area shape="rect" id="Node000006" href="$classBitBully_1_1BitBully.html#a76cec6e90a0420017774f74dd489d251" title="Solve a position using the MTD(f) driver." alt="" coords="578,227,709,271"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="775,239,709,246,709,241,780,238"/>
-<area shape="poly" id="edge15_Node000005_Node000010" title=" " alt="" coords="789,260,702,298,700,293,784,261"/>
-<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="562,247,156,222,156,216,564,242"/>
-<area shape="rect" id="Node000007" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="420,276,474,304"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="560,267,475,287,474,282,566,265"/>
-<area shape="rect" id="Node000008" href="$classBitBully_1_1BitBully.html#a8c405dc66e7e933d1a46b43ddd2492a8" title="Evaluate the move that drops a stone in column." alt="" coords="382,328,512,373"/>
-<area shape="poly" id="edge10_Node000006_Node000008" title=" " alt="" coords="573,277,562,286,514,318,493,330,491,325,511,313,559,281,568,279"/>
-<area shape="poly" id="edge11_Node000008_Node000004" title=" " alt="" coords="368,324,120,231,121,226,372,320"/>
-<area shape="rect" id="Node000009" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="204,328,334,373"/>
-<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="363,351,335,353,334,348,369,350"/>
-<area shape="poly" id="edge13_Node000009_Node000004" title=" " alt="" coords="216,319,202,311,99,231,100,226,205,307,221,319"/>
-<area shape="poly" id="edge16_Node000010_Node000004" title=" " alt="" coords="598,348,557,372,513,388,426,410,354,423,320,424,284,419,246,407,202,387,179,372,157,353,123,308,99,264,86,231,87,226,103,261,127,305,161,349,182,368,205,383,247,402,285,413,320,418,353,418,424,405,512,382,555,367,593,350"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="775,239,709,246,709,241,780,238"/>
+<area shape="poly" id="edge17_Node000005_Node000010" title=" " alt="" coords="789,260,702,298,700,293,784,261"/>
+<area shape="poly" id="edge11_Node000006_Node000004" title=" " alt="" coords="562,247,156,222,156,216,564,242"/>
+<area shape="rect" id="Node000007" href="$src_2main_8cpp.html#aee608aedd5b0b58f2966c2ff15101925" title="Entry point of the benchmark binary." alt="" coords="420,300,474,328"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="566,275,475,308,474,303,561,276"/>
+<area shape="rect" id="Node000008" href="$classBitBully_1_1BitBully.html#a8c405dc66e7e933d1a46b43ddd2492a8" title="Evaluate the move that drops a stone in column." alt="" coords="382,352,512,397"/>
+<area shape="poly" id="edge12_Node000006_Node000008" title=" " alt="" coords="569,278,562,286,547,299,538,313,529,327,514,342,497,354,494,349,511,338,525,323,534,310,543,296,559,282,564,280"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="477,286,468,282,447,279,428,281,419,286,417,292,422,302,417,300,411,293,415,283,427,276,447,274,470,277,482,287"/>
+<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="378,347,114,231,115,226,382,343"/>
+<area shape="rect" id="Node000009" href="$classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044" title="Evaluate every column move from b." alt="" coords="204,340,334,385"/>
+<area shape="poly" id="edge14_Node000008_Node000009" title=" " alt="" coords="363,369,335,369,334,364,369,369"/>
+<area shape="poly" id="edge15_Node000009_Node000004" title=" " alt="" coords="220,330,202,318,98,231,99,226,205,314,226,330"/>
+<area shape="poly" id="edge18_Node000010_Node000004" title=" " alt="" coords="610,350,566,386,540,401,513,412,426,437,389,444,353,447,319,445,283,436,245,421,202,399,178,382,157,361,122,313,98,266,86,231,87,226,103,263,127,310,161,357,181,378,205,395,247,417,284,431,319,439,353,442,388,439,425,432,511,406,538,396,563,382,605,352"/>
 </map>

@@ -1,7 +1,10 @@
 <map id="BitBully::Board::hash" name="BitBully::Board::hash">
-<area shape="rect" id="Node000001" title="Splittable&#45;mix&#45;style hash for a 64&#45;bit integer." alt="" coords="282,32,438,60"/>
+<area shape="rect" id="Node000001" title="Splittable&#45;mix&#45;style hash for a 64&#45;bit integer." alt="" coords="282,57,438,85"/>
 <area shape="rect" id="Node000002" href="$classBitBully_1_1TranspositionTable.html#a8fa5ea26f9517402b084d8f604245a73" title="Get the slot associated with b." alt="" coords="5,5,234,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="264,36,234,35,234,29,269,35"/>
-<area shape="rect" id="Node000003" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="44,57,195,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,56,195,66,195,61,269,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="275,55,187,36,187,31,280,52"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1Board.html#aa8fc65795d846bad582bdc26e2ad8768" title="64&#45;bit hash of the position derived from uid()." alt="" coords="41,57,198,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="263,72,198,74,198,69,269,70"/>
+<area shape="rect" id="Node000004" href="$bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2" title="Define the bitbully_core extension module." alt="" coords="44,133,195,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="301,91,167,135,165,130,296,90"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="159,118,146,114,119,112,94,114,81,119,77,124,83,133,78,132,72,124,77,115,93,109,120,107,148,109,164,118"/>
 </map>
