@@ -593,10 +593,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-create-and-activate-a-virtual-environment-recommended" class="md-nav__link">
+  <a href="#2-install-uv" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Create and activate a virtual environment (recommended)
+        2. Install uv
       </span>
     </span>
   </a>
@@ -611,6 +611,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. Install development dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changing dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -637,10 +654,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-building-wheels-locally-optional" class="md-nav__link">
+  <a href="#6-building-the-package-locally-optional" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. Building wheels locally (optional)
+        6. Building the package locally (optional)
       </span>
     </span>
   </a>
@@ -721,10 +738,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-create-and-activate-a-virtual-environment-recommended" class="md-nav__link">
+  <a href="#2-install-uv" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Create and activate a virtual environment (recommended)
+        2. Install uv
       </span>
     </span>
   </a>
@@ -739,6 +756,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. Install development dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changing dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -765,10 +799,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-building-wheels-locally-optional" class="md-nav__link">
+  <a href="#6-building-the-package-locally-optional" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        6. Building wheels locally (optional)
+        6. Building the package locally (optional)
       </span>
     </span>
   </a>
@@ -802,21 +836,48 @@
 If you already cloned earlier without them, run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--remote<span class="w"> </span>--merge
 </span></code></pre></div>
-<h2 id="2-create-and-activate-a-virtual-environment-recommended">2. Create and activate a virtual environment (recommended)</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">      </span><span class="c1"># Linux/Mac</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># or</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>.<span class="se">\.</span>venv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate<span class="w">       </span><span class="c1"># Windows</span>
+<h2 id="2-install-uv">2. Install uv</h2>
+<p>The project uses <a href="https://docs.astral.sh/uv/">uv</a> to manage the development
+environment. On Linux and macOS:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 </span></code></pre></div>
+<p>See the <a href="https://docs.astral.sh/uv/getting-started/installation/">installation guide</a>
+for Windows and other options.</p>
 <h2 id="3-install-development-dependencies">3. Install development dependencies</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="c1"># the Python version used in CI</span>
 </span></code></pre></div>
-<p>This installs BitBully in editable mode plus all development tooling
-(Ruff, ty, pytest, coverage, Commitizen, and prek).</p>
+<p>Later, a plain <code>uv sync</code> is enough to update the environment.</p>
+<p>This creates <code>.venv</code>, builds the C++ extension, and installs BitBully in
+editable mode plus the development tools (Ruff, ty, pytest, coverage,
+Commitizen, prek, and Zensical) in the versions recorded in <code>uv.lock</code>. A C++
+compiler and CMake are required. The development tools need Python 3.11 or
+newer, although BitBully itself supports 3.10.</p>
+<p>Prefix commands with <code>uv run</code> to run them in this environment. You can also
+activate it with <code>source .venv/bin/activate</code> (Windows: <code>.\.venv\Scripts\activate</code>)
+and leave the prefix out.</p>
+<p><code>uv run</code> and <code>uv sync</code> rebuild the extension when the C++ sources, the main
+CMake files, <code>setup.py</code>, or <code>pyproject.toml</code> have changed. To force a rebuild:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--reinstall-package<span class="w"> </span>bitbully
+</span></code></pre></div>
+<p>To also install the optional GUI dependencies, use <code>uv sync --extra gui</code>.</p>
+<p>If uv warns that it failed to hardlink files, its cache and the project are on
+different filesystems, which is common in Codespaces and containers. The
+installation still works. Set <code>UV_LINK_MODE=copy</code> to hide the warning.</p>
+<p>If you have an older <code>venv/</code> created with pip, deactivate it first. Delete it
+only after reinstalling the Git hooks in the next step, because the old hooks
+may still point to it.</p>
+<h3 id="changing-dependencies">Changing dependencies</h3>
+<p>Development dependencies are listed under <code>[dependency-groups]</code> in
+<code>pyproject.toml</code>. Commit <code>uv.lock</code> together with every dependency change; CI
+fails if the two do not match.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>&lt;package&gt;<span class="w">               </span><span class="c1"># add a development dependency</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>uv<span class="w"> </span>lock<span class="w"> </span>--upgrade-package<span class="w"> </span>&lt;package&gt;<span class="w">  </span><span class="c1"># update one locked package</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>uv<span class="w"> </span>lock<span class="w"> </span>--upgrade<span class="w">                    </span><span class="c1"># update all locked packages</span>
+</span></code></pre></div>
 <h2 id="4-install-git-hooks-prek">4. Install Git hooks (prek)</h2>
 <p>Prek uses the existing <code>.pre-commit-config.yaml</code>; no configuration conversion
-is needed.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+is needed. The type-check hook calls <code>uv</code>, so <code>uv</code> must be on your <code>PATH</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
 </span></code></pre></div>
 <p>This activates:</p>
 <ul>
@@ -824,43 +885,62 @@ is needed.</p>
 <li><strong>commit-msg</strong>: Commitizen / conventional commit message validation</li>
 <li><strong>pre-push</strong>: Commitizen branch and commit checks before pushing</li>
 </ul>
-<p>To run all hooks manually:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>prek<span class="w"> </span>run<span class="w"> </span>--all-files
+<p>To run all hooks manually, as CI does:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>run<span class="w"> </span>--all-files
 </span></code></pre></div>
 <p>To run the type checker directly:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ty<span class="w"> </span>check<span class="w"> </span>src/bitbully
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>run<span class="w"> </span>ty<span class="w"> </span>check<span class="w"> </span>src/bitbully
 </span></code></pre></div>
 <h2 id="5-running-tests">5. Running tests</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv
 </span></code></pre></div>
-<h2 id="6-building-wheels-locally-optional">6. Building wheels locally (optional)</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>-m<span class="w"> </span>build
+<p>To test with another Python version without changing <code>.venv</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.10<span class="w"> </span>--no-dev<span class="w"> </span>--group<span class="w"> </span><span class="nb">test</span><span class="w"> </span>pytest<span class="w"> </span>tests/
+</span></code></pre></div>
+<h2 id="6-building-the-package-locally-optional">6. Building the package locally (optional)</h2>
+<p>Build the source distribution and a wheel for one Python version:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>dist/<span class="w"> </span><span class="c1"># remove old builds</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>uv<span class="w"> </span>build<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12
+</span></code></pre></div>
+<p>Run the tests against the built wheel instead of the source folder. This also
+catches files that are missing from the package:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--with<span class="w"> </span>dist/*.whl<span class="w"> </span>--with<span class="w"> </span>pytest<span class="w"> </span>pytest<span class="w"> </span>tests/
+</span></code></pre></div>
+<p>Build and test a single release-style Linux wheel with cibuildwheel, which
+requires Docker:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>uv<span class="w"> </span>run<span class="w"> </span>cibuildwheel<span class="w"> </span>--only<span class="w"> </span>cp312-manylinux_x86_64<span class="w"> </span>--output-dir<span class="w"> </span>dist
+</span></code></pre></div>
+<p>Without <code>--only</code>, cibuildwheel builds all configured wheels for the current
+platform. This takes a while, and the wheel workflow does it for every pull
+request.</p>
+<p>Check the package metadata and the README rendering:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>uvx<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*
 </span></code></pre></div>
 <h1 id="testing-and-ci">Testing and CI</h1>
 <h2 id="running-tests">Running Tests</h2>
 <p>Run unit tests using <code>pytest</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pytest<span class="w"> </span>tests/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/
 </span></code></pre></div>
 <p>For more detailed output:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-v<span class="w">          </span><span class="c1"># verbose: show each test</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv<span class="w">         </span><span class="c1"># very verbose: show full node IDs</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-v<span class="w">          </span><span class="c1"># verbose: show each test</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv<span class="w">         </span><span class="c1"># very verbose: show full node IDs</span>
 </span></code></pre></div>
 <p>Run only tests matching a pattern:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># A boolean expression that selects tests:</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1">#   - containing the substring board</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1">#   - but not containing the substring slow</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">"board and not slow"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># A boolean expression that selects tests:</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1">#   - containing the substring board</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1">#   - but not containing the substring slow</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">"board and not slow"</span>
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pytest<span class="w"> </span>tests/test_opening_book_core.py
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_opening_book_core.py
 </span></code></pre></div>
 <p>Run a specific test case:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pytest<span class="w"> </span>tests/test_board_core_basic.py::test_can_win_1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_board_core_basic.py::test_can_win_1
 </span></code></pre></div>
 <p>Stop after the first failure:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-x
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-x
 </span></code></pre></div>
 <p>Run with coverage (requires <code>pytest-cov</code>):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>bitbully<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>bitbully<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
 </span></code></pre></div>
 <h2 id="github-actions">GitHub Actions</h2>
 <p>This project uses GitHub Actions to build and test the library. The wheel
@@ -869,6 +949,8 @@ macOS, and Windows. It also builds a source distribution.</p>
 <p>Pull-request and manually dispatched runs do not publish packages. Pushing a
 version tag starting with <code>v</code> starts the release workflow, which publishes
 stable releases to PyPI and prereleases to TestPyPI.</p>
+<p>A separate workflow runs the prek hooks, including Ruff and ty, on pull requests
+and on pushes to <code>master</code>.</p>
 <p>The workflows are found under <code>.github/workflows/</code>. Documentation pull requests
 build Doxygen and the Zensical site without deploying it. Stable version tags
 build and deploy the documentation.</p>
@@ -878,19 +960,19 @@ build and deploy the documentation.</p>
 <ol>
 <li>Fork the repository.</li>
 <li>Create a new branch for your changes:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-name
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>feature-name
 </span></code></pre></div></li>
-<li>Install <code>dev</code> dependencies:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev<span class="o">]</span>
+<li><a href="#2-install-uv">Install uv</a>, then the development dependencies:
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>uv<span class="w"> </span>sync
 </span></code></pre></div></li>
 <li>Install prek hooks:
-   <div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+   <div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>uv run prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 </span></code></pre></div></li>
 <li>Commit your changes:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: Add feature or fix description"</span>
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: Add feature or fix description"</span>
 </span></code></pre></div></li>
 <li>Push to your branch:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-name
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-name
 </span></code></pre></div></li>
 <li>Open a pull request.</li>
 </ol>
@@ -898,32 +980,31 @@ build and deploy the documentation.</p>
 <h1 id="development">Development</h1>
 <h2 id="usual-push-procedure">Usual Push Procedure</h2>
 <p>If possible, also try the build on a windows-native machine since there are some subtle differences in the build process:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span><span class="c1"># ensure that tests run through</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>mv<span class="w"> </span>dist/<span class="w"> </span>dist.old<span class="w"> </span><span class="c1"># if applicable</span>
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span><span class="c1"># local build should pass</span>
-</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># now build for the other specified platforms</span>
-</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span><span class="c1"># Check package metadata in dist folder</span>
-</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># Check package metadata in dist folder (strict)</span>
-</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
-</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>prek<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
-</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
-</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
-</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>cz<span class="w"> </span>bump
-</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
-</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="c1"># build will now be performed on GitHub Runners</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>uv<span class="w"> </span>sync
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span><span class="c1"># ensure that tests run through</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>rm<span class="w"> </span>-rf<span class="w"> </span>dist/<span class="w"> </span><span class="c1"># remove old builds</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>uv<span class="w"> </span>build<span class="w"> </span><span class="c1"># local build should pass</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>uv<span class="w"> </span>run<span class="w"> </span>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># now build for the other specified platforms</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>uvx<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*<span class="w"> </span><span class="c1"># optional: check package metadata and README rendering</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="c1"># build will now be performed on GitHub Runners</span>
 </span></code></pre></div>
 <h2 id="merging-and-releasing">Merging and Releasing</h2>
-<p>Merging a pull request does not start the wheel workflow. The workflow in
-<code>.github/workflows/wheels.yml</code> runs when a version tag starting with <code>v</code> is
-pushed. After the pull request has been reviewed and its required checks pass:</p>
+<p>Merging a pull request does not publish a release. The workflow in
+<code>.github/workflows/wheels.yml</code> publishes only when a version tag starting with
+<code>v</code> is pushed. After the pull request has been reviewed and its required checks pass:</p>
 <ol>
 <li>Merge the pull request into <code>master</code> using GitHub or <code>gh pr merge</code>.</li>
 <li>Update the local branch and make sure it is clean:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git<span class="w"> </span>switch<span class="w"> </span>master
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>master
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>git<span class="w"> </span>switch<span class="w"> </span>master
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>master
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>git<span class="w"> </span>status<span class="w"> </span>--short
 </span></code></pre></div>
 <ol>
 <li>Preview the version bump, then apply it. Commitizen selects the bump from
@@ -931,50 +1012,49 @@ pushed. After the pull request has been reviewed and its required checks pass:</
    an explicit option such as <code>--increment minor</code> only when that is the
    intended release level.</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cz<span class="w"> </span>bump
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump
 </span></code></pre></div>
-<p><code>cz bump</code> updates the configured version files, creates a release commit,
+<p><code>cz bump</code> updates the configured version files and <code>uv.lock</code>, creates a release commit,
    and adds the corresponding <code>v...</code> tag. Check the resulting commit and tag
    before publishing them:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>git<span class="w"> </span>status<span class="w"> </span>--short
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD
 </span></code></pre></div>
 <ol>
 <li>Push the release commit and its tag together. This pushes the exact tag
    attached to <code>HEAD</code> and avoids publishing only one of them:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
 </span></code></pre></div>
 <ol>
 <li>Confirm that the workflow started and watch its result:</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="o">=</span>wheels.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>gh<span class="w"> </span>run<span class="w"> </span>watch<span class="w"> </span>&lt;run-id&gt;<span class="w"> </span>--exit-status
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>--workflow<span class="o">=</span>wheels.yml<span class="w"> </span>--limit<span class="w"> </span><span class="m">5</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>gh<span class="w"> </span>run<span class="w"> </span>watch<span class="w"> </span>&lt;run-id&gt;<span class="w"> </span>--exit-status
 </span></code></pre></div>
 <p>Stable <code>v...</code> tags build wheels for the configured platforms and an sdist,
-   then publish to PyPI after the jobs succeed. Prerelease tags (for example
-   <code>v1.2.3rc1</code>) publish to TestPyPI. GitHub may require approval for the
-   <code>pypi</code> environment before publishing can proceed.</p>
+   then publish to PyPI after the jobs succeed. Prerelease tags publish to
+   TestPyPI. They must contain a hyphen, for example <code>v1.2.3-rc0</code>: the workflow
+   treats a tag without one, such as <code>v1.2.3rc0</code>, as a stable release.</p>
 <p>In case you run into an error during <code>cibuildwheel</code>, like</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>CMake Error: The current CMakeCache.txt directory /project/build/temp.linux-x86_64-cpython-312/CMakeCache.txt is different than the directory /workspaces/BitBully/build/temp.linux-x86_64-cpython-312 where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>CMake Error: The source "/project/CMakeLists.txt" does not match the source "/workspaces/BitBully/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>CMake Error: The current CMakeCache.txt directory /project/build/temp.linux-x86_64-cpython-312/CMakeCache.txt is different than the directory /workspaces/BitBully/build/temp.linux-x86_64-cpython-312 where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>CMake Error: The source "/project/CMakeLists.txt" does not match the source "/workspaces/BitBully/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
 </span></code></pre></div>
 <p>it might help to clean up old builds:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>build/<span class="w"> </span>dist/<span class="w"> </span>src/bitbully/*.so<span class="w"> </span>src/bitbully/assets/*.so
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>build/<span class="w"> </span>dist/<span class="w"> </span>src/bitbully/*.so<span class="w"> </span>src/bitbully/assets/*.so
 </span></code></pre></div>
 <p>You can also build pre-release versions like this.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>alpha<span class="w">   </span><span class="c1"># Creates 1.2.3a0 if current is 1.2.3</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>beta
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc<span class="w"> </span>--increment<span class="w"> </span>minor<span class="w"> </span><span class="c1"># To bump the minor version and start a pre-release</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>alpha<span class="w">   </span><span class="c1"># Creates a tag such as v1.2.4-a0</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>beta
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc<span class="w"> </span>--increment<span class="w"> </span>minor<span class="w"> </span><span class="c1"># To bump the minor version and start a pre-release</span>
 </span></code></pre></div>
 <p>In this case, after pushing to the repository, only a small build for Python 3.15 (Linux and Windows) is performed and the resulting wheels are pushed to Test-PyPI instead of the real PyPi.</p>
 <h3 id="generating-python-type-stubs-for-pybind11-modules">Generating Python Type Stubs for Pybind11 Modules</h3>
 <p>To enable type checking for Pybind11 compiled modules, you can generate a <strong><code>.pyi</code> stub file</strong> using <code>pybind11-stubgen</code>. For example:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pybind11-stubgen&gt;=3.0.0"</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>pybind11-stubgen<span class="w"> </span>bitbully.bitbully_core<span class="w"> </span>-o<span class="w"> </span>src/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span><span class="s2">"pybind11-stubgen&gt;=3.0.0"</span><span class="w"> </span>pybind11-stubgen<span class="w"> </span>bitbully.bitbully_core<span class="w"> </span>-o<span class="w"> </span>src/
 </span></code></pre></div>
 <p><code>pybind11-stubgen</code> 3.0.0 and newer emit fixed-size shape metadata without an
 import from the stub-generator package. The checked-in stub widens the
@@ -987,45 +1067,42 @@ hints for type checkers such as <code>ty</code>.</p>
 gcc 13.1.0</p>
 <h3 id="configure-gov-13-to-match-g-13gcc-13">Configure gov-13 to match g++-13/gcc-13</h3>
 <p>The version of gcov has to match our compiler version, in order to be able to produce coverage reports:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-11<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="c1"># for compiler version 11</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-13<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="c1"># for compiler version 13 (as we have here)</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>gcov
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-11<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="c1"># for compiler version 11</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/gcov<span class="w"> </span>gcov<span class="w"> </span>/usr/bin/gcov-13<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="c1"># for compiler version 13 (as we have here)</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>gcov
 </span></code></pre></div>
 <h1 id="development-debian-based-systems">Development (Debian-based Systems)</h1>
 <h2 id="install-python-3">Install Python 3</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11-venv
+<p>uv uses a suitable installed Python or downloads one, so this step is optional.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11
 </span></code></pre></div>
 <p>Configure alternatives, if you have other versions of python installed:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
-</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python
-</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>
-</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python3
-</span></code></pre></div>
-<h2 id="install-activate-virtualenv">Install &amp; Activate virtualenv</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="nb">source</span><span class="w"> </span>venv/bin/activate
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>
+</span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python
+</span><span id="__span-39-7"><a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>
+</span><span id="__span-39-8"><a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python3
 </span></code></pre></div>
 <h2 id="install-dependencies">Install Dependencies</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev,ci<span class="o">]</span>
+<p><a href="#2-install-uv">Install uv</a>, then run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>uv<span class="w"> </span>sync
 </span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>install<span class="w"> </span>--hook-type<span class="w"> </span>pre-commit<span class="w"> </span>--hook-type<span class="w"> </span>commit-msg<span class="w"> </span>--hook-type<span class="w"> </span>pre-push
 </span></code></pre></div>
 <p>You can run the hooks manually with:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>prek<span class="w"> </span>run
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>uv<span class="w"> </span>run<span class="w"> </span>prek<span class="w"> </span>run
 </span></code></pre></div>
 <h2 id="commitizen">Commitizen</h2>
 <h3 id="bump-version">Bump Version</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run<span class="w"> </span><span class="c1"># first perform a dry run</span>
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>cz<span class="w"> </span>bump
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>tag<span class="w"> </span>x.x.x
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run<span class="w"> </span><span class="c1"># first perform a dry run</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>uv<span class="w"> </span>run<span class="w"> </span>cz<span class="w"> </span>bump
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>tag<span class="w"> </span>x.x.x
 </span></code></pre></div>
 <h3 id="push-commit-and-tag-atomically">Push commit and tag atomically</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>v0.0.14
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>v0.0.14
 </span></code></pre></div>
 <h3 id="commit-types">Commit types</h3>
 <table>
@@ -1107,69 +1184,33 @@ gcc 13.1.0</p>
 </tbody>
 </table>
 <h1 id="publish-to-pypi">Publish to PyPI</h1>
-<ol>
-<li>
-<p>Create a PyPi Test Account</p>
-</li>
-<li>
-<p>Log in to Test <a href="https://test.pypi.org/account/login/">PyPI</a> or create a new account.</p>
-</li>
-<li>Navigate to "Account Settings" → "API Tokens".</li>
-<li>
-<p>Generate a new API token if needed.</p>
-</li>
-<li>
-<p>Create a PyPI Account:</p>
-</li>
-<li>
-<p>Sign up on <a href="https://pypi.org/account/register/">PyPI</a>.</p>
-</li>
-<li>Set up 2FA (Two-Factor Authentication) for enhanced security.</li>
-<li>Install Required Tools: Ensure you have build and twine installed for building and publishing:</li>
-</ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>pip<span class="w"> </span>install<span class="w"> </span>build<span class="w"> </span>twine
+<p>Releases are published by GitHub Actions, as described in
+<a href="#merging-and-releasing">Merging and Releasing</a>. The workflow uses
+<a href="https://docs.pypi.org/trusted-publishers/">trusted publishing</a>, so no API token
+or <code>~/.pypirc</code> file is needed.</p>
+<h2 id="test-a-published-version">Test a Published Version</h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--with<span class="w"> </span><span class="nv">bitbully</span><span class="o">==</span>x.x.x<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully; print(bitbully.__version__)"</span>
 </span></code></pre></div>
-<ol>
-<li>Update your <code>~/.pypirc File</code>:</li>
-</ol>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">distutils</span><span class="w"> </span><span class="p p-Indicator">]</span>
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">index-servers =</span>
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">pypi</span>
-</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">testpypi</span>
-</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>
-</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">[ testpypi ]</span>
-</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">repository = https://test.pypi.org/legacy/</span>
-</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">username = __token__</span>
-</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">password = &lt;your_api_token&gt;</span>
-</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>
-</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">[ pypi ]</span>
-</span><span id="__span-41-12"><a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">repository = https://upload.pypi.org/legacy/</span>
-</span><span id="__span-41-13"><a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">username = __token__</span>
-</span><span id="__span-41-14"><a id="__codelineno-41-14" name="__codelineno-41-14" href="#__codelineno-41-14"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">password = &lt;your_api_token&gt;</span>
+<p>For a prerelease on TestPyPI (the index strategy lets uv take newer dependency
+versions from PyPI):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--index<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">  </span>--index-strategy<span class="w"> </span>unsafe-best-match<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">  </span>--with<span class="w"> </span><span class="nv">bitbully</span><span class="o">==</span>x.x.xrc0<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully; print(bitbully.__version__)"</span>
 </span></code></pre></div>
-<h2 id="build-the-package">Build the Package</h2>
-<h3 id="check-the-readme">Check the Readme</h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>pip install readme_renderer[md]
-</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>python -m readme_renderer README.md
-</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>python -m build
+<h2 id="publish-manually-fallback">Publish Manually (Fallback)</h2>
+<p>Use this only if the workflow is unavailable. Create an API token in the
+account settings of <a href="https://test.pypi.org/">TestPyPI</a> or
+<a href="https://pypi.org/">PyPI</a>. <code>uv publish</code> does not read <code>~/.pypirc</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>dist/
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>uv<span class="w"> </span>build<span class="w"> </span>--sdist
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>uv<span class="w"> </span>run<span class="w"> </span>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># PyPI rejects plain linux_x86_64 wheels from `uv build`</span>
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a>uvx<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*
+</span><span id="__span-47-5"><a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a>
+</span><span id="__span-47-6"><a id="__codelineno-47-6" name="__codelineno-47-6" href="#__codelineno-47-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">UV_PUBLISH_TOKEN</span><span class="o">=</span>&lt;your_api_token&gt;
+</span><span id="__span-47-7"><a id="__codelineno-47-7" name="__codelineno-47-7" href="#__codelineno-47-7"></a>uv<span class="w"> </span>publish<span class="w"> </span>--publish-url<span class="w"> </span>https://test.pypi.org/legacy/<span class="w"> </span><span class="c1"># TestPyPI</span>
+</span><span id="__span-47-8"><a id="__codelineno-47-8" name="__codelineno-47-8" href="#__codelineno-47-8"></a>uv<span class="w"> </span>publish<span class="w"> </span><span class="c1"># PyPI</span>
 </span></code></pre></div>
-<h3 id="build">Build</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="nb">cd</span><span class="w"> </span>/path/to/project
-</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>python<span class="w"> </span>-m<span class="w"> </span>build
-</span></code></pre></div>
-<h3 id="upload-to-test-pypi">Upload to Test PyPI</h3>
-<p>Upload to Test pypi first:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>twine<span class="w"> </span>upload<span class="w"> </span>--repository<span class="w"> </span>testpypi<span class="w"> </span>dist/*
-</span></code></pre></div>
-<p>Test installation:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span>bitbully
-</span></code></pre></div>
-<h3 id="publish-to-pypi_1">Publish to PyPI</h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>twine upload dist/*
-</span></code></pre></div>
-<p>Test installation from PyPI:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>pip<span class="w"> </span>install<span class="w"> </span>bitbully
-</span></code></pre></div>
+<p>TestPyPI and PyPI need separate tokens.</p>
 <h2 id="compile-libs-using-cmake">Compile Libs using CMake</h2>
 <p>CMake 3.16 or newer is required, including by the GoogleTest submodule.</p>
 <h3 id="compile-and-run-google-tests">Compile and run Google Tests</h3>
@@ -1240,12 +1281,12 @@ gcc 13.1.0</p>
 </ol>
 <h3 id="formatting-and-linting"><strong>Formatting and Linting</strong></h3>
 <ol>
-<li><code>ruff format &lt;file&gt;</code> – Format Python code using Ruff.</li>
-<li><code>ruff format .</code> – Format all files using Ruff</li>
-<li><code>ruff check --fix</code> – Run Ruff checks and apply automatic fixes</li>
-<li><code>ruff check --unsafe-fixes --fix</code> – Run Ruff checks with unsafe fixes</li>
-<li><code>ruff format notebooks/*</code> – Format Jupyter notebook files</li>
-<li><code>ruff clean</code> – Clean Ruff cache and temporary files</li>
+<li><code>uv run ruff format &lt;file&gt;</code> – Format Python code using Ruff.</li>
+<li><code>uv run ruff format .</code> – Format all files using Ruff</li>
+<li><code>uv run ruff check --fix</code> – Run Ruff checks and apply automatic fixes</li>
+<li><code>uv run ruff check --unsafe-fixes --fix</code> – Run Ruff checks with unsafe fixes</li>
+<li><code>uv run ruff format notebooks/*</code> – Format Jupyter notebook files</li>
+<li><code>uv run ruff clean</code> – Clean Ruff cache and temporary files</li>
 <li><code>clang-format &lt;file&gt;</code> – Format C++ code using Clang-Format.</li>
 </ol>
 <h3 id="cmake-commands"><strong>CMake Commands</strong></h3>
@@ -1261,56 +1302,55 @@ gcc 13.1.0</p>
 <h3 id="python-environment-management"><strong>Python Environment Management</strong></h3>
 <ol>
 <li><code>python3 --version</code> – Check Python version.</li>
-<li><code>python3 -m venv &lt;name&gt;</code> – Create a virtual environment.</li>
-<li><code>source &lt;venv&gt;/bin/activate</code> – Activate a virtual environment.</li>
+<li><code>uv sync</code> – Create or update <code>.venv</code> from <code>uv.lock</code>.</li>
+<li><code>uv run &lt;command&gt;</code> – Run a command in the project environment.</li>
+<li><code>source .venv/bin/activate</code> – Activate the virtual environment.</li>
 <li><code>deactivate</code> – Deactivate the virtual environment.</li>
 </ol>
 <h3 id="dependency-and-package-management"><strong>Dependency and Package Management</strong></h3>
 <ol>
-<li><code>pip install &lt;package&gt;</code> – Install a Python package.</li>
-<li><code>pip install -e .</code> – Install the package in editable mode.</li>
-<li><code>pip uninstall &lt;package&gt;</code> – Uninstall a Python package.</li>
-<li><code>pip freeze</code> – List installed packages.</li>
+<li><code>uv add &lt;package&gt;</code> – Add a runtime dependency.</li>
+<li><code>uv add --dev &lt;package&gt;</code> – Add a development dependency.</li>
+<li><code>uv remove --dev &lt;package&gt;</code> – Remove a development dependency.</li>
+<li><code>uv lock --upgrade</code> – Update all locked packages.</li>
+<li><code>uv tree</code> – Show the dependency tree.</li>
+<li><code>uv pip list</code> – List installed packages.</li>
+<li><code>uv run --isolated --no-project --with /path/to/&lt;package.whl&gt; python</code> – Try a locally built wheel.</li>
 <li><code>gem install &lt;gem&gt;</code> – Install a Ruby gem.</li>
 <li><code>bundle install</code> – Install Ruby gem dependencies.</li>
-<li><code>pip install /path/to/&lt;package.whl&gt;</code> – Install a locally built wheel.</li>
-<li><code>pip uninstall &lt;package&gt;</code> – Uninstall a Python package.</li>
 </ol>
 <h3 id="building-and-publishing-python-packages"><strong>Building and Publishing Python Packages</strong></h3>
 <ol>
-<li><code>python -m build</code> – Build a Python package.</li>
-<li><code>twine upload dist/*</code> – Upload the package to PyPI.</li>
-<li><code>twine check dist/*</code> – Check package metadata in dist folder</li>
-<li><code>twine check dist/* --strict</code> – Strictly check package metadata in dist fol</li>
-<li><code>python -m build --wheel</code> – Build only the wheel package.</li>
-<li><code>python -m build --sdist</code> – Build only the source distribution.</li>
-<li><code>python -m build --platform-tag</code> – Add a specific platform tag to the build.</li>
+<li><code>uv build</code> – Build the source distribution and a wheel.</li>
+<li><code>uv build --wheel</code> – Build only the wheel package.</li>
+<li><code>uv build --sdist</code> – Build only the source distribution.</li>
+<li><code>uvx twine check --strict dist/*</code> – Check package metadata and README rendering.</li>
 </ol>
 <h3 id="cibuildwheel"><strong>CIBuildWheel</strong></h3>
 <ol>
-<li><code>cibuildwheel --output-dir &lt;dir&gt;</code> – Build Python wheels for multiple platforms.</li>
-<li><code>cibuildwheel --output-dir &lt;dir&gt; --verbose</code> – Build wheels with detailed output.</li>
-<li><code>cibuildwheel --output-dir &lt;dir&gt; --platform &lt;platform&gt;</code> – Specify a platform for the build (e.g., <code>linux</code>, <code>macos</code>,
+<li><code>uv run cibuildwheel --output-dir &lt;dir&gt;</code> – Build Python wheels for multiple platforms.</li>
+<li><code>uv run cibuildwheel --output-dir &lt;dir&gt; --verbose</code> – Build wheels with detailed output.</li>
+<li><code>uv run cibuildwheel --output-dir &lt;dir&gt; --platform &lt;platform&gt;</code> – Specify a platform for the build (e.g., <code>linux</code>, <code>macos</code>,
    or <code>windows</code>). However, usually, defined in the <code>pyproject.toml</code>.</li>
 </ol>
 <h3 id="prek-commands"><strong>Prek Commands</strong></h3>
 <ol>
-<li><code>prek install --hook-type &lt;type&gt;</code> – Install a Git hook (e.g., <code>commit-msg</code>, <code>pre-push</code>).</li>
-<li><code>prek update</code> – Update hook repository revisions in <code>.pre-commit-config.yaml</code>.</li>
-<li><code>prek run --all-files</code> – Run hooks on all tracked files.</li>
+<li><code>uv run prek install --hook-type &lt;type&gt;</code> – Install a Git hook (e.g., <code>commit-msg</code>, <code>pre-push</code>).</li>
+<li><code>uv run prek update</code> – Update hook repository revisions in <code>.pre-commit-config.yaml</code>.</li>
+<li><code>uv run prek run --all-files</code> – Run hooks on all tracked files.</li>
 </ol>
 <h3 id="testing-and-cicd"><strong>Testing and CI/CD</strong></h3>
 <ol>
-<li><code>prek install</code> – Install prek Git hooks.</li>
-<li><code>prek run</code> – Run the applicable hooks.</li>
+<li><code>uv run prek install</code> – Install prek Git hooks.</li>
+<li><code>uv run prek run</code> – Run the applicable hooks.</li>
 <li><code>ctest</code> – Run CMake-based tests.</li>
-<li><code>cibuildwheel --output-dir dist</code> – Build Python wheels.</li>
+<li><code>uv run cibuildwheel --output-dir dist</code> – Build Python wheels.</li>
 </ol>
 <h3 id="commitizen-cz"><strong>Commitizen (cz)</strong></h3>
 <ol>
-<li><code>cz init</code> – Initialize Commitizen configuration.</li>
-<li><code>cz bump</code> – Automate version bump.</li>
-<li><code>cz bump --dry-run</code> – Simulate version bump.</li>
+<li><code>uv run cz init</code> – Initialize Commitizen configuration.</li>
+<li><code>uv run cz bump</code> – Automate version bump.</li>
+<li><code>uv run cz bump --dry-run</code> – Simulate version bump.</li>
 </ol>
 <h3 id="doxygen"><strong>Doxygen</strong></h3>
 <ol>
@@ -1333,23 +1373,23 @@ gcc 13.1.0</p>
 <ol>
 <li><code>nano ~/.bashrc</code> – Edit the bash configuration file.</li>
 <li><code>cat &lt;file&gt;</code> – View file contents.</li>
-<li><code>pip show &lt;package&gt;</code> – Display package details.</li>
+<li><code>uv pip show &lt;package&gt;</code> – Display package details.</li>
 <li><code>sudo apt install &lt;package&gt;</code> – Install a package using APT.</li>
 </ol>
 <h3 id="documentation-site-zensical"><strong>Documentation site: Zensical</strong></h3>
 <p>Zensical builds and serves the documentation site. It reads the existing
 <code>mkdocs.yml</code> configuration; the filename is retained for compatibility, but
 MkDocs is no longer used.</p>
-<p>From the repository root, activate your development environment and run:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+<p>From the repository root, run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>uv<span class="w"> </span>sync
 </span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
 </span></code></pre></div>
 <p>To generate the C++ reference and build the complete site:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>doxygen<span class="w"> </span>Doxyfile
-</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>zensical<span class="w"> </span>build
+</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>uv<span class="w"> </span>run<span class="w"> </span>zensical<span class="w"> </span>build
 </span></code></pre></div>
 <p>To preview the site locally:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>zensical<span class="w"> </span>serve
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>uv<span class="w"> </span>run<span class="w"> </span>zensical<span class="w"> </span>serve
 </span></code></pre></div>
 <p>Open <code>http://127.0.0.1:8000</code> in a browser. <code>doxygen Doxyfile</code> writes the C++
 HTML reference into <code>docs/cpp/html/</code>, which Zensical includes in the site.
