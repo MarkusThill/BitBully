@@ -870,7 +870,7 @@ It covers all essential workflows, including:
 - **Building the project**: local wheels, CMake, cibuildwheel, sdist
 - **Testing**: running pytest, filtering tests, coverage, CI integration
 - **Release workflow**: semantic versioning, version bumping, tagging, PyPI/TestPyPI publishing
-- **Debugging & tooling**: GDB, Doxygen, mkdocs, stub generation for pybind11
+- **Debugging & tooling**: GDB, Doxygen, Zensical, stub generation for pybind11
 - **Platform notes**: Debian/Linux setup, gcov matching, MSVC quirks
 - **Cheatsheets**: Git, submodules, CMake, Docker, Ruby/Jekyll, npm, environment management
 
