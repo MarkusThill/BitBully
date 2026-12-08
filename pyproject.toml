@@ -1,7 +1,7 @@
 # https://packaging.python.org/en/latest/tutorials/packaging-projects/#creating-pyproject-toml
 [project]
 name = "bitbully"
-version = "0.0.81"
+version = "0.0.82"
 description = "A fast Connect-4 Solver for Python & C++"
 authors = [
     { name = "Markus Thill" }
