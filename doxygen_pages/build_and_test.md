@@ -50,7 +50,7 @@ under the `C++ Docs` entry of the navigation sidebar.
 To preview the combined Python + C++ site locally:
 
 ```bash
-zensical serve
+uv run zensical serve
 ```
 
 The Doxygen output (`docs/cpp/html/index.html`) is served at

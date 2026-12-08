@@ -822,7 +822,7 @@ Beyond roughly **14 ply**, solve times become **negligible** (on the order of a 
 ### Prerequisites
 
 - **Python**: Version 3.10 or higher
-- **CMake**: Version 3.15 or higher
+- **CMake**: Version 3.16 or higher
 - **C++ Compiler**: A compiler supporting C++-17 (e.g., GCC, Clang, MSVC)
 - **Python Development Headers**: Required for building the Python bindings
 
@@ -864,8 +864,8 @@ https://markusthill.github.io/BitBully/develop/
 
 It covers all essential workflows, including:
 
-- **Repository setup**: cloning, submodules, virtual environments
-- **Development environment**: installing `dev` dependencies, using editable mode
+- **Repository setup**: cloning, submodules, uv environments
+- **Development environment**: installing the locked `dev` dependencies with uv, using editable mode
 - **Code quality tools**: ruff, ty, clang-format, prek, commitizen
 - **Building the project**: local wheels, CMake, cibuildwheel, sdist
 - **Testing**: running pytest, filtering tests, coverage, CI integration

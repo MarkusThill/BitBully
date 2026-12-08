@@ -15,31 +15,72 @@ If you already cloned earlier without them, run:
 git submodule update --remote --merge
 ```
 
-## 2. Create and activate a virtual environment (recommended)
+## 2. Install uv
+
+The project uses [uv](https://docs.astral.sh/uv/) to manage the development
+environment. On Linux and macOS:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # Linux/Mac
-# or
-.\.venv\Scripts\activate       # Windows
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
+
+See the [installation guide](https://docs.astral.sh/uv/getting-started/installation/)
+for Windows and other options.
 
 ## 3. Install development dependencies
 
 ```bash
-pip install -e .[dev]
+uv sync --python 3.12 # the Python version used in CI
 ```
 
-This installs BitBully in editable mode plus all development tooling
-(Ruff, ty, pytest, coverage, Commitizen, and prek).
+Later, a plain `uv sync` is enough to update the environment.
+
+This creates `.venv`, builds the C++ extension, and installs BitBully in
+editable mode plus the development tools (Ruff, ty, pytest, coverage,
+Commitizen, prek, and Zensical) in the versions recorded in `uv.lock`. A C++
+compiler and CMake are required. The development tools need Python 3.11 or
+newer, although BitBully itself supports 3.10.
+
+Prefix commands with `uv run` to run them in this environment. You can also
+activate it with `source .venv/bin/activate` (Windows: `.\.venv\Scripts\activate`)
+and leave the prefix out.
+
+`uv run` and `uv sync` rebuild the extension when the C++ sources, the main
+CMake files, `setup.py`, or `pyproject.toml` have changed. To force a rebuild:
+
+```bash
+uv sync --reinstall-package bitbully
+```
+
+To also install the optional GUI dependencies, use `uv sync --extra gui`.
+
+If uv warns that it failed to hardlink files, its cache and the project are on
+different filesystems, which is common in Codespaces and containers. The
+installation still works. Set `UV_LINK_MODE=copy` to hide the warning.
+
+If you have an older `venv/` created with pip, deactivate it first. Delete it
+only after reinstalling the Git hooks in the next step, because the old hooks
+may still point to it.
+
+### Changing dependencies
+
+Development dependencies are listed under `[dependency-groups]` in
+`pyproject.toml`. Commit `uv.lock` together with every dependency change; CI
+fails if the two do not match.
+
+```bash
+uv add --dev <package>               # add a development dependency
+uv lock --upgrade-package <package>  # update one locked package
+uv lock --upgrade                    # update all locked packages
+```
 
 ## 4. Install Git hooks (prek)
 
 Prek uses the existing `.pre-commit-config.yaml`; no configuration conversion
-is needed.
+is needed. The type-check hook calls `uv`, so `uv` must be on your `PATH`.
 
 ```bash
-prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+uv run prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 ```
 
 This activates:
@@ -48,28 +89,61 @@ This activates:
 - **commit-msg**: Commitizen / conventional commit message validation
 - **pre-push**: Commitizen branch and commit checks before pushing
 
-To run all hooks manually:
+To run all hooks manually, as CI does:
 
 ```bash
-prek run --all-files
+uv run prek run --all-files
 ```
 
 To run the type checker directly:
 
 ```bash
-ty check src/bitbully
+uv run ty check src/bitbully
 ```
 
 ## 5. Running tests
 
 ```bash
-pytest tests/ -vv
+uv run pytest tests/ -vv
 ```
 
-## 6. Building wheels locally (optional)
+To test with another Python version without changing `.venv`:
 
 ```bash
-python -m build
+uv run --isolated --python 3.10 --no-dev --group test pytest tests/
+```
+
+## 6. Building the package locally (optional)
+
+Build the source distribution and a wheel for one Python version:
+
+```bash
+rm -rf dist/ # remove old builds
+uv build --python 3.12
+```
+
+Run the tests against the built wheel instead of the source folder. This also
+catches files that are missing from the package:
+
+```bash
+uv run --isolated --no-project --python 3.12 --with dist/*.whl --with pytest pytest tests/
+```
+
+Build and test a single release-style Linux wheel with cibuildwheel, which
+requires Docker:
+
+```bash
+uv run cibuildwheel --only cp312-manylinux_x86_64 --output-dir dist
+```
+
+Without `--only`, cibuildwheel builds all configured wheels for the current
+platform. This takes a while, and the wheel workflow does it for every pull
+request.
+
+Check the package metadata and the README rendering:
+
+```bash
+uvx twine check --strict dist/*
 ```
 
 # Testing and CI
@@ -79,14 +153,14 @@ python -m build
 Run unit tests using `pytest`:
 
 ```bash
-pytest tests/
+uv run pytest tests/
 ```
 
 For more detailed output:
 
 ```bash
-pytest tests/ -v          # verbose: show each test
-pytest tests/ -vv         # very verbose: show full node IDs
+uv run pytest tests/ -v          # verbose: show each test
+uv run pytest tests/ -vv         # very verbose: show full node IDs
 ```
 
 Run only tests matching a pattern:
@@ -95,29 +169,29 @@ Run only tests matching a pattern:
 # A boolean expression that selects tests:
 #   - containing the substring board
 #   - but not containing the substring slow
-pytest tests/ -k "board and not slow"
+uv run pytest tests/ -k "board and not slow"
 ```
 
 ```bash
-pytest tests/test_opening_book_core.py
+uv run pytest tests/test_opening_book_core.py
 ```
 
 Run a specific test case:
 
 ```bash
-pytest tests/test_board_core_basic.py::test_can_win_1
+uv run pytest tests/test_board_core_basic.py::test_can_win_1
 ```
 
 Stop after the first failure:
 
 ```bash
-pytest tests/ -x
+uv run pytest tests/ -x
 ```
 
 Run with coverage (requires `pytest-cov`):
 
 ```bash
-pytest tests/ --cov=bitbully --cov-report=term-missing
+uv run pytest tests/ --cov=bitbully --cov-report=term-missing
 ```
 
 ## GitHub Actions
@@ -129,6 +203,9 @@ macOS, and Windows. It also builds a source distribution.
 Pull-request and manually dispatched runs do not publish packages. Pushing a
 version tag starting with `v` starts the release workflow, which publishes
 stable releases to PyPI and prereleases to TestPyPI.
+
+A separate workflow runs the prek hooks, including Ruff and ty, on pull requests
+and on pushes to `master`.
 
 The workflows are found under `.github/workflows/`. Documentation pull requests
 build Doxygen and the Zensical site without deploying it. Stable version tags
@@ -145,13 +222,13 @@ Contributions are welcome! Follow these steps:
    ```bash
    git checkout -b feature-name
    ```
-3. Install `dev` dependencies:
+3. [Install uv](#2-install-uv), then the development dependencies:
    ```bash
-   pip install -e .[dev]
+   uv sync
    ```
 4. Install prek hooks:
    ```
-   prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+   uv run prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
    ```
 5. Commit your changes:
    ```bash
@@ -173,27 +250,26 @@ Contributions are welcome! Follow these steps:
 If possible, also try the build on a windows-native machine since there are some subtle differences in the build process:
 
 ```bash
-python -m pip install -e ".[dev]"
-pytest tests/ # ensure that tests run through
-mv dist/ dist.old # if applicable
-python -m build # local build should pass
-cibuildwheel --output-dir dist # now build for the other specified platforms
-twine check dist/* # Check package metadata in dist folder
-twine check dist/* --strict # Check package metadata in dist folder (strict)
+uv sync
+uv run pytest tests/ # ensure that tests run through
+rm -rf dist/ # remove old builds
+uv build # local build should pass
+uv run cibuildwheel --output-dir dist # now build for the other specified platforms
+uvx twine check --strict dist/* # optional: check package metadata and README rendering
 git add -u # or add whatever you want to commit
-prek run # make sure that this passes
+uv run prek run # make sure that this passes
 git commit -m "fix|feat|docs|...: message" # commit using semantic versioning
-cz bump --dry-run
-cz bump
+uv run cz bump --dry-run
+uv run cz bump
 git push --atomic origin master vx.x.x # make sure that you set the correct version
 # build will now be performed on GitHub Runners
 ```
 
 ## Merging and Releasing
 
-Merging a pull request does not start the wheel workflow. The workflow in
-`.github/workflows/wheels.yml` runs when a version tag starting with `v` is
-pushed. After the pull request has been reviewed and its required checks pass:
+Merging a pull request does not publish a release. The workflow in
+`.github/workflows/wheels.yml` publishes only when a version tag starting with
+`v` is pushed. After the pull request has been reviewed and its required checks pass:
 
 1. Merge the pull request into `master` using GitHub or `gh pr merge`.
 2. Update the local branch and make sure it is clean:
@@ -210,11 +286,11 @@ pushed. After the pull request has been reviewed and its required checks pass:
    intended release level.
 
    ```bash
-   cz bump --dry-run
-   cz bump
+   uv run cz bump --dry-run
+   uv run cz bump
    ```
 
-   `cz bump` updates the configured version files, creates a release commit,
+   `cz bump` updates the configured version files and `uv.lock`, creates a release commit,
    and adds the corresponding `v...` tag. Check the resulting commit and tag
    before publishing them:
 
@@ -239,9 +315,9 @@ pushed. After the pull request has been reviewed and its required checks pass:
    ```
 
    Stable `v...` tags build wheels for the configured platforms and an sdist,
-   then publish to PyPI after the jobs succeed. Prerelease tags (for example
-   `v1.2.3rc1`) publish to TestPyPI. GitHub may require approval for the
-   `pypi` environment before publishing can proceed.
+   then publish to PyPI after the jobs succeed. Prerelease tags publish to
+   TestPyPI. They must contain a hyphen, for example `v1.2.3-rc0`: the workflow
+   treats a tag without one, such as `v1.2.3rc0`, as a stable release.
 
 In case you run into an error during `cibuildwheel`, like
 
@@ -260,10 +336,10 @@ rm -rf build/ dist/ src/bitbully/*.so src/bitbully/assets/*.so
 You can also build pre-release versions like this.
 
 ```bash
-cz bump --prerelease alpha   # Creates 1.2.3a0 if current is 1.2.3
-cz bump --prerelease beta
-cz bump --prerelease rc
-cz bump --prerelease rc --increment minor # To bump the minor version and start a pre-release
+uv run cz bump --prerelease alpha   # Creates a tag such as v1.2.4-a0
+uv run cz bump --prerelease beta
+uv run cz bump --prerelease rc
+uv run cz bump --prerelease rc --increment minor # To bump the minor version and start a pre-release
 ```
 
 In this case, after pushing to the repository, only a small build for Python 3.15 (Linux and Windows) is performed and the resulting wheels are pushed to Test-PyPI instead of the real PyPi.
@@ -273,8 +349,7 @@ In this case, after pushing to the repository, only a small build for Python 3.1
 To enable type checking for Pybind11 compiled modules, you can generate a **`.pyi` stub file** using `pybind11-stubgen`. For example:
 
 ```bash
-pip install "pybind11-stubgen>=3.0.0"
-pybind11-stubgen bitbully.bitbully_core -o src/
+uv run --with "pybind11-stubgen>=3.0.0" pybind11-stubgen bitbully.bitbully_core -o src/
 ```
 
 `pybind11-stubgen` 3.0.0 and newer emit fixed-size shape metadata without an
@@ -304,9 +379,10 @@ sudo update-alternatives --config gcov
 
 ## Install Python 3
 
+uv uses a suitable installed Python or downloads one, so this step is optional.
+
 ```bash
 sudo apt install python3.11
-sudo apt install python3.11-venv
 ```
 
 Configure alternatives, if you have other versions of python installed:
@@ -322,27 +398,22 @@ sudo update-alternatives --config python
 sudo update-alternatives --config python3
 ```
 
-## Install & Activate virtualenv
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
 ## Install Dependencies
 
+[Install uv](#2-install-uv), then run:
+
 ```bash
-pip install -e .[dev,ci]
+uv sync
 ```
 
 ```bash
-prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+uv run prek install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 ```
 
 You can run the hooks manually with:
 
 ```bash
-prek run
+uv run prek run
 ```
 
 ## Commitizen
@@ -350,8 +421,8 @@ prek run
 ### Bump Version
 
 ```bash
-cz bump --dry-run # first perform a dry run
-cz bump
+uv run cz bump --dry-run # first perform a dry run
+uv run cz bump
 git push origin tag x.x.x
 ```
 
@@ -379,83 +450,44 @@ git push --atomic origin master v0.0.14
 
 # Publish to PyPI
 
-1. Create a PyPi Test Account
+Releases are published by GitHub Actions, as described in
+[Merging and Releasing](#merging-and-releasing). The workflow uses
+[trusted publishing](https://docs.pypi.org/trusted-publishers/), so no API token
+or `~/.pypirc` file is needed.
 
-- Log in to Test [PyPI](https://test.pypi.org/account/login/) or create a new account.
-- Navigate to "Account Settings" → "API Tokens".
-- Generate a new API token if needed.
-
-2. Create a PyPI Account:
-
-- Sign up on [PyPI](https://pypi.org/account/register/).
-- Set up 2FA (Two-Factor Authentication) for enhanced security.
-- Install Required Tools: Ensure you have build and twine installed for building and publishing:
+## Test a Published Version
 
 ```bash
-pip install build twine
+uv run --isolated --no-project --with bitbully==x.x.x python -c "import bitbully; print(bitbully.__version__)"
 ```
 
-3. Update your `~/.pypirc File`:
-
-```yaml
-[ distutils ]
-  index-servers =
-  pypi
-  testpypi
-
-  [ testpypi ]
-  repository = https://test.pypi.org/legacy/
-  username = __token__
-  password = <your_api_token>
-
-  [ pypi ]
-  repository = https://upload.pypi.org/legacy/
-  username = __token__
-  password = <your_api_token>
-```
-
-## Build the Package
-
-### Check the Readme
-
-```
-pip install readme_renderer[md]
-python -m readme_renderer README.md
-python -m build
-```
-
-### Build
+For a prerelease on TestPyPI (the index strategy lets uv take newer dependency
+versions from PyPI):
 
 ```bash
-cd /path/to/project
-python -m build
+uv run --isolated --no-project --index https://test.pypi.org/simple/ \
+  --index-strategy unsafe-best-match \
+  --with bitbully==x.x.xrc0 python -c "import bitbully; print(bitbully.__version__)"
 ```
 
-### Upload to Test PyPI
+## Publish Manually (Fallback)
 
-Upload to Test pypi first:
+Use this only if the workflow is unavailable. Create an API token in the
+account settings of [TestPyPI](https://test.pypi.org/) or
+[PyPI](https://pypi.org/). `uv publish` does not read `~/.pypirc`.
 
 ```bash
-twine upload --repository testpypi dist/*
+rm -rf dist/
+uv build --sdist
+uv run cibuildwheel --output-dir dist # PyPI rejects plain linux_x86_64 wheels from `uv build`
+uvx twine check --strict dist/*
+
+export UV_PUBLISH_TOKEN=<your_api_token>
+uv publish --publish-url https://test.pypi.org/legacy/ # TestPyPI
+uv publish # PyPI
 ```
 
-Test installation:
-
-```bash
-pip install --index-url https://test.pypi.org/simple/ bitbully
-```
-
-### Publish to PyPI
-
-```
-twine upload dist/*
-```
-
-Test installation from PyPI:
-
-```bash
-pip install bitbully
-```
+TestPyPI and PyPI need separate tokens.
 
 ## Compile Libs using CMake
 
@@ -540,12 +572,12 @@ git push origin HEAD # 5. Push
 
 ### **Formatting and Linting**
 
-1. `ruff format <file>` – Format Python code using Ruff.
-2. `ruff format .` – Format all files using Ruff
-3. `ruff check --fix` – Run Ruff checks and apply automatic fixes
-4. `ruff check --unsafe-fixes --fix` – Run Ruff checks with unsafe fixes
-5. `ruff format notebooks/*` – Format Jupyter notebook files
-6. `ruff clean` – Clean Ruff cache and temporary files
+1. `uv run ruff format <file>` – Format Python code using Ruff.
+2. `uv run ruff format .` – Format all files using Ruff
+3. `uv run ruff check --fix` – Run Ruff checks and apply automatic fixes
+4. `uv run ruff check --unsafe-fixes --fix` – Run Ruff checks with unsafe fixes
+5. `uv run ruff format notebooks/*` – Format Jupyter notebook files
+6. `uv run ruff clean` – Clean Ruff cache and temporary files
 2. `clang-format <file>` – Format C++ code using Clang-Format.
 
 ### **CMake Commands**
@@ -561,56 +593,55 @@ git push origin HEAD # 5. Push
 ### **Python Environment Management**
 
 1. `python3 --version` – Check Python version.
-2. `python3 -m venv <name>` – Create a virtual environment.
-3. `source <venv>/bin/activate` – Activate a virtual environment.
-4. `deactivate` – Deactivate the virtual environment.
+2. `uv sync` – Create or update `.venv` from `uv.lock`.
+3. `uv run <command>` – Run a command in the project environment.
+4. `source .venv/bin/activate` – Activate the virtual environment.
+5. `deactivate` – Deactivate the virtual environment.
 
 ### **Dependency and Package Management**
 
-1. `pip install <package>` – Install a Python package.
-2. `pip install -e .` – Install the package in editable mode.
-3. `pip uninstall <package>` – Uninstall a Python package.
-4. `pip freeze` – List installed packages.
-5. `gem install <gem>` – Install a Ruby gem.
-6. `bundle install` – Install Ruby gem dependencies.
-7. `pip install /path/to/<package.whl>` – Install a locally built wheel.
-8. `pip uninstall <package>` – Uninstall a Python package.
+1. `uv add <package>` – Add a runtime dependency.
+2. `uv add --dev <package>` – Add a development dependency.
+3. `uv remove --dev <package>` – Remove a development dependency.
+4. `uv lock --upgrade` – Update all locked packages.
+5. `uv tree` – Show the dependency tree.
+6. `uv pip list` – List installed packages.
+7. `uv run --isolated --no-project --with /path/to/<package.whl> python` – Try a locally built wheel.
+8. `gem install <gem>` – Install a Ruby gem.
+9. `bundle install` – Install Ruby gem dependencies.
 
 ### **Building and Publishing Python Packages**
 
-1. `python -m build` – Build a Python package.
-2. `twine upload dist/*` – Upload the package to PyPI.
-3. `twine check dist/*` – Check package metadata in dist folder
-4. `twine check dist/* --strict` – Strictly check package metadata in dist fol
-3. `python -m build --wheel` – Build only the wheel package.
-4. `python -m build --sdist` – Build only the source distribution.
-5. `python -m build --platform-tag` – Add a specific platform tag to the build.
+1. `uv build` – Build the source distribution and a wheel.
+2. `uv build --wheel` – Build only the wheel package.
+3. `uv build --sdist` – Build only the source distribution.
+4. `uvx twine check --strict dist/*` – Check package metadata and README rendering.
 
 ### **CIBuildWheel**
 
-1. `cibuildwheel --output-dir <dir>` – Build Python wheels for multiple platforms.
-2. `cibuildwheel --output-dir <dir> --verbose` – Build wheels with detailed output.
-3. `cibuildwheel --output-dir <dir> --platform <platform>` – Specify a platform for the build (e.g., `linux`, `macos`,
+1. `uv run cibuildwheel --output-dir <dir>` – Build Python wheels for multiple platforms.
+2. `uv run cibuildwheel --output-dir <dir> --verbose` – Build wheels with detailed output.
+3. `uv run cibuildwheel --output-dir <dir> --platform <platform>` – Specify a platform for the build (e.g., `linux`, `macos`,
    or `windows`). However, usually, defined in the `pyproject.toml`.
 
 ### **Prek Commands**
 
-1. `prek install --hook-type <type>` – Install a Git hook (e.g., `commit-msg`, `pre-push`).
-2. `prek update` – Update hook repository revisions in `.pre-commit-config.yaml`.
-3. `prek run --all-files` – Run hooks on all tracked files.
+1. `uv run prek install --hook-type <type>` – Install a Git hook (e.g., `commit-msg`, `pre-push`).
+2. `uv run prek update` – Update hook repository revisions in `.pre-commit-config.yaml`.
+3. `uv run prek run --all-files` – Run hooks on all tracked files.
 
 ### **Testing and CI/CD**
 
-1. `prek install` – Install prek Git hooks.
-2. `prek run` – Run the applicable hooks.
+1. `uv run prek install` – Install prek Git hooks.
+2. `uv run prek run` – Run the applicable hooks.
 3. `ctest` – Run CMake-based tests.
-4. `cibuildwheel --output-dir dist` – Build Python wheels.
+4. `uv run cibuildwheel --output-dir dist` – Build Python wheels.
 
 ### **Commitizen (cz)**
 
-1. `cz init` – Initialize Commitizen configuration.
-2. `cz bump` – Automate version bump.
-3. `cz bump --dry-run` – Simulate version bump.
+1. `uv run cz init` – Initialize Commitizen configuration.
+2. `uv run cz bump` – Automate version bump.
+3. `uv run cz bump --dry-run` – Simulate version bump.
 
 ### **Doxygen**
 
@@ -636,7 +667,7 @@ doxygen --version
 
 1. `nano ~/.bashrc` – Edit the bash configuration file.
 2. `cat <file>` – View file contents.
-3. `pip show <package>` – Display package details.
+3. `uv pip show <package>` – Display package details.
 4. `sudo apt install <package>` – Install a package using APT.
 
 ### **Documentation site: Zensical**
@@ -645,10 +676,10 @@ Zensical builds and serves the documentation site. It reads the existing
 `mkdocs.yml` configuration; the filename is retained for compatibility, but
 MkDocs is no longer used.
 
-From the repository root, activate your development environment and run:
+From the repository root, run:
 
 ```bash
-python -m pip install -e ".[dev]"
+uv sync
 git submodule update --init --recursive
 ```
 
@@ -656,13 +687,13 @@ To generate the C++ reference and build the complete site:
 
 ```bash
 doxygen Doxyfile
-zensical build
+uv run zensical build
 ```
 
 To preview the site locally:
 
 ```bash
-zensical serve
+uv run zensical serve
 ```
 
 Open `http://127.0.0.1:8000` in a browser. `doxygen Doxyfile` writes the C++

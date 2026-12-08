@@ -27,28 +27,28 @@ jobs:
           submodules: recursive
 
       # Used to host cibuildwheel
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
+          version: "0.13.13"
           python-version: ${{ matrix.python-version }}
 
       - name: Install cibuildwheel
-        run: |
-          python -m pip install build cibuildwheel==4.3.5
+        run: uv sync --locked --only-group wheels
 
       # 👇 Pre-release build (only cp315-*)
       - name: Build wheels (for pre-release)
         # 👇 Only run for tags like v1.0.0-rc1, v1.0.0-a2, etc. Also, only build for ubuntu and windows
-        if: contains(github.ref, '-') && (matrix.os == 'ubuntu-latest' || matrix.os == 'windows-latest')
-        run: python -m cibuildwheel --output-dir wheelhouse
+        if: startsWith(github.ref, 'refs/tags/') && contains(github.ref, '-') && (matrix.os == 'ubuntu-latest' || matrix.os == 'windows-latest')
+        run: uv run --no-sync cibuildwheel --output-dir wheelhouse
         env:
           MACOSX_DEPLOYMENT_TARGET: "10.15"
           CIBW_BUILD: cp315-*
 
-      # 👇 Stable release build (use pyproject.toml)
+      # 👇 Stable tags, pull requests and manual runs (use pyproject.toml)
       - name: Build wheels (regular)
-        if: "!contains(github.ref, '-')"
-        run: python -m cibuildwheel --output-dir wheelhouse
+        if: "!(startsWith(github.ref, 'refs/tags/') && contains(github.ref, '-'))"
+        run: uv run --no-sync cibuildwheel --output-dir wheelhouse
         env:
           MACOSX_DEPLOYMENT_TARGET: "10.15"
         # to supply options, put them in 'env', like:
@@ -68,8 +68,14 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+
       - name: Build sdist
-        run: pipx run build --sdist
+        run: uv build --sdist
 
       - uses: actions/upload-artifact@v7
         with:
