@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.16)
 
 # Needed for std::filesystem, etc.
 # Needs to be placed at the very top of the file:
