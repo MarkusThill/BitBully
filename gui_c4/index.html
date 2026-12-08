@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -1040,7 +1040,7 @@
 
 
 </h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">GuiC4</span><span class="p">(</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(agents)">agents</span></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="            Connect4Agent (src.bitbully.agent_interface.Connect4Agent)" href="../interface/#src.bitbully.agent_interface.Connect4Agent">Connect4Agent</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Connect4Agent (src.bitbully.agent_interface.Connect4Agent)" href="../interface/#src.bitbully.agent_interface.Connect4Agent">Connect4Agent</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n"><span title="src.bitbully.gui_c4.GuiC4(autoplay)">autoplay</span></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">GuiC4</span><span class="p">(</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(agents)">agents</span></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="            Connect4Agent (src.bitbully.agent_interface.Connect4Agent)" href="../interface/#src.bitbully.agent_interface.Connect4Agent">Connect4Agent</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="            Connect4Agent (src.bitbully.agent_interface.Connect4Agent)" href="../interface/#src.bitbully.agent_interface.Connect4Agent">Connect4Agent</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n"><span title="src.bitbully.gui_c4.GuiC4(autoplay)">autoplay</span></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1100,9 +1100,9 @@ provides the following main features:</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <p>Generally, you should this method to retreive and display the widget.</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">ipympl</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">c4gui</span> <span class="o">=</span> <span class="n">GuiC4</span><span class="p">()</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">display</span><span class="p">(</span><span class="n">c4gui</span><span class="o">.</span><span class="n">get_widget</span><span class="p">())</span>
+<div class="language-pycon highlight"><pre><span></span><code><span id="src.bitbully.gui_c4.GuiC4--__span-0-1"><a id="src.bitbully.gui_c4.GuiC4--__codelineno-0-1" name="src.bitbully.gui_c4.GuiC4--__codelineno-0-1" href="#src.bitbully.gui_c4.GuiC4--__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">ipympl</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--__span-0-2"><a id="src.bitbully.gui_c4.GuiC4--__codelineno-0-2" name="src.bitbully.gui_c4.GuiC4--__codelineno-0-2" href="#src.bitbully.gui_c4.GuiC4--__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">c4gui</span> <span class="o">=</span> <span class="n">GuiC4</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--__span-0-3"><a id="src.bitbully.gui_c4.GuiC4--__codelineno-0-3" name="src.bitbully.gui_c4.GuiC4--__codelineno-0-3" href="#src.bitbully.gui_c4.GuiC4--__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">display</span><span class="p">(</span><span class="n">c4gui</span><span class="o">.</span><span class="n">get_widget</span><span class="p">())</span>
 </span></code></pre></div>
 
           
@@ -1149,209 +1149,209 @@ provides the following main features:</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/bitbully/gui_c4.py</code></summary>
-                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-55"> 55</a></span>
-<span class="normal"><a href="#__codelineno-0-56"> 56</a></span>
-<span class="normal"><a href="#__codelineno-0-57"> 57</a></span>
-<span class="normal"><a href="#__codelineno-0-58"> 58</a></span>
-<span class="normal"><a href="#__codelineno-0-59"> 59</a></span>
-<span class="normal"><a href="#__codelineno-0-60"> 60</a></span>
-<span class="normal"><a href="#__codelineno-0-61"> 61</a></span>
-<span class="normal"><a href="#__codelineno-0-62"> 62</a></span>
-<span class="normal"><a href="#__codelineno-0-63"> 63</a></span>
-<span class="normal"><a href="#__codelineno-0-64"> 64</a></span>
-<span class="normal"><a href="#__codelineno-0-65"> 65</a></span>
-<span class="normal"><a href="#__codelineno-0-66"> 66</a></span>
-<span class="normal"><a href="#__codelineno-0-67"> 67</a></span>
-<span class="normal"><a href="#__codelineno-0-68"> 68</a></span>
-<span class="normal"><a href="#__codelineno-0-69"> 69</a></span>
-<span class="normal"><a href="#__codelineno-0-70"> 70</a></span>
-<span class="normal"><a href="#__codelineno-0-71"> 71</a></span>
-<span class="normal"><a href="#__codelineno-0-72"> 72</a></span>
-<span class="normal"><a href="#__codelineno-0-73"> 73</a></span>
-<span class="normal"><a href="#__codelineno-0-74"> 74</a></span>
-<span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
-<span class="normal"><a href="#__codelineno-0-76"> 76</a></span>
-<span class="normal"><a href="#__codelineno-0-77"> 77</a></span>
-<span class="normal"><a href="#__codelineno-0-78"> 78</a></span>
-<span class="normal"><a href="#__codelineno-0-79"> 79</a></span>
-<span class="normal"><a href="#__codelineno-0-80"> 80</a></span>
-<span class="normal"><a href="#__codelineno-0-81"> 81</a></span>
-<span class="normal"><a href="#__codelineno-0-82"> 82</a></span>
-<span class="normal"><a href="#__codelineno-0-83"> 83</a></span>
-<span class="normal"><a href="#__codelineno-0-84"> 84</a></span>
-<span class="normal"><a href="#__codelineno-0-85"> 85</a></span>
-<span class="normal"><a href="#__codelineno-0-86"> 86</a></span>
-<span class="normal"><a href="#__codelineno-0-87"> 87</a></span>
-<span class="normal"><a href="#__codelineno-0-88"> 88</a></span>
-<span class="normal"><a href="#__codelineno-0-89"> 89</a></span>
-<span class="normal"><a href="#__codelineno-0-90"> 90</a></span>
-<span class="normal"><a href="#__codelineno-0-91"> 91</a></span>
-<span class="normal"><a href="#__codelineno-0-92"> 92</a></span>
-<span class="normal"><a href="#__codelineno-0-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-0-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-0-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#__codelineno-0-103">103</a></span>
-<span class="normal"><a href="#__codelineno-0-104">104</a></span>
-<span class="normal"><a href="#__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#__codelineno-0-107">107</a></span>
-<span class="normal"><a href="#__codelineno-0-108">108</a></span>
-<span class="normal"><a href="#__codelineno-0-109">109</a></span>
-<span class="normal"><a href="#__codelineno-0-110">110</a></span>
-<span class="normal"><a href="#__codelineno-0-111">111</a></span>
-<span class="normal"><a href="#__codelineno-0-112">112</a></span>
-<span class="normal"><a href="#__codelineno-0-113">113</a></span>
-<span class="normal"><a href="#__codelineno-0-114">114</a></span>
-<span class="normal"><a href="#__codelineno-0-115">115</a></span>
-<span class="normal"><a href="#__codelineno-0-116">116</a></span>
-<span class="normal"><a href="#__codelineno-0-117">117</a></span>
-<span class="normal"><a href="#__codelineno-0-118">118</a></span>
-<span class="normal"><a href="#__codelineno-0-119">119</a></span>
-<span class="normal"><a href="#__codelineno-0-120">120</a></span>
-<span class="normal"><a href="#__codelineno-0-121">121</a></span>
-<span class="normal"><a href="#__codelineno-0-122">122</a></span>
-<span class="normal"><a href="#__codelineno-0-123">123</a></span>
-<span class="normal"><a href="#__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#__codelineno-0-125">125</a></span>
-<span class="normal"><a href="#__codelineno-0-126">126</a></span>
-<span class="normal"><a href="#__codelineno-0-127">127</a></span>
-<span class="normal"><a href="#__codelineno-0-128">128</a></span>
-<span class="normal"><a href="#__codelineno-0-129">129</a></span>
-<span class="normal"><a href="#__codelineno-0-130">130</a></span>
-<span class="normal"><a href="#__codelineno-0-131">131</a></span>
-<span class="normal"><a href="#__codelineno-0-132">132</a></span>
-<span class="normal"><a href="#__codelineno-0-133">133</a></span>
-<span class="normal"><a href="#__codelineno-0-134">134</a></span>
-<span class="normal"><a href="#__codelineno-0-135">135</a></span>
-<span class="normal"><a href="#__codelineno-0-136">136</a></span>
-<span class="normal"><a href="#__codelineno-0-137">137</a></span>
-<span class="normal"><a href="#__codelineno-0-138">138</a></span>
-<span class="normal"><a href="#__codelineno-0-139">139</a></span>
-<span class="normal"><a href="#__codelineno-0-140">140</a></span>
-<span class="normal"><a href="#__codelineno-0-141">141</a></span>
-<span class="normal"><a href="#__codelineno-0-142">142</a></span>
-<span class="normal"><a href="#__codelineno-0-143">143</a></span>
-<span class="normal"><a href="#__codelineno-0-144">144</a></span>
-<span class="normal"><a href="#__codelineno-0-145">145</a></span>
-<span class="normal"><a href="#__codelineno-0-146">146</a></span>
-<span class="normal"><a href="#__codelineno-0-147">147</a></span>
-<span class="normal"><a href="#__codelineno-0-148">148</a></span>
-<span class="normal"><a href="#__codelineno-0-149">149</a></span>
-<span class="normal"><a href="#__codelineno-0-150">150</a></span>
-<span class="normal"><a href="#__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#__codelineno-0-153">153</a></span>
-<span class="normal"><a href="#__codelineno-0-154">154</a></span>
-<span class="normal"><a href="#__codelineno-0-155">155</a></span>
-<span class="normal"><a href="#__codelineno-0-156">156</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56"></a>    <span class="bp">self</span><span class="p">,</span>
-</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57"></a>    <span class="n">agents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Connect4Agent</span><span class="p">]</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Connect4Agent</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59"></a>    <span class="n">autoplay</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Init the GuiC4 widget.&quot;&quot;&quot;</span>
-</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62"></a>    <span class="c1"># Create a logger with the class name</span>
-</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
-</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>  <span class="c1"># Set the logging level</span>
-</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65"></a>
-</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66"></a>    <span class="c1"># Create a console handler (optional)</span>
-</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67"></a>    <span class="n">ch</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
-</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68"></a>    <span class="n">ch</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>  <span class="c1"># Set level for the handler</span>
-</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69"></a>
-</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70"></a>    <span class="c1"># Create a formatter and add it to the handler</span>
-</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71"></a>    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">&quot;</span><span class="p">)</span>
-</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72"></a>    <span class="n">ch</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
-</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73"></a>
-</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74"></a>    <span class="c1"># Add the handler to the logger</span>
-</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">handlers</span><span class="p">:</span>
-</span><span id="__span-0-76"><a id="__codelineno-0-76" name="__codelineno-0-76"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
-</span><span id="__span-0-77"><a id="__codelineno-0-77" name="__codelineno-0-77"></a>
-</span><span id="__span-0-78"><a id="__codelineno-0-78" name="__codelineno-0-78"></a>    <span class="c1"># Avoid adding handlers multiple times</span>
-</span><span id="__span-0-79"><a id="__codelineno-0-79" name="__codelineno-0-79"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">propagate</span> <span class="o">=</span> <span class="kc">False</span>
-</span><span id="__span-0-80"><a id="__codelineno-0-80" name="__codelineno-0-80"></a>    <span class="n">assets_pth</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;bitbully&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;assets&quot;</span><span class="p">)))</span>
-</span><span id="__span-0-81"><a id="__codelineno-0-81" name="__codelineno-0-81"></a>    <span class="n">png_empty</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;empty.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-82"><a id="__codelineno-0-82" name="__codelineno-0-82"></a>    <span class="n">png_empty_m</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;empty_m.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-83"><a id="__codelineno-0-83" name="__codelineno-0-83"></a>    <span class="n">png_empty_r</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;empty_r.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-84"><a id="__codelineno-0-84" name="__codelineno-0-84"></a>    <span class="n">png_red</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;red.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-85"><a id="__codelineno-0-85" name="__codelineno-0-85"></a>    <span class="n">png_red_m</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;red_m.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-86"><a id="__codelineno-0-86" name="__codelineno-0-86"></a>    <span class="n">png_yellow</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;yellow.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-87"><a id="__codelineno-0-87" name="__codelineno-0-87"></a>    <span class="n">png_yellow_m</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;yellow_m.png&quot;</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-88"><a id="__codelineno-0-88" name="__codelineno-0-88"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_png</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-0-89"><a id="__codelineno-0-89" name="__codelineno-0-89"></a>        <span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;plain&quot;</span><span class="p">:</span> <span class="n">png_empty</span><span class="p">,</span> <span class="s2">&quot;corner&quot;</span><span class="p">:</span> <span class="n">png_empty_m</span><span class="p">,</span> <span class="s2">&quot;underline&quot;</span><span class="p">:</span> <span class="n">png_empty_r</span><span class="p">},</span>
-</span><span id="__span-0-90"><a id="__codelineno-0-90" name="__codelineno-0-90"></a>        <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;plain&quot;</span><span class="p">:</span> <span class="n">png_yellow</span><span class="p">,</span> <span class="s2">&quot;corner&quot;</span><span class="p">:</span> <span class="n">png_yellow_m</span><span class="p">},</span>
-</span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91"></a>        <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;plain&quot;</span><span class="p">:</span> <span class="n">png_red</span><span class="p">,</span> <span class="s2">&quot;corner&quot;</span><span class="p">:</span> <span class="n">png_red_m</span><span class="p">},</span>
-</span><span id="__span-0-92"><a id="__codelineno-0-92" name="__codelineno-0-92"></a>    <span class="p">}</span>
-</span><span id="__span-0-93"><a id="__codelineno-0-93" name="__codelineno-0-93"></a>
-</span><span id="__span-0-94"><a id="__codelineno-0-94" name="__codelineno-0-94"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_n_row</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_n_col</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span>
-</span><span id="__span-0-95"><a id="__codelineno-0-95" name="__codelineno-0-95"></a>
-</span><span id="__span-0-96"><a id="__codelineno-0-96" name="__codelineno-0-96"></a>    <span class="c1"># TODO: probably not needed:</span>
-</span><span id="__span-0-97"><a id="__codelineno-0-97" name="__codelineno-0-97"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_height</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
-</span><span id="__span-0-98"><a id="__codelineno-0-98" name="__codelineno-0-98"></a>
-</span><span id="__span-0-99"><a id="__codelineno-0-99" name="__codelineno-0-99"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_board_size</span> <span class="o">=</span> <span class="mf">3.5</span>
-</span><span id="__span-0-100"><a id="__codelineno-0-100" name="__codelineno-0-100"></a>    <span class="c1"># self.m_player = 1</span>
-</span><span id="__span-0-101"><a id="__codelineno-0-101" name="__codelineno-0-101"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">is_busy</span> <span class="o">=</span> <span class="kc">False</span>
-</span><span id="__span-0-102"><a id="__codelineno-0-102" name="__codelineno-0-102"></a>
-</span><span id="__span-0-103"><a id="__codelineno-0-103" name="__codelineno-0-103"></a>    <span class="c1"># ---------------- multi-agent support ----------------</span>
-</span><span id="__span-0-104"><a id="__codelineno-0-104" name="__codelineno-0-104"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">autoplay</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">autoplay</span><span class="p">)</span>
-</span><span id="__span-0-105"><a id="__codelineno-0-105" name="__codelineno-0-105"></a>
-</span><span id="__span-0-106"><a id="__codelineno-0-106" name="__codelineno-0-106"></a>    <span class="c1"># Normalize `agents` into a dict[str, Connect4Agent]</span>
-</span><span id="__span-0-107"><a id="__codelineno-0-107" name="__codelineno-0-107"></a>    <span class="k">if</span> <span class="n">agents</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-108"><a id="__codelineno-0-108" name="__codelineno-0-108"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Connect4Agent</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span id="__span-0-109"><a id="__codelineno-0-109" name="__codelineno-0-109"></a>    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-</span><span id="__span-0-110"><a id="__codelineno-0-110" name="__codelineno-0-110"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">agents</span><span class="p">)</span>
-</span><span id="__span-0-111"><a id="__codelineno-0-111" name="__codelineno-0-111"></a>    <span class="k">else</span><span class="p">:</span>
-</span><span id="__span-0-112"><a id="__codelineno-0-112" name="__codelineno-0-112"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">&quot;agent</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">a</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">agents</span><span class="p">)}</span>
-</span><span id="__span-0-113"><a id="__codelineno-0-113" name="__codelineno-0-113"></a>
-</span><span id="__span-0-114"><a id="__codelineno-0-114" name="__codelineno-0-114"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_agent_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">agents</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-</span><span id="__span-0-115"><a id="__codelineno-0-115" name="__codelineno-0-115"></a>
-</span><span id="__span-0-116"><a id="__codelineno-0-116" name="__codelineno-0-116"></a>    <span class="c1"># Which controller plays which color</span>
-</span><span id="__span-0-117"><a id="__codelineno-0-117" name="__codelineno-0-117"></a>    <span class="c1"># values are either &quot;human&quot; or one of self._agent_names</span>
-</span><span id="__span-0-118"><a id="__codelineno-0-118" name="__codelineno-0-118"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">yellow_player</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;human&quot;</span>
-</span><span id="__span-0-119"><a id="__codelineno-0-119" name="__codelineno-0-119"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">red_player</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_agent_names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_agent_names</span> <span class="k">else</span> <span class="s2">&quot;human&quot;</span>
-</span><span id="__span-0-120"><a id="__codelineno-0-120" name="__codelineno-0-120"></a>
-</span><span id="__span-0-121"><a id="__codelineno-0-121" name="__codelineno-0-121"></a>    <span class="c1"># Which agent should be used for the &quot;Evaluate&quot; button.</span>
-</span><span id="__span-0-122"><a id="__codelineno-0-122" name="__codelineno-0-122"></a>    <span class="c1"># Values: &quot;auto&quot; or one of self._agent_names (if any exist)</span>
-</span><span id="__span-0-123"><a id="__codelineno-0-123" name="__codelineno-0-123"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">eval_agent_choice</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;auto&quot;</span>
-</span><span id="__span-0-124"><a id="__codelineno-0-124" name="__codelineno-0-124"></a>
-</span><span id="__span-0-125"><a id="__codelineno-0-125" name="__codelineno-0-125"></a>    <span class="c1"># Create board first</span>
-</span><span id="__span-0-126"><a id="__codelineno-0-126" name="__codelineno-0-126"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_board</span><span class="p">()</span>
-</span><span id="__span-0-127"><a id="__codelineno-0-127" name="__codelineno-0-127"></a>
-</span><span id="__span-0-128"><a id="__codelineno-0-128" name="__codelineno-0-128"></a>    <span class="c1"># timing row (must exist before get_widget())</span>
-</span><span id="__span-0-129"><a id="__codelineno-0-129" name="__codelineno-0-129"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_status_bar</span><span class="p">()</span>
-</span><span id="__span-0-130"><a id="__codelineno-0-130" name="__codelineno-0-130"></a>
-</span><span id="__span-0-131"><a id="__codelineno-0-131" name="__codelineno-0-131"></a>    <span class="c1"># Generate buttons for inserting the tokens:</span>
-</span><span id="__span-0-132"><a id="__codelineno-0-132" name="__codelineno-0-132"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_buttons</span><span class="p">()</span>
-</span><span id="__span-0-133"><a id="__codelineno-0-133" name="__codelineno-0-133"></a>
-</span><span id="__span-0-134"><a id="__codelineno-0-134" name="__codelineno-0-134"></a>    <span class="c1"># Create control buttons</span>
-</span><span id="__span-0-135"><a id="__codelineno-0-135" name="__codelineno-0-135"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_control_buttons</span><span class="p">()</span>
-</span><span id="__span-0-136"><a id="__codelineno-0-136" name="__codelineno-0-136"></a>
-</span><span id="__span-0-137"><a id="__codelineno-0-137" name="__codelineno-0-137"></a>    <span class="c1"># player selection dropdowns (must exist before get_widget())</span>
-</span><span id="__span-0-138"><a id="__codelineno-0-138" name="__codelineno-0-138"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_player_selectors</span><span class="p">()</span>
-</span><span id="__span-0-139"><a id="__codelineno-0-139" name="__codelineno-0-139"></a>
-</span><span id="__span-0-140"><a id="__codelineno-0-140" name="__codelineno-0-140"></a>    <span class="c1"># evaluation row widget (must exist before get_widget())</span>
-</span><span id="__span-0-141"><a id="__codelineno-0-141" name="__codelineno-0-141"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_eval_row</span><span class="p">()</span>
-</span><span id="__span-0-142"><a id="__codelineno-0-142" name="__codelineno-0-142"></a>
-</span><span id="__span-0-143"><a id="__codelineno-0-143" name="__codelineno-0-143"></a>    <span class="c1"># Capture clicks on the field</span>
-</span><span id="__span-0-144"><a id="__codelineno-0-144" name="__codelineno-0-144"></a>    <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_fig</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">mpl_connect</span><span class="p">(</span><span class="s2">&quot;button_press_event&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_field_click</span><span class="p">)</span>
-</span><span id="__span-0-145"><a id="__codelineno-0-145" name="__codelineno-0-145"></a>
-</span><span id="__span-0-146"><a id="__codelineno-0-146" name="__codelineno-0-146"></a>    <span class="c1"># Movelist</span>
-</span><span id="__span-0-147"><a id="__codelineno-0-147" name="__codelineno-0-147"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_movelist</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="__span-0-148"><a id="__codelineno-0-148" name="__codelineno-0-148"></a>
-</span><span id="__span-0-149"><a id="__codelineno-0-149" name="__codelineno-0-149"></a>    <span class="c1"># Redo list</span>
-</span><span id="__span-0-150"><a id="__codelineno-0-150" name="__codelineno-0-150"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_redolist</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="__span-0-151"><a id="__codelineno-0-151" name="__codelineno-0-151"></a>
-</span><span id="__span-0-152"><a id="__codelineno-0-152" name="__codelineno-0-152"></a>    <span class="c1"># Gameover flag:</span>
-</span><span id="__span-0-153"><a id="__codelineno-0-153" name="__codelineno-0-153"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_gameover</span> <span class="o">=</span> <span class="kc">False</span>
-</span><span id="__span-0-154"><a id="__codelineno-0-154" name="__codelineno-0-154"></a>
-</span><span id="__span-0-155"><a id="__codelineno-0-155" name="__codelineno-0-155"></a>    <span class="c1"># NEW: move list + copy position UI</span>
-</span><span id="__span-0-156"><a id="__codelineno-0-156" name="__codelineno-0-156"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_move_list_ui</span><span class="p">()</span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-55"> 55</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-56"> 56</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-57"> 57</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-58"> 58</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-59"> 59</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-60"> 60</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-61"> 61</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4--source--__codelineno-0-156">156</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-55"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-55" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-56"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-56" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-56"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-57"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-57" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-57"></a>    <span class="n">agents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Connect4Agent</span><span class="p">]</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Connect4Agent</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-58"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-58" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-58"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-59"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-59" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-59"></a>    <span class="n">autoplay</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-60"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-60" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-60"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-61"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-61" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-61"></a><span class="w">    </span><span class="sd">"""Init the GuiC4 widget."""</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-62"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-62" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-62"></a>    <span class="c1"># Create a logger with the class name</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-63"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-63" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-63"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-64"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-64" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-64"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>  <span class="c1"># Set the logging level</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-65"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-65" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-65"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-66"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-66" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-66"></a>    <span class="c1"># Create a console handler (optional)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-67"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-67" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-67"></a>    <span class="n">ch</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-68"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-68" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-68"></a>    <span class="n">ch</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>  <span class="c1"># Set level for the handler</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-69"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-69" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-69"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-70"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-70" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-70"></a>    <span class="c1"># Create a formatter and add it to the handler</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-71"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-71" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-71"></a>    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-72"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-72" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-72"></a>    <span class="n">ch</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-73"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-73" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-73"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-74"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-74" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-74"></a>    <span class="c1"># Add the handler to the logger</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-75"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-75" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-75"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">handlers</span><span class="p">:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-76"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-76" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-76"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-77"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-77" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-77"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-78"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-78" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-78"></a>    <span class="c1"># Avoid adding handlers multiple times</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-79"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-79" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-79"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_logger</span><span class="o">.</span><span class="n">propagate</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-80"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-80" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-80"></a>    <span class="n">assets_pth</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"bitbully"</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"assets"</span><span class="p">)))</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-81"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-81" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-81"></a>    <span class="n">png_empty</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"empty.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-82"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-82" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-82"></a>    <span class="n">png_empty_m</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"empty_m.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-83"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-83" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-83"></a>    <span class="n">png_empty_r</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"empty_r.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-84"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-84" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-84"></a>    <span class="n">png_red</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"red.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-85"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-85" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-85"></a>    <span class="n">png_red_m</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"red_m.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-86"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-86" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-86"></a>    <span class="n">png_yellow</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"yellow.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-87"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-87" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-87"></a>    <span class="n">png_yellow_m</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">assets_pth</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"yellow_m.png"</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-88"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-88" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-88"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_png</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-89"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-89" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-89"></a>        <span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s2">"plain"</span><span class="p">:</span> <span class="n">png_empty</span><span class="p">,</span> <span class="s2">"corner"</span><span class="p">:</span> <span class="n">png_empty_m</span><span class="p">,</span> <span class="s2">"underline"</span><span class="p">:</span> <span class="n">png_empty_r</span><span class="p">},</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-90"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-90" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-90"></a>        <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s2">"plain"</span><span class="p">:</span> <span class="n">png_yellow</span><span class="p">,</span> <span class="s2">"corner"</span><span class="p">:</span> <span class="n">png_yellow_m</span><span class="p">},</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-91"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-91" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-91"></a>        <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s2">"plain"</span><span class="p">:</span> <span class="n">png_red</span><span class="p">,</span> <span class="s2">"corner"</span><span class="p">:</span> <span class="n">png_red_m</span><span class="p">},</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-92"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-92" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-92"></a>    <span class="p">}</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-93"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-93" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-93"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-94"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-94" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-94"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_n_row</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_n_col</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-95"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-95" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-95"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-96"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-96" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-96"></a>    <span class="c1"># TODO: probably not needed:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-97"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-97" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-97"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_height</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-98"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-98" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-98"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-99"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-99" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-99"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_board_size</span> <span class="o">=</span> <span class="mf">3.5</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-100"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-100" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-100"></a>    <span class="c1"># self.m_player = 1</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-101"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-101" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-101"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">is_busy</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-102"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-102" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-102"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-103"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-103" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-103"></a>    <span class="c1"># ---------------- multi-agent support ----------------</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-104"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-104" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-104"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">autoplay</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">autoplay</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-105"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-105" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-105"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-106"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-106" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-106"></a>    <span class="c1"># Normalize `agents` into a dict[str, Connect4Agent]</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-107"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-107" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-107"></a>    <span class="k">if</span> <span class="n">agents</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-108"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-108" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-108"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Connect4Agent</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-109"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-109" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-109"></a>    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">agents</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-110"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-110" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-110"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">agents</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-111"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-111" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-111"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-112"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-112" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-112"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">agents</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"agent</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">a</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">agents</span><span class="p">)}</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-113"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-113" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-113"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-114"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-114" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-114"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_agent_names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">agents</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-115"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-115" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-115"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-116"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-116" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-116"></a>    <span class="c1"># Which controller plays which color</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-117"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-117" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-117"></a>    <span class="c1"># values are either "human" or one of self._agent_names</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-118"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-118" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-118"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">yellow_player</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"human"</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-119"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-119" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-119"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">red_player</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_agent_names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_agent_names</span> <span class="k">else</span> <span class="s2">"human"</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-120"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-120" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-120"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-121"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-121" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-121"></a>    <span class="c1"># Which agent should be used for the "Evaluate" button.</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-122"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-122" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-122"></a>    <span class="c1"># Values: "auto" or one of self._agent_names (if any exist)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-123"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-123" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-123"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">eval_agent_choice</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-124"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-124" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-124"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-125"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-125" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-125"></a>    <span class="c1"># Create board first</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-126"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-126" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-126"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_board</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-127"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-127" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-127"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-128"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-128" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-128"></a>    <span class="c1"># timing row (must exist before get_widget())</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-129"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-129" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-129"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_status_bar</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-130"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-130" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-130"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-131"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-131" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-131"></a>    <span class="c1"># Generate buttons for inserting the tokens:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-132"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-132" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-132"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_buttons</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-133"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-133" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-133"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-134"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-134" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-134"></a>    <span class="c1"># Create control buttons</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-135"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-135" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-135"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_control_buttons</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-136"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-136" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-136"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-137"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-137" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-137"></a>    <span class="c1"># player selection dropdowns (must exist before get_widget())</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-138"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-138" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-138"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_player_selectors</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-139"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-139" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-139"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-140"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-140" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-140"></a>    <span class="c1"># evaluation row widget (must exist before get_widget())</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-141"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-141" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-141"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_eval_row</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-142"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-142" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-142"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-143"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-143" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-143"></a>    <span class="c1"># Capture clicks on the field</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-144"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-144" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-144"></a>    <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_fig</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">mpl_connect</span><span class="p">(</span><span class="s2">"button_press_event"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on_field_click</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-145"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-145" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-145"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-146"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-146" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-146"></a>    <span class="c1"># Movelist</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-147"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-147" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-147"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_movelist</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-148"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-148" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-148"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-149"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-149" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-149"></a>    <span class="c1"># Redo list</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-150"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-150" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-150"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_redolist</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-151"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-151" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-151"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-152"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-152" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-152"></a>    <span class="c1"># Gameover flag:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-153"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-153" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-153"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">m_gameover</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-154"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-154" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-154"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-155"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-155" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-155"></a>    <span class="c1"># NEW: move list + copy position UI</span>
+</span><span id="src.bitbully.gui_c4.GuiC4--source--__span-0-156"><a id="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-156" name="src.bitbully.gui_c4.GuiC4--source--__codelineno-0-156"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_create_move_list_ui</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
                   </details>
 
@@ -1378,7 +1378,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">agents</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="            Connect4Agent (src.bitbully.agent_interface.Connect4Agent)" href="../interface/#src.bitbully.agent_interface.Connect4Agent">Connect4Agent</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">agents</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="            Connect4Agent (src.bitbully.agent_interface.Connect4Agent)" href="../interface/#src.bitbully.agent_interface.Connect4Agent">Connect4Agent</a></span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1401,7 +1401,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">autoplay</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#bool">bool</a></span><span class="p">(</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(autoplay)">autoplay</span></span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">autoplay</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span><span class="p">(</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(autoplay)">autoplay</span></span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1424,7 +1424,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">eval_agent_choice</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">&#39;auto&#39;</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">eval_agent_choice</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">'auto'</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1516,7 +1516,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_height</span> <span class="o">=</span> <span class="n"><span title="numpy.zeros">zeros</span></span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n"><span title="numpy.zeros(dtype)">dtype</span></span><span class="o">=</span><span class="n"><span title="numpy.int32">int32</span></span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_height</span> <span class="o">=</span> <span class="n"><span title="numpy">np</span></span><span class="o">.</span><span class="n"><span title="numpy.zeros">zeros</span></span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n"><span title="numpy.zeros(dtype)">dtype</span></span><span class="o">=</span><span class="n"><span title="numpy">np</span></span><span class="o">.</span><span class="n"><span title="numpy.int32">int32</span></span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1539,7 +1539,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_logger</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" title="logging.getLogger" href="https://docs.python.org/3/library/logging.html#logging.getLogger">getLogger</a></span><span class="p">(</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(self).__class__.__name__">__name__</span></span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_logger</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/logging.html#module-logging">logging</a></span><span class="o">.</span><span class="n"><a class="autorefs autorefs-external" title="logging.getLogger" href="https://docs.python.org/3/library/logging.html#logging.getLogger">getLogger</a></span><span class="p">(</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)">self</span></span><span class="o">.</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(self).__class__">__class__</span></span><span class="o">.</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(self).__class__.__name__">__name__</span></span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1562,7 +1562,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_movelist</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_movelist</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1585,7 +1585,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_png</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;plain&#39;</span><span class="p">:</span> <span class="n"><span title="png_empty">png_empty</span></span><span class="p">,</span> <span class="s1">&#39;corner&#39;</span><span class="p">:</span> <span class="n"><span title="png_empty_m">png_empty_m</span></span><span class="p">,</span> <span class="s1">&#39;underline&#39;</span><span class="p">:</span> <span class="n"><span title="png_empty_r">png_empty_r</span></span><span class="p">},</span> <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;plain&#39;</span><span class="p">:</span> <span class="n"><span title="png_yellow">png_yellow</span></span><span class="p">,</span> <span class="s1">&#39;corner&#39;</span><span class="p">:</span> <span class="n"><span title="png_yellow_m">png_yellow_m</span></span><span class="p">},</span> <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;plain&#39;</span><span class="p">:</span> <span class="n"><span title="png_red">png_red</span></span><span class="p">,</span> <span class="s1">&#39;corner&#39;</span><span class="p">:</span> <span class="n"><span title="png_red_m">png_red_m</span></span><span class="p">}}</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_png</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s1">'plain'</span><span class="p">:</span> <span class="n">png_empty</span><span class="p">,</span> <span class="s1">'corner'</span><span class="p">:</span> <span class="n">png_empty_m</span><span class="p">,</span> <span class="s1">'underline'</span><span class="p">:</span> <span class="n">png_empty_r</span><span class="p">},</span> <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">'plain'</span><span class="p">:</span> <span class="n">png_yellow</span><span class="p">,</span> <span class="s1">'corner'</span><span class="p">:</span> <span class="n">png_yellow_m</span><span class="p">},</span> <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s1">'plain'</span><span class="p">:</span> <span class="n">png_red</span><span class="p">,</span> <span class="s1">'corner'</span><span class="p">:</span> <span class="n">png_red_m</span><span class="p">}}</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1608,7 +1608,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_redolist</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">m_redolist</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1632,7 +1632,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">notify_output</span><span class="p">:</span> <span class="n"><span title="ipywidgets.widgets.Output">Output</span></span> <span class="o">=</span> <span class="n"><span title="ipywidgets.widgets.Output">Output</span></span><span class="p">()</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">notify_output</span><span class="p">:</span> <span class="n"><span title="ipywidgets.widgets.Output">Output</span></span> <span class="o">=</span> <span class="n"><span title="ipywidgets.widgets">widgets</span></span><span class="o">.</span><span class="n"><span title="ipywidgets.widgets.Output">Output</span></span><span class="p">()</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1655,7 +1655,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">red_player</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)._agent_names">_agent_names</span></span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)._agent_names">_agent_names</span></span> <span class="k">else</span> <span class="s1">&#39;human&#39;</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">red_player</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)">self</span></span><span class="o">.</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)._agent_names">_agent_names</span></span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)">self</span></span><span class="o">.</span><span class="n"><span title="src.bitbully.gui_c4.GuiC4(self)._agent_names">_agent_names</span></span> <span class="k">else</span> <span class="s1">'human'</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1678,7 +1678,7 @@ provides the following main features:</p>
   </span>
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">yellow_player</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">&#39;human&#39;</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">yellow_player</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="s1">'human'</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1710,19 +1710,19 @@ provides the following main features:</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/bitbully/gui_c4.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-986">986</a></span>
-<span class="normal"><a href="#__codelineno-0-987">987</a></span>
-<span class="normal"><a href="#__codelineno-0-988">988</a></span>
-<span class="normal"><a href="#__codelineno-0-989">989</a></span>
-<span class="normal"><a href="#__codelineno-0-990">990</a></span>
-<span class="normal"><a href="#__codelineno-0-991">991</a></span>
-<span class="normal"><a href="#__codelineno-0-992">992</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-986"><a id="__codelineno-0-986" name="__codelineno-0-986"></a><span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-987"><a id="__codelineno-0-987" name="__codelineno-0-987"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Destroy and release the acquired resources.&quot;&quot;&quot;</span>
-</span><span id="__span-0-988"><a id="__codelineno-0-988" name="__codelineno-0-988"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m_fig</span><span class="p">)</span>
-</span><span id="__span-0-989"><a id="__codelineno-0-989" name="__codelineno-0-989"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">agents</span>
-</span><span id="__span-0-990"><a id="__codelineno-0-990" name="__codelineno-0-990"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_axs</span>
-</span><span id="__span-0-991"><a id="__codelineno-0-991" name="__codelineno-0-991"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_fig</span>
-</span><span id="__span-0-992"><a id="__codelineno-0-992" name="__codelineno-0-992"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-986">986</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-987">987</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-988">988</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-989">989</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-990">990</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-991">991</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-992">992</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-986"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-986" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-986"></a><span class="k">def</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-987"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-987" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-987"></a><span class="w">    </span><span class="sd">"""Destroy and release the acquired resources."""</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-988"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-988" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-988"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m_fig</span><span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-989"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-989" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-989"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">agents</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-990"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-990" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-990"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_axs</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-991"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-991" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-991"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">m_fig</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.destroy--source--__span-0-992"><a id="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-992" name="src.bitbully.gui_c4.GuiC4.destroy--source--__codelineno-0-992"></a>    <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1747,9 +1747,9 @@ provides the following main features:</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <p>Generally, you should this method to retreive and display the widget.</p>
-<div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">ipympl</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">c4gui</span> <span class="o">=</span> <span class="n">GuiC4</span><span class="p">()</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">display</span><span class="p">(</span><span class="n">c4gui</span><span class="o">.</span><span class="n">get_widget</span><span class="p">())</span>
+<div class="language-pycon highlight"><pre><span></span><code><span id="src.bitbully.gui_c4.GuiC4.get_widget--__span-0-1"><a id="src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-1" name="src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-1" href="#src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">ipympl</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--__span-0-2"><a id="src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-2" name="src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-2" href="#src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">c4gui</span> <span class="o">=</span> <span class="n">GuiC4</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--__span-0-3"><a id="src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-3" name="src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-3" href="#src.bitbully.gui_c4.GuiC4.get_widget--__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">display</span><span class="p">(</span><span class="n">c4gui</span><span class="o">.</span><span class="n">get_widget</span><span class="p">())</span>
 </span></code></pre></div>
 
 
@@ -1779,207 +1779,207 @@ provides the following main features:</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/bitbully/gui_c4.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-862">862</a></span>
-<span class="normal"><a href="#__codelineno-0-863">863</a></span>
-<span class="normal"><a href="#__codelineno-0-864">864</a></span>
-<span class="normal"><a href="#__codelineno-0-865">865</a></span>
-<span class="normal"><a href="#__codelineno-0-866">866</a></span>
-<span class="normal"><a href="#__codelineno-0-867">867</a></span>
-<span class="normal"><a href="#__codelineno-0-868">868</a></span>
-<span class="normal"><a href="#__codelineno-0-869">869</a></span>
-<span class="normal"><a href="#__codelineno-0-870">870</a></span>
-<span class="normal"><a href="#__codelineno-0-871">871</a></span>
-<span class="normal"><a href="#__codelineno-0-872">872</a></span>
-<span class="normal"><a href="#__codelineno-0-873">873</a></span>
-<span class="normal"><a href="#__codelineno-0-874">874</a></span>
-<span class="normal"><a href="#__codelineno-0-875">875</a></span>
-<span class="normal"><a href="#__codelineno-0-876">876</a></span>
-<span class="normal"><a href="#__codelineno-0-877">877</a></span>
-<span class="normal"><a href="#__codelineno-0-878">878</a></span>
-<span class="normal"><a href="#__codelineno-0-879">879</a></span>
-<span class="normal"><a href="#__codelineno-0-880">880</a></span>
-<span class="normal"><a href="#__codelineno-0-881">881</a></span>
-<span class="normal"><a href="#__codelineno-0-882">882</a></span>
-<span class="normal"><a href="#__codelineno-0-883">883</a></span>
-<span class="normal"><a href="#__codelineno-0-884">884</a></span>
-<span class="normal"><a href="#__codelineno-0-885">885</a></span>
-<span class="normal"><a href="#__codelineno-0-886">886</a></span>
-<span class="normal"><a href="#__codelineno-0-887">887</a></span>
-<span class="normal"><a href="#__codelineno-0-888">888</a></span>
-<span class="normal"><a href="#__codelineno-0-889">889</a></span>
-<span class="normal"><a href="#__codelineno-0-890">890</a></span>
-<span class="normal"><a href="#__codelineno-0-891">891</a></span>
-<span class="normal"><a href="#__codelineno-0-892">892</a></span>
-<span class="normal"><a href="#__codelineno-0-893">893</a></span>
-<span class="normal"><a href="#__codelineno-0-894">894</a></span>
-<span class="normal"><a href="#__codelineno-0-895">895</a></span>
-<span class="normal"><a href="#__codelineno-0-896">896</a></span>
-<span class="normal"><a href="#__codelineno-0-897">897</a></span>
-<span class="normal"><a href="#__codelineno-0-898">898</a></span>
-<span class="normal"><a href="#__codelineno-0-899">899</a></span>
-<span class="normal"><a href="#__codelineno-0-900">900</a></span>
-<span class="normal"><a href="#__codelineno-0-901">901</a></span>
-<span class="normal"><a href="#__codelineno-0-902">902</a></span>
-<span class="normal"><a href="#__codelineno-0-903">903</a></span>
-<span class="normal"><a href="#__codelineno-0-904">904</a></span>
-<span class="normal"><a href="#__codelineno-0-905">905</a></span>
-<span class="normal"><a href="#__codelineno-0-906">906</a></span>
-<span class="normal"><a href="#__codelineno-0-907">907</a></span>
-<span class="normal"><a href="#__codelineno-0-908">908</a></span>
-<span class="normal"><a href="#__codelineno-0-909">909</a></span>
-<span class="normal"><a href="#__codelineno-0-910">910</a></span>
-<span class="normal"><a href="#__codelineno-0-911">911</a></span>
-<span class="normal"><a href="#__codelineno-0-912">912</a></span>
-<span class="normal"><a href="#__codelineno-0-913">913</a></span>
-<span class="normal"><a href="#__codelineno-0-914">914</a></span>
-<span class="normal"><a href="#__codelineno-0-915">915</a></span>
-<span class="normal"><a href="#__codelineno-0-916">916</a></span>
-<span class="normal"><a href="#__codelineno-0-917">917</a></span>
-<span class="normal"><a href="#__codelineno-0-918">918</a></span>
-<span class="normal"><a href="#__codelineno-0-919">919</a></span>
-<span class="normal"><a href="#__codelineno-0-920">920</a></span>
-<span class="normal"><a href="#__codelineno-0-921">921</a></span>
-<span class="normal"><a href="#__codelineno-0-922">922</a></span>
-<span class="normal"><a href="#__codelineno-0-923">923</a></span>
-<span class="normal"><a href="#__codelineno-0-924">924</a></span>
-<span class="normal"><a href="#__codelineno-0-925">925</a></span>
-<span class="normal"><a href="#__codelineno-0-926">926</a></span>
-<span class="normal"><a href="#__codelineno-0-927">927</a></span>
-<span class="normal"><a href="#__codelineno-0-928">928</a></span>
-<span class="normal"><a href="#__codelineno-0-929">929</a></span>
-<span class="normal"><a href="#__codelineno-0-930">930</a></span>
-<span class="normal"><a href="#__codelineno-0-931">931</a></span>
-<span class="normal"><a href="#__codelineno-0-932">932</a></span>
-<span class="normal"><a href="#__codelineno-0-933">933</a></span>
-<span class="normal"><a href="#__codelineno-0-934">934</a></span>
-<span class="normal"><a href="#__codelineno-0-935">935</a></span>
-<span class="normal"><a href="#__codelineno-0-936">936</a></span>
-<span class="normal"><a href="#__codelineno-0-937">937</a></span>
-<span class="normal"><a href="#__codelineno-0-938">938</a></span>
-<span class="normal"><a href="#__codelineno-0-939">939</a></span>
-<span class="normal"><a href="#__codelineno-0-940">940</a></span>
-<span class="normal"><a href="#__codelineno-0-941">941</a></span>
-<span class="normal"><a href="#__codelineno-0-942">942</a></span>
-<span class="normal"><a href="#__codelineno-0-943">943</a></span>
-<span class="normal"><a href="#__codelineno-0-944">944</a></span>
-<span class="normal"><a href="#__codelineno-0-945">945</a></span>
-<span class="normal"><a href="#__codelineno-0-946">946</a></span>
-<span class="normal"><a href="#__codelineno-0-947">947</a></span>
-<span class="normal"><a href="#__codelineno-0-948">948</a></span>
-<span class="normal"><a href="#__codelineno-0-949">949</a></span>
-<span class="normal"><a href="#__codelineno-0-950">950</a></span>
-<span class="normal"><a href="#__codelineno-0-951">951</a></span>
-<span class="normal"><a href="#__codelineno-0-952">952</a></span>
-<span class="normal"><a href="#__codelineno-0-953">953</a></span>
-<span class="normal"><a href="#__codelineno-0-954">954</a></span>
-<span class="normal"><a href="#__codelineno-0-955">955</a></span>
-<span class="normal"><a href="#__codelineno-0-956">956</a></span>
-<span class="normal"><a href="#__codelineno-0-957">957</a></span>
-<span class="normal"><a href="#__codelineno-0-958">958</a></span>
-<span class="normal"><a href="#__codelineno-0-959">959</a></span>
-<span class="normal"><a href="#__codelineno-0-960">960</a></span>
-<span class="normal"><a href="#__codelineno-0-961">961</a></span>
-<span class="normal"><a href="#__codelineno-0-962">962</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-862"><a id="__codelineno-0-862" name="__codelineno-0-862"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AppLayout</span><span class="p">:</span>
-</span><span id="__span-0-863"><a id="__codelineno-0-863" name="__codelineno-0-863"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the widget.</span>
-</span><span id="__span-0-864"><a id="__codelineno-0-864" name="__codelineno-0-864"></a>
-</span><span id="__span-0-865"><a id="__codelineno-0-865" name="__codelineno-0-865"></a><span class="sd">    Examples:</span>
-</span><span id="__span-0-866"><a id="__codelineno-0-866" name="__codelineno-0-866"></a><span class="sd">        Generally, you should this method to retreive and display the widget.</span>
-</span><span id="__span-0-867"><a id="__codelineno-0-867" name="__codelineno-0-867"></a>
-</span><span id="__span-0-868"><a id="__codelineno-0-868" name="__codelineno-0-868"></a><span class="sd">        ```pycon</span>
-</span><span id="__span-0-869"><a id="__codelineno-0-869" name="__codelineno-0-869"></a><span class="sd">        &gt;&gt;&gt; %matplotlib ipympl</span>
-</span><span id="__span-0-870"><a id="__codelineno-0-870" name="__codelineno-0-870"></a><span class="sd">        &gt;&gt;&gt; c4gui = GuiC4()</span>
-</span><span id="__span-0-871"><a id="__codelineno-0-871" name="__codelineno-0-871"></a><span class="sd">        &gt;&gt;&gt; display(c4gui.get_widget())</span>
-</span><span id="__span-0-872"><a id="__codelineno-0-872" name="__codelineno-0-872"></a><span class="sd">        ```</span>
-</span><span id="__span-0-873"><a id="__codelineno-0-873" name="__codelineno-0-873"></a>
-</span><span id="__span-0-874"><a id="__codelineno-0-874" name="__codelineno-0-874"></a><span class="sd">    Returns:</span>
-</span><span id="__span-0-875"><a id="__codelineno-0-875" name="__codelineno-0-875"></a><span class="sd">        AppLayout: the widget.</span>
-</span><span id="__span-0-876"><a id="__codelineno-0-876" name="__codelineno-0-876"></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="__span-0-877"><a id="__codelineno-0-877" name="__codelineno-0-877"></a>    <span class="c1"># Arrange buttons in a row</span>
-</span><span id="__span-0-878"><a id="__codelineno-0-878" name="__codelineno-0-878"></a>    <span class="n">insert_button_row</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
-</span><span id="__span-0-879"><a id="__codelineno-0-879" name="__codelineno-0-879"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">m_insert_buttons</span><span class="p">,</span>
-</span><span id="__span-0-880"><a id="__codelineno-0-880" name="__codelineno-0-880"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
-</span><span id="__span-0-881"><a id="__codelineno-0-881" name="__codelineno-0-881"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-</span><span id="__span-0-882"><a id="__codelineno-0-882" name="__codelineno-0-882"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;row&quot;</span><span class="p">,</span>
-</span><span id="__span-0-883"><a id="__codelineno-0-883" name="__codelineno-0-883"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">&quot;space-between&quot;</span><span class="p">,</span>
-</span><span id="__span-0-884"><a id="__codelineno-0-884" name="__codelineno-0-884"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
-</span><span id="__span-0-885"><a id="__codelineno-0-885" name="__codelineno-0-885"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">&quot;100%&quot;</span><span class="p">,</span>
-</span><span id="__span-0-886"><a id="__codelineno-0-886" name="__codelineno-0-886"></a>            <span class="n">padding</span><span class="o">=</span><span class="s2">&quot;0px 5px 0px 5px&quot;</span><span class="p">,</span>  <span class="c1"># CHANGED: more left than right</span>
-</span><span id="__span-0-887"><a id="__codelineno-0-887" name="__codelineno-0-887"></a>        <span class="p">),</span>
-</span><span id="__span-0-888"><a id="__codelineno-0-888" name="__codelineno-0-888"></a>    <span class="p">)</span>
-</span><span id="__span-0-889"><a id="__codelineno-0-889" name="__codelineno-0-889"></a>
-</span><span id="__span-0-890"><a id="__codelineno-0-890" name="__codelineno-0-890"></a>    <span class="n">column_label_row</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_column_labels</span><span class="p">()</span>
-</span><span id="__span-0-891"><a id="__codelineno-0-891" name="__codelineno-0-891"></a>
-</span><span id="__span-0-892"><a id="__codelineno-0-892" name="__codelineno-0-892"></a>    <span class="n">board_figure_row</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
-</span><span id="__span-0-893"><a id="__codelineno-0-893" name="__codelineno-0-893"></a>        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">],</span>
-</span><span id="__span-0-894"><a id="__codelineno-0-894" name="__codelineno-0-894"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
-</span><span id="__span-0-895"><a id="__codelineno-0-895" name="__codelineno-0-895"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">&quot;100%&quot;</span><span class="p">,</span>
-</span><span id="__span-0-896"><a id="__codelineno-0-896" name="__codelineno-0-896"></a>            <span class="n">padding</span><span class="o">=</span><span class="s2">&quot;0px 0px 0px 0px&quot;</span><span class="p">,</span>  <span class="c1"># CHANGED: match buttons</span>
-</span><span id="__span-0-897"><a id="__codelineno-0-897" name="__codelineno-0-897"></a>        <span class="p">),</span>
-</span><span id="__span-0-898"><a id="__codelineno-0-898" name="__codelineno-0-898"></a>    <span class="p">)</span>
-</span><span id="__span-0-899"><a id="__codelineno-0-899" name="__codelineno-0-899"></a>
-</span><span id="__span-0-900"><a id="__codelineno-0-900" name="__codelineno-0-900"></a>    <span class="n">board_container</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span>
-</span><span id="__span-0-901"><a id="__codelineno-0-901" name="__codelineno-0-901"></a>        <span class="p">[</span>
-</span><span id="__span-0-902"><a id="__codelineno-0-902" name="__codelineno-0-902"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">player_select_row</span><span class="p">,</span>
-</span><span id="__span-0-903"><a id="__codelineno-0-903" name="__codelineno-0-903"></a>            <span class="n">insert_button_row</span><span class="p">,</span>
-</span><span id="__span-0-904"><a id="__codelineno-0-904" name="__codelineno-0-904"></a>            <span class="n">board_figure_row</span><span class="p">,</span>
-</span><span id="__span-0-905"><a id="__codelineno-0-905" name="__codelineno-0-905"></a>            <span class="n">column_label_row</span><span class="p">,</span>
-</span><span id="__span-0-906"><a id="__codelineno-0-906" name="__codelineno-0-906"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">m_eval_row</span><span class="p">,</span>
-</span><span id="__span-0-907"><a id="__codelineno-0-907" name="__codelineno-0-907"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">m_time_row</span><span class="p">,</span>
-</span><span id="__span-0-908"><a id="__codelineno-0-908" name="__codelineno-0-908"></a>        <span class="p">],</span>
-</span><span id="__span-0-909"><a id="__codelineno-0-909" name="__codelineno-0-909"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
-</span><span id="__span-0-910"><a id="__codelineno-0-910" name="__codelineno-0-910"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-</span><span id="__span-0-911"><a id="__codelineno-0-911" name="__codelineno-0-911"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;column&quot;</span><span class="p">,</span>
-</span><span id="__span-0-912"><a id="__codelineno-0-912" name="__codelineno-0-912"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;stretch&quot;</span><span class="p">,</span>
-</span><span id="__span-0-913"><a id="__codelineno-0-913" name="__codelineno-0-913"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">&quot;420px&quot;</span><span class="p">,</span>
-</span><span id="__span-0-914"><a id="__codelineno-0-914" name="__codelineno-0-914"></a>        <span class="p">),</span>
-</span><span id="__span-0-915"><a id="__codelineno-0-915" name="__codelineno-0-915"></a>    <span class="p">)</span>
-</span><span id="__span-0-916"><a id="__codelineno-0-916" name="__codelineno-0-916"></a>
-</span><span id="__span-0-917"><a id="__codelineno-0-917" name="__codelineno-0-917"></a>    <span class="n">control_buttons_col</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
-</span><span id="__span-0-918"><a id="__codelineno-0-918" name="__codelineno-0-918"></a>        <span class="p">[</span><span class="n">VBox</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m_control_buttons</span><span class="o">.</span><span class="n">values</span><span class="p">()))],</span>
-</span><span id="__span-0-919"><a id="__codelineno-0-919" name="__codelineno-0-919"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
-</span><span id="__span-0-920"><a id="__codelineno-0-920" name="__codelineno-0-920"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-</span><span id="__span-0-921"><a id="__codelineno-0-921" name="__codelineno-0-921"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;row wrap&quot;</span><span class="p">,</span>
-</span><span id="__span-0-922"><a id="__codelineno-0-922" name="__codelineno-0-922"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">&quot;flex-end&quot;</span><span class="p">,</span>
-</span><span id="__span-0-923"><a id="__codelineno-0-923" name="__codelineno-0-923"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;center&quot;</span><span class="p">,</span>
-</span><span id="__span-0-924"><a id="__codelineno-0-924" name="__codelineno-0-924"></a>        <span class="p">),</span>
-</span><span id="__span-0-925"><a id="__codelineno-0-925" name="__codelineno-0-925"></a>    <span class="p">)</span>
-</span><span id="__span-0-926"><a id="__codelineno-0-926" name="__codelineno-0-926"></a>
-</span><span id="__span-0-927"><a id="__codelineno-0-927" name="__codelineno-0-927"></a>    <span class="n">right</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span>
-</span><span id="__span-0-928"><a id="__codelineno-0-928" name="__codelineno-0-928"></a>        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">move_list_row</span><span class="p">],</span>
-</span><span id="__span-0-929"><a id="__codelineno-0-929" name="__codelineno-0-929"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
-</span><span id="__span-0-930"><a id="__codelineno-0-930" name="__codelineno-0-930"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-</span><span id="__span-0-931"><a id="__codelineno-0-931" name="__codelineno-0-931"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;column&quot;</span><span class="p">,</span>
-</span><span id="__span-0-932"><a id="__codelineno-0-932" name="__codelineno-0-932"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">&quot;flex-start&quot;</span><span class="p">,</span>
-</span><span id="__span-0-933"><a id="__codelineno-0-933" name="__codelineno-0-933"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;stretch&quot;</span><span class="p">,</span>
-</span><span id="__span-0-934"><a id="__codelineno-0-934" name="__codelineno-0-934"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">&quot;200px&quot;</span><span class="p">,</span>
-</span><span id="__span-0-935"><a id="__codelineno-0-935" name="__codelineno-0-935"></a>            <span class="n">height</span><span class="o">=</span><span class="s2">&quot;90%&quot;</span><span class="p">,</span>
-</span><span id="__span-0-936"><a id="__codelineno-0-936" name="__codelineno-0-936"></a>            <span class="n">flex</span><span class="o">=</span><span class="s2">&quot;1 1 auto&quot;</span><span class="p">,</span>
-</span><span id="__span-0-937"><a id="__codelineno-0-937" name="__codelineno-0-937"></a>        <span class="p">),</span>
-</span><span id="__span-0-938"><a id="__codelineno-0-938" name="__codelineno-0-938"></a>    <span class="p">)</span>
-</span><span id="__span-0-939"><a id="__codelineno-0-939" name="__codelineno-0-939"></a>
-</span><span id="__span-0-940"><a id="__codelineno-0-940" name="__codelineno-0-940"></a>    <span class="n">main</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
-</span><span id="__span-0-941"><a id="__codelineno-0-941" name="__codelineno-0-941"></a>        <span class="p">[</span>
-</span><span id="__span-0-942"><a id="__codelineno-0-942" name="__codelineno-0-942"></a>            <span class="n">board_container</span><span class="p">,</span>
-</span><span id="__span-0-943"><a id="__codelineno-0-943" name="__codelineno-0-943"></a>            <span class="n">right</span><span class="p">,</span>
-</span><span id="__span-0-944"><a id="__codelineno-0-944" name="__codelineno-0-944"></a>        <span class="p">],</span>
-</span><span id="__span-0-945"><a id="__codelineno-0-945" name="__codelineno-0-945"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
-</span><span id="__span-0-946"><a id="__codelineno-0-946" name="__codelineno-0-946"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">&quot;flex&quot;</span><span class="p">,</span>
-</span><span id="__span-0-947"><a id="__codelineno-0-947" name="__codelineno-0-947"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">&quot;row&quot;</span><span class="p">,</span>
-</span><span id="__span-0-948"><a id="__codelineno-0-948" name="__codelineno-0-948"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">&quot;flex-start&quot;</span><span class="p">,</span>
-</span><span id="__span-0-949"><a id="__codelineno-0-949" name="__codelineno-0-949"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">&quot;flex-start&quot;</span><span class="p">,</span>
-</span><span id="__span-0-950"><a id="__codelineno-0-950" name="__codelineno-0-950"></a>            <span class="n">gap</span><span class="o">=</span><span class="s2">&quot;5px&quot;</span><span class="p">,</span>
-</span><span id="__span-0-951"><a id="__codelineno-0-951" name="__codelineno-0-951"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">&quot;100%&quot;</span><span class="p">,</span>
-</span><span id="__span-0-952"><a id="__codelineno-0-952" name="__codelineno-0-952"></a>        <span class="p">),</span>
-</span><span id="__span-0-953"><a id="__codelineno-0-953" name="__codelineno-0-953"></a>    <span class="p">)</span>
-</span><span id="__span-0-954"><a id="__codelineno-0-954" name="__codelineno-0-954"></a>
-</span><span id="__span-0-955"><a id="__codelineno-0-955" name="__codelineno-0-955"></a>    <span class="k">return</span> <span class="n">AppLayout</span><span class="p">(</span>
-</span><span id="__span-0-956"><a id="__codelineno-0-956" name="__codelineno-0-956"></a>        <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-957"><a id="__codelineno-0-957" name="__codelineno-0-957"></a>        <span class="n">left_sidebar</span><span class="o">=</span><span class="n">control_buttons_col</span><span class="p">,</span>
-</span><span id="__span-0-958"><a id="__codelineno-0-958" name="__codelineno-0-958"></a>        <span class="n">center</span><span class="o">=</span><span class="n">main</span><span class="p">,</span>
-</span><span id="__span-0-959"><a id="__codelineno-0-959" name="__codelineno-0-959"></a>        <span class="n">right_sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-960"><a id="__codelineno-0-960" name="__codelineno-0-960"></a>        <span class="n">footer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-961"><a id="__codelineno-0-961" name="__codelineno-0-961"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span><span class="n">grid_gap</span><span class="o">=</span><span class="s2">&quot;0px&quot;</span><span class="p">),</span>
-</span><span id="__span-0-962"><a id="__codelineno-0-962" name="__codelineno-0-962"></a>    <span class="p">)</span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-862">862</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-863">863</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-864">864</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-865">865</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-866">866</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-867">867</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-868">868</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-869">869</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-870">870</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-871">871</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-872">872</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-873">873</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-874">874</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-875">875</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-876">876</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-877">877</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-878">878</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-879">879</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-880">880</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-881">881</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-882">882</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-883">883</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-884">884</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-885">885</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-886">886</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-887">887</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-888">888</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-889">889</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-890">890</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-891">891</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-892">892</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-893">893</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-894">894</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-895">895</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-896">896</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-897">897</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-898">898</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-899">899</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-900">900</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-901">901</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-902">902</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-903">903</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-904">904</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-905">905</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-906">906</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-907">907</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-908">908</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-909">909</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-910">910</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-911">911</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-912">912</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-913">913</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-914">914</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-915">915</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-916">916</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-917">917</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-918">918</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-919">919</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-920">920</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-921">921</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-922">922</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-923">923</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-924">924</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-925">925</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-926">926</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-927">927</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-928">928</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-929">929</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-930">930</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-931">931</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-932">932</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-933">933</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-934">934</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-935">935</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-936">936</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-937">937</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-938">938</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-939">939</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-940">940</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-941">941</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-942">942</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-943">943</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-944">944</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-945">945</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-946">946</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-947">947</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-948">948</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-949">949</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-950">950</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-951">951</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-952">952</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-953">953</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-954">954</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-955">955</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-956">956</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-957">957</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-958">958</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-959">959</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-960">960</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-961">961</a></span>
+<span class="normal"><a href="#src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-962">962</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-862"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-862" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-862"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_widget</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AppLayout</span><span class="p">:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-863"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-863" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-863"></a><span class="w">    </span><span class="sd">"""Get the widget.</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-864"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-864" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-864"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-865"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-865" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-865"></a><span class="sd">    Examples:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-866"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-866" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-866"></a><span class="sd">        Generally, you should this method to retreive and display the widget.</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-867"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-867" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-867"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-868"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-868" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-868"></a><span class="sd">        ```pycon</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-869"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-869" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-869"></a><span class="sd">        &gt;&gt;&gt; %matplotlib ipympl</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-870"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-870" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-870"></a><span class="sd">        &gt;&gt;&gt; c4gui = GuiC4()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-871"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-871" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-871"></a><span class="sd">        &gt;&gt;&gt; display(c4gui.get_widget())</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-872"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-872" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-872"></a><span class="sd">        ```</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-873"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-873" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-873"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-874"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-874" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-874"></a><span class="sd">    Returns:</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-875"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-875" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-875"></a><span class="sd">        AppLayout: the widget.</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-876"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-876" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-876"></a><span class="sd">    """</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-877"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-877" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-877"></a>    <span class="c1"># Arrange buttons in a row</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-878"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-878" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-878"></a>    <span class="n">insert_button_row</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-879"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-879" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-879"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">m_insert_buttons</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-880"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-880" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-880"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-881"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-881" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-881"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-882"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-882" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-882"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"row"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-883"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-883" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-883"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">"space-between"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-884"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-884" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-884"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-885"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-885" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-885"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-886"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-886" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-886"></a>            <span class="n">padding</span><span class="o">=</span><span class="s2">"0px 5px 0px 5px"</span><span class="p">,</span>  <span class="c1"># CHANGED: more left than right</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-887"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-887" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-887"></a>        <span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-888"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-888" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-888"></a>    <span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-889"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-889" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-889"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-890"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-890" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-890"></a>    <span class="n">column_label_row</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_column_labels</span><span class="p">()</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-891"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-891" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-891"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-892"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-892" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-892"></a>    <span class="n">board_figure_row</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-893"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-893" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-893"></a>        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">],</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-894"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-894" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-894"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-895"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-895" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-895"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-896"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-896" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-896"></a>            <span class="n">padding</span><span class="o">=</span><span class="s2">"0px 0px 0px 0px"</span><span class="p">,</span>  <span class="c1"># CHANGED: match buttons</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-897"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-897" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-897"></a>        <span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-898"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-898" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-898"></a>    <span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-899"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-899" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-899"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-900"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-900" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-900"></a>    <span class="n">board_container</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-901"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-901" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-901"></a>        <span class="p">[</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-902"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-902" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-902"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">player_select_row</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-903"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-903" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-903"></a>            <span class="n">insert_button_row</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-904"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-904" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-904"></a>            <span class="n">board_figure_row</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-905"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-905" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-905"></a>            <span class="n">column_label_row</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-906"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-906" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-906"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">m_eval_row</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-907"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-907" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-907"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">m_time_row</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-908"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-908" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-908"></a>        <span class="p">],</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-909"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-909" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-909"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-910"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-910" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-910"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-911"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-911" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-911"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-912"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-912" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-912"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">"stretch"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-913"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-913" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-913"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">"420px"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-914"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-914" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-914"></a>        <span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-915"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-915" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-915"></a>    <span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-916"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-916" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-916"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-917"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-917" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-917"></a>    <span class="n">control_buttons_col</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-918"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-918" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-918"></a>        <span class="p">[</span><span class="n">VBox</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m_control_buttons</span><span class="o">.</span><span class="n">values</span><span class="p">()))],</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-919"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-919" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-919"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-920"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-920" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-920"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-921"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-921" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-921"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"row wrap"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-922"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-922" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-922"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">"flex-end"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-923"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-923" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-923"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-924"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-924" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-924"></a>        <span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-925"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-925" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-925"></a>    <span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-926"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-926" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-926"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-927"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-927" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-927"></a>    <span class="n">right</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-928"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-928" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-928"></a>        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">move_list_row</span><span class="p">],</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-929"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-929" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-929"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-930"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-930" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-930"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-931"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-931" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-931"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"column"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-932"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-932" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-932"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">"flex-start"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-933"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-933" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-933"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">"stretch"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-934"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-934" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-934"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">"200px"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-935"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-935" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-935"></a>            <span class="n">height</span><span class="o">=</span><span class="s2">"90%"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-936"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-936" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-936"></a>            <span class="n">flex</span><span class="o">=</span><span class="s2">"1 1 auto"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-937"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-937" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-937"></a>        <span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-938"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-938" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-938"></a>    <span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-939"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-939" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-939"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-940"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-940" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-940"></a>    <span class="n">main</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-941"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-941" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-941"></a>        <span class="p">[</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-942"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-942" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-942"></a>            <span class="n">board_container</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-943"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-943" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-943"></a>            <span class="n">right</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-944"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-944" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-944"></a>        <span class="p">],</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-945"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-945" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-945"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-946"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-946" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-946"></a>            <span class="n">display</span><span class="o">=</span><span class="s2">"flex"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-947"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-947" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-947"></a>            <span class="n">flex_flow</span><span class="o">=</span><span class="s2">"row"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-948"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-948" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-948"></a>            <span class="n">align_items</span><span class="o">=</span><span class="s2">"flex-start"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-949"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-949" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-949"></a>            <span class="n">justify_content</span><span class="o">=</span><span class="s2">"flex-start"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-950"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-950" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-950"></a>            <span class="n">gap</span><span class="o">=</span><span class="s2">"5px"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-951"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-951" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-951"></a>            <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-952"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-952" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-952"></a>        <span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-953"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-953" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-953"></a>    <span class="p">)</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-954"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-954" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-954"></a>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-955"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-955" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-955"></a>    <span class="k">return</span> <span class="n">AppLayout</span><span class="p">(</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-956"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-956" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-956"></a>        <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-957"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-957" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-957"></a>        <span class="n">left_sidebar</span><span class="o">=</span><span class="n">control_buttons_col</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-958"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-958" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-958"></a>        <span class="n">center</span><span class="o">=</span><span class="n">main</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-959"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-959" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-959"></a>        <span class="n">right_sidebar</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-960"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-960" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-960"></a>        <span class="n">footer</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-961"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-961" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-961"></a>        <span class="n">layout</span><span class="o">=</span><span class="n">Layout</span><span class="p">(</span><span class="n">grid_gap</span><span class="o">=</span><span class="s2">"0px"</span><span class="p">),</span>
+</span><span id="src.bitbully.gui_c4.GuiC4.get_widget--source--__span-0-962"><a id="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-962" name="src.bitbully.gui_c4.GuiC4.get_widget--source--__codelineno-0-962"></a>    <span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2051,10 +2051,10 @@ provides the following main features:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "content.code.select"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "content.code.select"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

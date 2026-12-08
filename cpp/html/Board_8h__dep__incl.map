@@ -1,32 +1,32 @@
 <map id="src/Board.h" name="src/Board.h">
-<area shape="rect" id="Node000001" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="891,5,986,31"/>
-<area shape="rect" id="Node000002" href="$BitBully_8h.html" title="Connect&#45;4 search engine that operates on BitBully::Board." alt="" coords="411,152,517,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="878,26,694,45,603,60,567,70,540,81,518,97,499,116,473,153,468,150,495,113,514,93,537,76,565,65,602,55,693,39,877,21"/>
-<area shape="rect" id="Node000007" href="$bitbully__core_8cpp.html" title="pybind11 bindings exposing the C++ engine to Python." alt="" coords="801,233,957,258"/>
-<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="957,41,973,69,986,104,992,142,989,161,982,179,968,198,950,213,912,235,909,230,947,209,964,194,978,176,984,159,986,142,981,106,968,71,952,43"/>
-<area shape="rect" id="Node000008" href="$src_2main_8cpp.html" title="Benchmark driver comparing BitBully against Pascal Pons&#39; Connect&#45;4 solver." alt="" coords="993,233,1098,258"/>
-<area shape="poly" id="edge17_Node000001_Node000008" title=" " alt="" coords="966,38,984,56,1000,77,1020,120,1033,164,1047,232,1041,233,1028,165,1015,122,995,80,980,59,962,42"/>
-<area shape="rect" id="Node000009" href="$Board_8cpp.html" title="Implementation of the BitBully::Board bitboard primitives." alt="" coords="1094,79,1205,104"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="986,32,1116,76,1114,81,984,37"/>
-<area shape="rect" id="Node000010" href="$OpeningBook_8h.html" title="Read&#45;only access to BitBully&#39;s pre&#45;computed Connect&#45;4 opening books." alt="" coords="551,79,695,104"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="878,36,674,81,673,76,877,30"/>
-<area shape="rect" id="Node000012" href="$TranspositionTable_8h.html" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="783,79,961,104"/>
-<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="920,43,885,80,881,77,916,39"/>
-<area shape="rect" id="Node000003" href="$quick__solve_8cpp_source.html" title=" " alt="" coords="368,225,560,265"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="467,191,467,225,461,225,461,191"/>
-<area shape="rect" id="Node000004" href="$score__all__moves_8cpp_source.html" title=" " alt="" coords="584,225,776,265"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="509,179,629,223,627,228,507,184"/>
-<area shape="rect" id="Node000005" href="$with__opening__book_8cpp_source.html" title=" " alt="" coords="5,225,197,265"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="399,183,189,228,188,223,397,178"/>
-<area shape="rect" id="Node000006" href="$BitBully_8cpp.html" title="Translation&#45;unit anchor for the BitBully::BitBully solver." alt="" coords="222,233,343,258"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="426,185,310,235,308,230,424,180"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="531,175,789,223,825,230,824,235,787,228,530,180"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="531,170,764,195,970,223,1003,230,1002,235,969,228,763,201,531,175"/>
-<area shape="poly" id="edge10_Node000010_Node000002" title=" " alt="" coords="586,112,491,154,489,149,584,107"/>
-<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="602,116,581,146,578,162,583,175,673,198,825,230,823,235,672,203,580,179,573,162,576,144,597,113"/>
-<area shape="rect" id="Node000011" href="$OpeningBook_8cpp.html" title="Translation&#45;unit anchor for BitBully::OpeningBook." alt="" coords="593,152,751,177"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="641,114,666,150,662,153,636,117"/>
-<area shape="poly" id="edge14_Node000012_Node000002" title=" " alt="" coords="793,109,518,157,517,151,792,104"/>
-<area shape="rect" id="Node000013" href="$TranspositionTable_8cpp.html" title="Translation&#45;unit anchor for BitBully::TranspositionTable." alt="" coords="776,152,968,177"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="875,118,875,152,869,152,869,118"/>
+<area shape="rect" id="Node000001" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="886,5,980,33"/>
+<area shape="rect" id="Node000002" href="$BitBully_8h.html" title="Connect&#45;4 search engine that operates on BitBully::Board." alt="" coords="408,157,514,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="868,25,688,46,599,63,563,72,537,83,515,100,496,120,469,159,466,154,492,116,511,96,534,79,561,67,598,57,688,41,873,24"/>
+<area shape="rect" id="Node000007" href="$bitbully__core_8cpp.html" title="pybind11 bindings exposing the C++ engine to Python." alt="" coords="797,241,952,268"/>
+<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="951,44,968,74,981,110,986,148,984,167,977,186,963,204,946,220,909,243,907,238,943,216,959,201,972,183,978,166,981,148,976,111,963,77,949,49"/>
+<area shape="rect" id="Node000008" href="$src_2main_8cpp.html" title="Benchmark driver comparing BitBully against Pascal Pons&#39; Connect&#45;4 solver." alt="" coords="988,241,1092,268"/>
+<area shape="poly" id="edge17_Node000001_Node000008" title=" " alt="" coords="961,41,979,59,994,80,1014,124,1028,169,1040,242,1036,239,1023,170,1009,125,989,82,975,63,960,46"/>
+<area shape="rect" id="Node000009" href="$Board_8cpp.html" title="Implementation of the BitBully::Board bitboard primitives." alt="" coords="1088,81,1197,109"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="985,36,1108,80,1102,80,984,41"/>
+<area shape="rect" id="Node000010" href="$OpeningBook_8h.html" title="Read&#45;only access to BitBully&#39;s pre&#45;computed Connect&#45;4 opening books." alt="" coords="548,81,691,109"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="868,36,676,83,675,78,873,34"/>
+<area shape="rect" id="Node000012" href="$TranspositionTable_8h.html" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="778,81,954,109"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="913,43,880,83,877,78,909,46"/>
+<area shape="rect" id="Node000003" href="$quick__solve_8cpp_source.html" title=" " alt="" coords="365,232,557,277"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,198,463,233,459,230,459,202"/>
+<area shape="rect" id="Node000004" href="$score__all__moves_8cpp_source.html" title=" " alt="" coords="581,232,773,277"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="510,188,622,232,617,232,509,193"/>
+<area shape="rect" id="Node000005" href="$with__opening__book_8cpp_source.html" title=" " alt="" coords="5,232,197,277"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="393,190,197,234,196,229,393,185"/>
+<area shape="rect" id="Node000006" href="$BitBully_8cpp.html" title="Translation&#45;unit anchor for the BitBully::BitBully solver." alt="" coords="221,241,341,268"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="421,191,311,243,309,238,415,192"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="529,181,786,230,823,240,818,240,784,235,528,187"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="530,177,779,206,964,230,999,240,994,240,963,235,778,211,529,182"/>
+<area shape="poly" id="edge10_Node000010_Node000002" title=" " alt="" coords="580,115,490,159,488,154,575,116"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="597,118,576,153,573,168,579,183,601,205,622,218,645,224,669,225,722,224,752,224,786,230,821,240,816,240,784,235,752,230,722,229,668,231,644,229,620,223,597,209,575,186,568,169,571,151,592,121"/>
+<area shape="rect" id="Node000011" href="$OpeningBook_8cpp.html" title="Translation&#45;unit anchor for BitBully::OpeningBook." alt="" coords="588,157,747,184"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="638,119,662,157,657,155,635,124"/>
+<area shape="poly" id="edge14_Node000012_Node000002" title=" " alt="" coords="776,113,514,162,513,157,781,111"/>
+<area shape="rect" id="Node000013" href="$TranspositionTable_8cpp.html" title="Translation&#45;unit anchor for BitBully::TranspositionTable." alt="" coords="771,157,962,184"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="868,123,868,158,864,155,865,126"/>
 </map>

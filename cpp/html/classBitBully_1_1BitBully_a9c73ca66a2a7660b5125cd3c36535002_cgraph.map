@@ -1,50 +1,50 @@
 <map id="BitBully::BitBully::nullWindow" name="BitBully::BitBully::nullWindow">
-<area shape="rect" id="Node000001" title="Alternative driver based on a binary search of zero&#45;width windows." alt="" coords="5,329,136,369"/>
-<area shape="rect" id="Node000002" href="$classBitBully_1_1Board.html#ab78567ab55b360e6680412a1df03eada" title="Number of plies remaining until the board is full." alt="" coords="371,5,566,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,327,123,269,186,191,267,109,313,72,361,40,374,33,377,38,364,44,316,76,270,113,190,194,127,272,87,330"/>
-<area shape="rect" id="Node000003" href="$classBitBully_1_1BitBully.html#ab560bedc498b3e70e5eddfef4a32b533" title="Negamax search with alpha&#45;beta pruning, transposition table and opening book consultation." alt="" coords="184,369,315,409"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="137,361,171,368,170,374,135,366"/>
-<area shape="poly" id="edge14_Node000003_Node000002" title=" " alt="" coords="254,368,313,179,360,40,366,36,369,40,365,44,318,181,259,369"/>
-<area shape="poly" id="edge15_Node000003_Node000003" title=" " alt="" coords="215,369,213,359,219,350,231,344,249,342,271,345,282,352,279,357,269,350,249,347,232,349,222,354,219,360,221,368"/>
-<area shape="rect" id="Node000004" href="$classBitBully_1_1Board.html#a31d1327bf9b59e6fff94d80443c7699e" title="Does the player to move have an immediately winning move?" alt="" coords="381,55,556,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="255,368,307,212,337,133,361,90,367,84,371,88,365,93,342,135,312,214,260,369"/>
-<area shape="rect" id="Node000005" href="$classBitBully_1_1Board.html#a2041fa032b47cab0dba8639a2de17090" title="Number of stones currently placed on the board." alt="" coords="365,104,572,129"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="251,368,261,321,281,259,313,194,335,164,361,139,368,134,371,138,364,143,339,168,318,197,286,261,266,322,256,369"/>
-<area shape="rect" id="Node000006" href="$classBitBully_1_1Board.html#a27969eddcd49d5644c812339aec41ae8" title="Identify moves that create a &quot;double threat&quot; (forced win)." alt="" coords="363,153,575,179"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="254,368,268,331,290,285,321,237,361,196,385,181,388,186,364,200,325,240,295,287,273,333,259,370"/>
-<area shape="rect" id="Node000007" href="$classBitBully_1_1Board.html#aa1a6fa84e11fe0fc5a7abb64ee713cf6" title="Identify candidate moves that yield a tactical advantage." alt="" coords="641,221,840,247"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="257,367,272,337,294,301,324,267,361,240,400,224,441,213,525,204,605,207,673,216,672,221,604,212,525,209,442,218,402,229,364,244,328,270,299,304,276,340,261,370"/>
-<area shape="rect" id="Node000009" href="$classBitBully_1_1Board.html#a952c36a7a0faafbc49ab18f393ff6f6c" title="Compute moves that do not lose immediately." alt="" coords="377,254,561,294"/>
-<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="275,366,315,338,361,310,392,297,394,301,364,315,317,343,278,371"/>
-<area shape="rect" id="Node000010" href="$classBitBully_1_1Board.html#a1935dee0e691ee8b048c1203f6144ce7" title="Bitboard whose set bits mark the next reachable cell of every non&#45;full column." alt="" coords="623,303,859,328"/>
-<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="314,366,362,354,489,334,609,322,609,327,489,339,363,359,315,371"/>
-<area shape="rect" id="Node000011" href="$classBitBully_1_1BitBully.html#a1e12396b723b223a7c473baed2bd4954" title="Was an opening book successfully loaded?" alt="" coords="403,369,534,409"/>
-<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="315,386,390,386,390,391,315,391"/>
-<area shape="rect" id="Node000012" href="$classBitBully_1_1Board.html#a97357373ac0844cd2a7c07c87361131d" title="Mirror the board around its central column." alt="" coords="385,433,552,459"/>
-<area shape="poly" id="edge12_Node000003_Node000012" title=" " alt="" coords="316,405,363,418,400,427,399,433,362,423,314,410"/>
-<area shape="rect" id="Node000014" href="$classBitBully_1_1Board.html#a6ae4995235ad5092e1d7c38fcc990073" title="Pick the best&#45;ranked move from a candidate set using a fixed priority order." alt="" coords="645,633,836,659"/>
-<area shape="poly" id="edge16_Node000003_Node000014" title=" " alt="" coords="263,407,301,470,330,504,364,533,392,549,418,559,465,568,514,572,575,585,695,626,693,631,574,590,513,578,464,573,416,565,390,554,361,538,326,508,297,473,258,410"/>
-<area shape="rect" id="Node000015" href="$classBitBully_1_1Board.html#a651aab94f4519f46a473d895a93736fe" title="Apply a move (already encoded as a single&#45;bit mask) on a copy of this board." alt="" coords="383,483,555,523"/>
-<area shape="poly" id="edge18_Node000003_Node000015" title=" " alt="" coords="275,407,315,438,364,468,383,476,380,481,361,472,312,442,272,411"/>
-<area shape="rect" id="Node000016" href="$classBitBully_1_1MoveList.html#a55c8ef61ddcc488a4bac162d07223489" title="Remove and return the highest&#45;priority move." alt="" coords="383,599,554,624"/>
-<area shape="poly" id="edge20_Node000003_Node000016" title=" " alt="" coords="259,408,273,444,295,490,325,537,364,577,388,591,385,596,361,581,321,540,290,493,268,446,254,410"/>
-<area shape="rect" id="Node000017" href="$classBitBully_1_1Board.html#aa06de3e9e8e077b5e0c6cf75c5a0bd81" title="Software popcount fallback used when no intrinsic is available." alt="" coords="375,649,563,689"/>
-<area shape="poly" id="edge21_Node000003_Node000017" title=" " alt="" coords="257,408,267,455,287,516,319,580,340,609,364,635,370,639,366,643,361,639,336,612,314,582,282,518,262,456,251,409"/>
-<area shape="rect" id="Node000018" href="$classBitBully_1_1BitBully.html#aeeb900218ac6cd155adc27ff4283c904" title="Cheap evaluation: play out the game using safe heuristic moves." alt="" coords="403,713,534,753"/>
-<area shape="poly" id="edge22_Node000003_Node000018" title=" " alt="" coords="255,408,261,465,279,544,293,586,312,627,335,665,364,699,392,716,389,721,361,703,331,668,307,629,288,587,274,545,256,466,249,409"/>
-<area shape="rect" id="Node000019" href="$classBitBully_1_1Board.html#a0d3c307cd8aa9aa2654254b6e801db6b" title="Sort candidate moves into a MoveList using a threat&#45;based heuristic." alt="" coords="371,777,566,803"/>
-<area shape="poly" id="edge24_Node000003_Node000019" title=" " alt="" coords="253,409,255,477,270,572,283,624,303,675,330,722,365,763,371,768,368,773,361,767,325,725,298,677,278,626,264,574,250,477,248,409"/>
-<area shape="rect" id="Node000021" href="$classBitBully_1_1Board.html#ad159897f318e91a46e1c229c08f7b52e" title="Unique 64&#45;bit identifier of the position." alt="" coords="395,827,542,852"/>
-<area shape="poly" id="edge27_Node000003_Node000021" title=" " alt="" coords="256,409,269,496,292,619,307,681,324,737,343,783,365,813,384,826,381,831,361,817,339,786,319,739,302,682,287,620,263,497,251,410"/>
-<area shape="rect" id="Node000008" href="$classBitBully_1_1Board.html#ab27e5321cdbbf9ffec1abe4897ce6ad1" title="Isolate the least significant set bit of a bitboard." alt="" coords="907,436,1052,461"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="781,244,821,262,860,288,894,321,924,357,967,423,962,425,920,360,890,324,857,292,818,267,779,249"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="561,285,644,298,643,303,560,291"/>
-<area shape="rect" id="Node000013" href="$classBitBully_1_1Board.html#a15103f528a6674a3c6a78defe7e91a7b" title="Construct an empty board with player Yellow to move." alt="" coords="659,463,823,488"/>
-<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="553,452,645,462,645,468,552,458"/>
-<area shape="poly" id="edge17_Node000014_Node000008" title=" " alt="" coords="756,631,950,468,954,472,759,635"/>
-<area shape="poly" id="edge19_Node000015_Node000013" title=" " alt="" coords="555,492,645,482,646,488,555,497"/>
-<area shape="poly" id="edge23_Node000018_Node000014" title=" " alt="" coords="533,711,574,698,688,661,690,666,575,703,535,716"/>
-<area shape="poly" id="edge26_Node000019_Node000014" title=" " alt="" coords="539,775,574,762,614,740,653,715,714,666,717,670,656,719,617,745,576,767,540,780"/>
-<area shape="rect" id="Node000020" href="$classBitBully_1_1MoveList.html#a6f8c35f7aad683ec4e1458aa235c7810" title="Insert a (move, score) pair while keeping the queue sorted." alt="" coords="671,770,810,810"/>
-<area shape="poly" id="edge25_Node000019_Node000020" title=" " alt="" coords="566,787,658,787,658,793,566,793"/>
+<area shape="rect" id="Node000001" title="Alternative driver based on a binary search of zero&#45;width windows." alt="" coords="5,342,136,387"/>
+<area shape="rect" id="Node000002" href="$classBitBully_1_1Board.html#ab78567ab55b360e6680412a1df03eada" title="Number of plies remaining until the board is full." alt="" coords="371,5,564,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,341,124,280,186,200,266,115,312,77,361,44,376,37,373,41,363,48,315,81,270,119,190,203,128,284,88,343"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1BitBully.html#ab560bedc498b3e70e5eddfef4a32b533" title="Negamax search with alpha&#45;beta pruning, transposition table and opening book consultation." alt="" coords="184,384,314,428"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,377,170,386,166,389,137,382"/>
+<area shape="poly" id="edge14_Node000003_Node000002" title=" " alt="" coords="254,382,313,187,360,44,368,40,365,44,364,47,318,188,259,384"/>
+<area shape="poly" id="edge15_Node000003_Node000003" title=" " alt="" coords="214,383,213,373,219,365,231,359,249,357,268,359,281,367,276,369,266,364,249,362,232,364,222,369,218,375,219,383"/>
+<area shape="rect" id="Node000004" href="$classBitBully_1_1Board.html#a31d1327bf9b59e6fff94d80443c7699e" title="Does the player to move have an immediately winning move?" alt="" coords="381,57,554,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="255,382,306,222,337,140,360,96,370,91,366,95,364,100,342,142,312,223,260,384"/>
+<area shape="rect" id="Node000005" href="$classBitBully_1_1Board.html#a2041fa032b47cab0dba8639a2de17090" title="Number of stones currently placed on the board." alt="" coords="365,109,570,137"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="251,382,261,334,281,270,313,204,334,174,360,148,370,143,367,147,364,152,339,178,317,207,286,272,266,335,256,384"/>
+<area shape="rect" id="Node000006" href="$classBitBully_1_1Board.html#a27969eddcd49d5644c812339aec41ae8" title="Identify moves that create a &quot;double threat&quot; (forced win)." alt="" coords="362,161,573,189"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="254,382,268,344,290,296,320,247,360,205,382,194,378,198,364,209,325,250,295,299,273,346,259,384"/>
+<area shape="rect" id="Node000007" href="$classBitBully_1_1Board.html#aa1a6fa84e11fe0fc5a7abb64ee713cf6" title="Identify candidate moves that yield a tactical advantage." alt="" coords="640,229,838,257"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="256,382,271,350,293,313,323,277,361,249,398,233,437,222,517,212,595,214,664,225,659,227,594,220,517,218,438,227,400,238,363,253,327,281,298,316,276,353,261,384"/>
+<area shape="rect" id="Node000009" href="$classBitBully_1_1Board.html#a952c36a7a0faafbc49ab18f393ff6f6c" title="Compute moves that do not lose immediately." alt="" coords="376,264,559,308"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="276,381,316,353,361,325,390,313,386,316,363,330,319,357,280,385"/>
+<area shape="rect" id="Node000010" href="$classBitBully_1_1Board.html#a1935dee0e691ee8b048c1203f6144ce7" title="Bitboard whose set bits mark the next reachable cell of every non&#45;full column." alt="" coords="621,315,857,342"/>
+<area shape="poly" id="edge11_Node000003_Node000010" title=" " alt="" coords="313,382,361,369,486,348,608,336,603,339,487,353,363,374,316,386"/>
+<area shape="rect" id="Node000011" href="$classBitBully_1_1BitBully.html#a1e12396b723b223a7c473baed2bd4954" title="Was an opening book successfully loaded?" alt="" coords="402,384,533,428"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="313,403,389,404,384,407,316,408"/>
+<area shape="rect" id="Node000012" href="$classBitBully_1_1Board.html#a97357373ac0844cd2a7c07c87361131d" title="Mirror the board around its central column." alt="" coords="385,452,550,480"/>
+<area shape="poly" id="edge12_Node000003_Node000012" title=" " alt="" coords="314,424,363,438,392,447,387,449,361,443,315,429"/>
+<area shape="rect" id="Node000014" href="$classBitBully_1_1Board.html#a6ae4995235ad5092e1d7c38fcc990073" title="Pick the best&#45;ranked move from a candidate set using a fixed priority order." alt="" coords="644,663,834,690"/>
+<area shape="poly" id="edge16_Node000003_Node000014" title=" " alt="" coords="261,426,301,493,329,529,364,558,392,575,417,584,464,592,513,596,574,609,694,656,689,656,573,614,512,601,463,598,415,590,389,579,360,563,325,532,296,496,260,431"/>
+<area shape="rect" id="Node000015" href="$classBitBully_1_1Board.html#a651aab94f4519f46a473d895a93736fe" title="Apply a move (already encoded as a single&#45;bit mask) on a copy of this board." alt="" coords="382,504,553,548"/>
+<area shape="poly" id="edge18_Node000003_Node000015" title=" " alt="" coords="275,426,316,458,363,489,376,496,371,497,361,493,313,463,275,431"/>
+<area shape="rect" id="Node000016" href="$classBitBully_1_1MoveList.html#a55c8ef61ddcc488a4bac162d07223489" title="Remove and return the highest&#45;priority move." alt="" coords="382,623,553,650"/>
+<area shape="poly" id="edge20_Node000003_Node000016" title=" " alt="" coords="257,426,273,466,295,513,325,561,364,602,383,616,377,616,360,607,320,564,290,515,268,468,256,431"/>
+<area shape="rect" id="Node000017" href="$classBitBully_1_1Board.html#aa06de3e9e8e077b5e0c6cf75c5a0bd81" title="Software popcount fallback used when no intrinsic is available." alt="" coords="374,674,561,719"/>
+<area shape="poly" id="edge21_Node000003_Node000017" title=" " alt="" coords="254,426,267,476,287,538,319,604,339,633,364,660,368,665,363,665,360,664,335,637,314,606,282,540,262,477,253,431"/>
+<area shape="rect" id="Node000018" href="$classBitBully_1_1BitBully.html#aeeb900218ac6cd155adc27ff4283c904" title="Cheap evaluation: play out the game using safe heuristic moves." alt="" coords="402,744,533,788"/>
+<area shape="poly" id="edge22_Node000003_Node000018" title=" " alt="" coords="252,426,261,488,278,569,292,612,311,655,335,694,364,729,391,749,386,749,360,733,330,697,306,657,287,614,273,570,255,489,251,431"/>
+<area shape="rect" id="Node000019" href="$classBitBully_1_1Board.html#a0d3c307cd8aa9aa2654254b6e801db6b" title="Sort candidate moves into a MoveList using a threat&#45;based heuristic." alt="" coords="371,812,564,840"/>
+<area shape="poly" id="edge24_Node000003_Node000019" title=" " alt="" coords="250,426,254,500,267,600,281,654,301,707,328,756,364,799,367,803,362,802,360,802,324,759,296,709,276,656,262,601,248,501,248,431"/>
+<area shape="rect" id="Node000021" href="$classBitBully_1_1Board.html#ad159897f318e91a46e1c229c08f7b52e" title="Unique 64&#45;bit identifier of the position." alt="" coords="395,864,540,892"/>
+<area shape="poly" id="edge27_Node000003_Node000021" title=" " alt="" coords="254,426,268,520,291,647,306,711,323,770,342,817,364,849,383,865,378,864,360,853,338,820,318,771,301,713,286,648,263,521,252,431"/>
+<area shape="rect" id="Node000008" href="$classBitBully_1_1Board.html#ab27e5321cdbbf9ffec1abe4897ce6ad1" title="Isolate the least significant set bit of a bitboard." alt="" coords="905,411,1049,438"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="775,255,817,275,858,301,913,350,957,399,952,398,910,354,855,305,814,280,775,260"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="559,298,634,311,629,313,561,303"/>
+<area shape="rect" id="Node000013" href="$classBitBully_1_1Board.html#a15103f528a6674a3c6a78defe7e91a7b" title="Construct an empty board with player Yellow to move." alt="" coords="657,483,821,510"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="550,473,644,485,639,486,551,478"/>
+<area shape="poly" id="edge17_Node000014_Node000008" title=" " alt="" coords="752,660,950,450,955,448,755,664"/>
+<area shape="poly" id="edge19_Node000015_Node000013" title=" " alt="" coords="553,514,644,506,639,508,554,519"/>
+<area shape="poly" id="edge23_Node000018_Node000014" title=" " alt="" coords="532,742,572,729,678,696,683,695,574,734,534,747"/>
+<area shape="poly" id="edge26_Node000019_Node000014" title=" " alt="" coords="544,809,572,798,612,776,650,749,710,702,715,700,653,754,615,780,574,803,545,814"/>
+<area shape="rect" id="Node000020" href="$classBitBully_1_1MoveList.html#a6f8c35f7aad683ec4e1458aa235c7810" title="Insert a (move, score) pair while keeping the queue sorted." alt="" coords="670,804,808,848"/>
+<area shape="poly" id="edge25_Node000019_Node000020" title=" " alt="" coords="565,823,657,826,651,826,565,828"/>
 </map>

@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -767,7 +767,7 @@ If you already cloned earlier without them, run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># A boolean expression that selects tests:</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1">#   - containing the substring board</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1">#   - but not containing the substring slow</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">&quot;board and not slow&quot;</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>-k<span class="w"> </span><span class="s2">"board and not slow"</span>
 </span></code></pre></div>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>pytest<span class="w"> </span>tests/test_opening_book_core.py
 </span></code></pre></div>
@@ -803,7 +803,7 @@ If you already cloned earlier without them, run:</p>
    <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 </span></code></pre></div></li>
 <li>Commit your changes:
-   <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;feat: Add feature or fix description&quot;</span>
+   <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: Add feature or fix description"</span>
 </span></code></pre></div></li>
 <li>Push to your branch:
    <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-name
@@ -822,7 +822,7 @@ If you already cloned earlier without them, run:</p>
 </span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># Check package metadata in dist folder (strict)</span>
 </span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
 </span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>pre-commit<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix|feat|docs|...: message&quot;</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
 </span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
 </span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>cz<span class="w"> </span>bump
 </span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
@@ -830,7 +830,7 @@ If you already cloned earlier without them, run:</p>
 </span></code></pre></div>
 <p>In case you run into an error during <code>cibuildwheel</code>, like</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>CMake Error: The current CMakeCache.txt directory /project/build/temp.linux-x86_64-cpython-312/CMakeCache.txt is different than the directory /workspaces/BitBully/build/temp.linux-x86_64-cpython-312 where CMakeCache.txt was created. This may result in binaries being created in the wrong place. If you are not sure, reedit the CMakeCache.txt
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>CMake Error: The source &quot;/project/CMakeLists.txt&quot; does not match the source &quot;/workspaces/BitBully/CMakeLists.txt&quot; used to generate cache.  Re-run cmake with a different source directory.
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>CMake Error: The source "/project/CMakeLists.txt" does not match the source "/workspaces/BitBully/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
 </span></code></pre></div>
 <p>it might help to clean up old builds:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>rm<span class="w"> </span>-rf<span class="w"> </span>build/<span class="w"> </span>dist/<span class="w"> </span>src/bitbully/*.so<span class="w"> </span>src/bitbully/assets/*.so
@@ -841,7 +841,7 @@ If you already cloned earlier without them, run:</p>
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc
 </span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>cz<span class="w"> </span>bump<span class="w"> </span>--prerelease<span class="w"> </span>rc<span class="w"> </span>--increment<span class="w"> </span>minor<span class="w"> </span><span class="c1"># To bump the minor version and start a pre-release</span>
 </span></code></pre></div>
-<p>In this case, after pushing to the repository, only a small build for Python3.11 is performed and the results wheels are pushed to Test-PyPI instead of the real PyPi.</p>
+<p>In this case, after pushing to the repository, only a small build for Python 3.15 (Linux and Windows) is performed and the resulting wheels are pushed to Test-PyPI instead of the real PyPi.</p>
 <h3 id="generating-python-type-stubs-for-pybind11-modules">Generating Python Type Stubs for Pybind11 Modules</h3>
 <p>To enable type checking with tools like <code>mypy</code> for Pybind11 compiled modules, you can generate a <strong><code>.pyi</code> stub file</strong> using <code>pybind11-stubgen</code>. For example:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pybind11-stubgen
@@ -1048,13 +1048,13 @@ gcc 13.1.0</p>
 <h2 id="updates">Updates</h2>
 <h3 id="update-pybind11-submodule">Update pybind11 Submodule</h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>remote<span class="w"> </span>-v
-</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="s2">&quot;v3.*&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="c1"># adapt to v4.* etc., depending on your needs</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="s2">"v3.*"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="c1"># adapt to v4.* etc., depending on your needs</span>
 </span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>status<span class="w"> </span>--porcelain
 </span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin
 </span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>tag<span class="w"> </span>--list
 </span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/pybind11<span class="w"> </span>checkout<span class="w"> </span>v3.0.1<span class="w"> </span><span class="c1"># adapt to the version that you wish to checkout</span>
 </span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/pybind11
-</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix: update pybind11 submodule to vx.x.x&quot;</span><span class="w"> </span><span class="c1"># adapt the version in the message</span>
+</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update pybind11 submodule to vx.x.x"</span><span class="w"> </span><span class="c1"># adapt the version in the message</span>
 </span></code></pre></div>
 <h3 id="update-googletests-submodule">Update GoogleTests Submodule</h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>remote<span class="w"> </span>-v
@@ -1063,7 +1063,7 @@ gcc 13.1.0</p>
 </span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="c1"># fetch remote tags (if not done already)</span>
 </span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/googletest<span class="w"> </span>checkout<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># select a tag you want to check out</span>
 </span><span id="__span-44-6"><a id="__codelineno-44-6" name="__codelineno-44-6" href="#__codelineno-44-6"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/googletest
-</span><span id="__span-44-7"><a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix: update googletest submodule to vx.x.x&quot;</span><span class="w"> </span><span class="c1"># adapt the tag here</span>
+</span><span id="__span-44-7"><a id="__codelineno-44-7" name="__codelineno-44-7" href="#__codelineno-44-7"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update googletest submodule to vx.x.x"</span><span class="w"> </span><span class="c1"># adapt the tag here</span>
 </span></code></pre></div>
 <h2 id="update-doxygen-awesome-css-submodule">Update doxygen-awesome-css Submodule</h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>rev-parse<span class="w"> </span>--abbrev-ref<span class="w"> </span>HEAD<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--always<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>remote<span class="w"> </span>-v
@@ -1074,7 +1074,7 @@ gcc 13.1.0</p>
 </span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>fetch<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="c1"># 2. Fetch remote tags (if not already done)</span>
 </span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7" href="#__codelineno-45-7"></a>git<span class="w"> </span>-C<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span>checkout<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># 3. Checkout a tag (e.g., v2.4.1 for the latest)</span>
 </span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8" href="#__codelineno-45-8"></a>git<span class="w"> </span>add<span class="w"> </span>thirdParty/doxygen-awesome-css<span class="w"> </span><span class="c1"># 4. Update superproject reference</span>
-</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;fix: update doxygen-awesome-css submodule to vx.x.x&quot;</span>
+</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix: update doxygen-awesome-css submodule to vx.x.x"</span>
 </span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>HEAD<span class="w"> </span><span class="c1"># 5. Push</span>
 </span></code></pre></div>
 <h2 id="cheatsheet-most-useful-commands">Cheatsheet: Most Useful Commands</h2>
@@ -1192,15 +1192,15 @@ gcc 13.1.0</p>
 </ol>
 <p>Installation script (used in <code>doxygen.yml</code>):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DOXY_VERSION</span><span class="o">=</span><span class="m">1</span>.13.1
-</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Installing doxgen v</span><span class="nv">$DOXY_VERSION</span><span class="s2">&quot;</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Installing doxgen v</span><span class="nv">$DOXY_VERSION</span><span class="s2">"</span>
 </span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>graphviz
 </span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a>mkdir<span class="w"> </span>doxygen-installer
-</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>wget<span class="w"> </span><span class="s2">&quot;https://www.doxygen.nl/files/doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz&quot;</span>
-</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a>mv<span class="w"> </span><span class="s2">&quot;doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz&quot;</span><span class="w"> </span>doxygen-installer
+</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>wget<span class="w"> </span><span class="s2">"https://www.doxygen.nl/files/doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz"</span>
+</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a>mv<span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz"</span><span class="w"> </span>doxygen-installer
 </span><span id="__span-46-7"><a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a><span class="nb">cd</span><span class="w"> </span>doxygen-installer
-</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a>gunzip<span class="w"> </span><span class="s2">&quot;doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz&quot;</span>
-</span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a>tar<span class="w"> </span>xf<span class="w"> </span><span class="s2">&quot;doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar&quot;</span>
-</span><span id="__span-46-10"><a id="__codelineno-46-10" name="__codelineno-46-10" href="#__codelineno-46-10"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a>gunzip<span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar.gz"</span>
+</span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a>tar<span class="w"> </span>xf<span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">.linux.bin.tar"</span>
+</span><span id="__span-46-10"><a id="__codelineno-46-10" name="__codelineno-46-10" href="#__codelineno-46-10"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"doxygen-</span><span class="si">${</span><span class="nv">DOXY_VERSION</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="__span-46-11"><a id="__codelineno-46-11" name="__codelineno-46-11" href="#__codelineno-46-11"></a>ls<span class="w"> </span>-laht
 </span><span id="__span-46-12"><a id="__codelineno-46-12" name="__codelineno-46-12" href="#__codelineno-46-12"></a>sudo<span class="w"> </span>make<span class="w"> </span>install
 </span></code></pre></div>
@@ -1308,10 +1308,10 @@ gcc 13.1.0</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "content.code.select"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "content.code.select"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

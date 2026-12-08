@@ -1,28 +1,28 @@
 <map id="src/TranspositionTable.h" name="src/TranspositionTable.h">
-<area shape="rect" id="Node000001" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="271,5,449,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="272,79,349,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,33,329,69,324,66,350,29"/>
-<area shape="rect" id="Node000003" href="$Board_8h.html" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="373,79,445,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="370,29,396,66,391,69,366,33"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="5,152,61,177"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="374,104,362,107,220,129,156,139,75,155,74,149,156,134,219,124,361,101,373,99"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="85,152,155,177"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="374,104,168,154,167,149,373,99"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="179,152,250,177"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="379,107,260,150,258,145,377,102"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="527,225,593,251"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="379,106,351,120,325,137,311,156,310,166,315,176,328,186,347,195,399,211,513,230,513,235,398,216,345,200,325,191,311,179,305,167,306,154,321,133,348,115,377,102"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="325,152,405,177"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="404,106,382,142,377,139,400,103"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="429,152,480,177"/>
-<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="419,103,442,139,438,142,415,106"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="504,152,576,177"/>
-<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="432,102,508,143,506,148,429,106"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="600,152,675,177"/>
-<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="446,101,588,145,587,150,445,106"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="699,152,762,177"/>
-<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="446,97,686,149,685,154,445,102"/>
-<area shape="rect" id="Node000013" href="$MoveList_8h.html" title="Tiny priority queue used by the engine for move ordering." alt="" coords="787,152,880,177"/>
-<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="446,96,774,149,773,154,445,101"/>
-<area shape="poly" id="edge13_Node000013_Node000007" title=" " alt="" coords="790,180,607,227,606,222,789,175"/>
+<area shape="rect" id="Node000001" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="268,5,444,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="270,81,346,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,32,326,70,323,66,345,35"/>
+<area shape="rect" id="Node000003" href="$Board_8h.html" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="369,81,441,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="365,31,390,68,385,68,364,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,157,61,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="366,107,359,111,281,126,218,134,156,143,77,158,75,153,155,137,218,129,280,120,358,106,371,105"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="84,157,152,184"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="366,107,359,111,169,159,167,153,358,106,371,105"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="177,157,246,184"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="368,110,261,153,259,148,373,108"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="522,232,587,260"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="374,108,345,126,320,143,306,163,306,172,311,183,323,193,342,202,393,218,509,240,504,240,392,223,340,207,320,197,307,186,301,174,301,161,316,139,342,121,369,110"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="321,157,401,184"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="399,108,378,145,375,141,395,111"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="425,157,476,184"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="414,107,437,144,432,143,412,112"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="500,157,571,184"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="429,107,502,149,497,149,428,112"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="596,157,670,184"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="441,105,584,152,579,153,441,110"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="694,157,756,184"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="441,101,545,122,681,156,676,156,543,127,441,106"/>
+<area shape="rect" id="Node000013" href="$MoveList_8h.html" title="Tiny priority queue used by the engine for move ordering." alt="" coords="780,157,872,184"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="441,99,767,155,762,157,441,104"/>
+<area shape="poly" id="edge13_Node000013_Node000007" title=" " alt="" coords="782,184,603,235,602,229,777,185"/>
 </map>

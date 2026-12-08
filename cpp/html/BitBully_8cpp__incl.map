@@ -1,51 +1,51 @@
 <map id="src/BitBully.cpp" name="src/BitBully.cpp">
-<area shape="rect" id="Node000001" title="Translation&#45;unit anchor for the BitBully::BitBully solver." alt="" coords="234,5,355,31"/>
-<area shape="rect" id="Node000002" href="$BitBully_8h.html" title="Connect&#45;4 search engine that operates on BitBully::Board." alt="" coords="253,79,336,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="297,31,297,65,292,65,292,31"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="35,225,125,251"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,106,111,219,108,215,276,102"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="69,299,149,324"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="254,97,211,102,163,112,112,129,66,154,38,175,17,197,8,221,10,235,16,249,37,274,64,291,61,295,33,278,11,252,5,236,3,221,12,194,34,171,63,150,110,124,161,107,211,97,253,92"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="174,299,237,324"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="254,102,199,115,135,138,103,155,73,175,47,199,25,227,21,238,25,249,42,259,77,271,162,296,160,301,75,276,40,263,21,252,15,238,20,224,43,195,70,171,100,150,132,134,197,110,253,96"/>
-<area shape="rect" id="Node000006" href="$Board_8h.html" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="563,225,635,251"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="320,102,563,217,561,222,318,107"/>
-<area shape="rect" id="Node000014" href="$MoveList_8h.html" title="Tiny priority queue used by the engine for move ordering." alt="" coords="851,299,944,324"/>
-<area shape="poly" id="edge17_Node000002_Node000014" title=" " alt="" coords="336,90,406,92,495,101,593,119,642,132,689,150,747,180,800,218,879,287,875,291,797,222,744,185,687,154,641,137,592,124,494,106,405,98,336,95"/>
-<area shape="rect" id="Node000015" href="$OpeningBook_8h.html" title="Read&#45;only access to BitBully&#39;s pre&#45;computed Connect&#45;4 opening books." alt="" coords="234,152,355,177"/>
-<area shape="poly" id="edge18_Node000002_Node000015" title=" " alt="" coords="297,104,297,138,292,138,292,104"/>
-<area shape="rect" id="Node000019" href="$TranspositionTable_8h.html" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="521,152,676,177"/>
-<area shape="poly" id="edge27_Node000002_Node000019" title=" " alt="" coords="337,100,537,146,536,151,336,105"/>
-<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="563,251,550,253,443,269,358,278,273,286,163,301,162,296,272,281,358,272,443,264,549,248,562,245"/>
-<area shape="poly" id="edge14_Node000006_Node000005" title=" " alt="" coords="563,251,550,253,402,276,251,301,250,296,401,271,549,248,562,245"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="355,299,411,324"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="565,253,425,299,423,294,563,248"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="261,299,331,324"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="563,250,345,301,344,296,562,245"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="435,299,506,324"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="580,253,505,294,503,289,577,248"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="687,372,753,397"/>
-<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="591,253,570,286,566,305,572,323,592,344,618,359,646,370,674,376,673,381,645,375,616,364,589,348,567,325,561,305,565,284,586,250"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="581,299,632,324"/>
-<area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="603,251,607,285,601,285,597,251"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="656,299,728,324"/>
-<area shape="poly" id="edge12_Node000006_Node000012" title=" " alt="" coords="615,249,668,288,664,292,612,253"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="752,299,827,324"/>
-<area shape="poly" id="edge13_Node000006_Node000013" title=" " alt="" coords="630,248,746,291,744,296,629,253"/>
-<area shape="poly" id="edge15_Node000006_Node000014" title=" " alt="" coords="635,245,838,293,837,298,634,250"/>
-<area shape="poly" id="edge16_Node000014_Node000010" title=" " alt="" coords="870,326,763,369,761,364,868,322"/>
-<area shape="poly" id="edge21_Node000015_Node000003" title=" " alt="" coords="261,180,129,223,127,218,259,175"/>
-<area shape="poly" id="edge23_Node000015_Node000004" title=" " alt="" coords="281,180,137,292,134,288,278,176"/>
-<area shape="poly" id="edge26_Node000015_Node000005" title=" " alt="" coords="290,179,222,288,217,286,285,176"/>
-<area shape="poly" id="edge19_Node000015_Node000006" title=" " alt="" coords="344,175,550,223,549,228,343,180"/>
-<area shape="poly" id="edge20_Node000015_Node000008" title=" " alt="" coords="296,178,293,211,292,251,295,285,290,286,287,251,287,210,291,177"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="302,225,375,251"/>
-<area shape="poly" id="edge22_Node000015_Node000016" title=" " alt="" coords="304,176,327,212,322,215,300,179"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="400,225,459,251"/>
-<area shape="poly" id="edge24_Node000015_Node000017" title=" " alt="" coords="318,175,397,216,394,221,315,180"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="483,225,538,251"/>
-<area shape="poly" id="edge25_Node000015_Node000018" title=" " alt="" coords="330,175,471,221,469,226,329,180"/>
-<area shape="poly" id="edge29_Node000019_Node000006" title=" " alt="" coords="601,178,601,212,596,212,596,178"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="659,225,736,251"/>
-<area shape="poly" id="edge28_Node000019_Node000020" title=" " alt="" coords="616,175,672,215,669,219,613,180"/>
+<area shape="rect" id="Node000001" title="Translation&#45;unit anchor for the BitBully::BitBully solver." alt="" coords="235,5,355,33"/>
+<area shape="rect" id="Node000002" href="$BitBully_8h.html" title="Connect&#45;4 search engine that operates on BitBully::Board." alt="" coords="254,81,336,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="296,31,298,66,293,65,294,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="37,232,127,260"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,112,114,225,111,221,277,106"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="73,308,152,336"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="251,100,212,106,163,116,112,133,66,159,37,181,17,204,11,216,8,229,10,243,16,259,36,282,63,300,58,302,32,286,12,261,5,245,3,229,6,215,12,201,34,177,63,154,110,129,161,111,211,101,256,97"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="176,308,238,336"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="252,105,199,119,135,144,104,161,74,181,48,205,27,234,22,246,27,258,76,277,163,305,159,308,74,282,23,262,17,246,22,231,44,202,71,177,101,156,133,139,198,114,256,101"/>
+<area shape="rect" id="Node000006" href="$Board_8h.html" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="560,232,631,260"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="322,106,558,224,553,226,321,112"/>
+<area shape="rect" id="Node000014" href="$MoveList_8h.html" title="Tiny priority queue used by the engine for move ordering." alt="" coords="848,308,940,336"/>
+<area shape="poly" id="edge17_Node000002_Node000014" title=" " alt="" coords="336,93,406,96,494,105,591,123,639,137,686,154,743,185,796,223,840,262,874,297,869,296,837,266,792,228,740,190,684,159,638,142,590,128,493,110,405,101,338,98"/>
+<area shape="rect" id="Node000015" href="$OpeningBook_8h.html" title="Read&#45;only access to BitBully&#39;s pre&#45;computed Connect&#45;4 opening books." alt="" coords="235,157,355,184"/>
+<area shape="poly" id="edge18_Node000002_Node000015" title=" " alt="" coords="296,107,298,142,293,140,294,112"/>
+<area shape="rect" id="Node000019" href="$TranspositionTable_8h.html" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="519,157,672,184"/>
+<area shape="poly" id="edge27_Node000002_Node000019" title=" " alt="" coords="337,104,529,151,524,154,337,109"/>
+<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="557,258,548,263,443,279,360,287,275,295,169,310,167,305,275,290,359,282,442,274,547,257,562,257"/>
+<area shape="poly" id="edge14_Node000006_Node000005" title=" " alt="" coords="557,258,548,263,467,277,402,286,337,294,254,310,253,305,336,289,401,280,466,272,547,257,562,257"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="354,308,410,336"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="562,259,425,309,423,303,557,261"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="262,308,331,336"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="557,258,548,263,346,310,345,305,547,257,562,256"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="434,308,503,336"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="575,260,505,303,503,298,570,261"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="684,384,749,411"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="587,259,566,297,563,316,568,334,588,356,614,371,642,382,672,391,666,391,640,387,612,376,585,360,564,337,557,317,561,295,582,262"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="578,308,628,336"/>
+<area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="598,258,602,294,598,291,595,263"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="653,308,724,336"/>
+<area shape="poly" id="edge12_Node000006_Node000012" title=" " alt="" coords="613,258,663,299,658,298,611,263"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="749,308,823,336"/>
+<area shape="poly" id="edge13_Node000006_Node000013" title=" " alt="" coords="630,258,741,302,735,302,629,263"/>
+<area shape="poly" id="edge15_Node000006_Node000014" title=" " alt="" coords="632,255,643,257,836,306,830,307,641,263,631,260"/>
+<area shape="poly" id="edge16_Node000014_Node000010" title=" " alt="" coords="865,336,763,380,761,375,860,337"/>
+<area shape="poly" id="edge21_Node000015_Node000003" title=" " alt="" coords="256,187,136,229,133,224,259,183"/>
+<area shape="poly" id="edge23_Node000015_Node000004" title=" " alt="" coords="281,187,142,300,138,296,279,182"/>
+<area shape="poly" id="edge26_Node000015_Node000005" title=" " alt="" coords="290,183,225,296,221,293,286,186"/>
+<area shape="poly" id="edge19_Node000015_Node000006" title=" " alt="" coords="352,182,547,231,542,233,351,188"/>
+<area shape="poly" id="edge20_Node000015_Node000008" title=" " alt="" coords="296,183,294,260,296,294,291,291,289,260,292,187"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="303,232,375,260"/>
+<area shape="poly" id="edge22_Node000015_Node000016" title=" " alt="" coords="304,182,326,219,321,219,302,187"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="399,232,458,260"/>
+<area shape="poly" id="edge24_Node000015_Node000017" title=" " alt="" coords="319,182,395,224,390,225,319,188"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="481,232,536,260"/>
+<area shape="poly" id="edge25_Node000015_Node000018" title=" " alt="" coords="334,182,469,230,464,231,333,188"/>
+<area shape="poly" id="edge29_Node000019_Node000006" title=" " alt="" coords="597,183,598,218,593,215,594,187"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="654,232,731,260"/>
+<area shape="poly" id="edge28_Node000019_Node000020" title=" " alt="" coords="613,182,666,223,661,223,612,187"/>
 </map>
