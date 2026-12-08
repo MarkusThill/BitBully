@@ -175,6 +175,60 @@ git push --atomic origin master vx.x.x # make sure that you set the correct vers
 # build will now be performed on GitHub Runners
 ```
 
+## Merging and Releasing
+
+Merging a pull request does not start the wheel workflow. The workflow in
+`.github/workflows/wheels.yml` runs when a version tag starting with `v` is
+pushed. After the pull request has been reviewed and its required checks pass:
+
+1. Merge the pull request into `master` using GitHub or `gh pr merge`.
+2. Update the local branch and make sure it is clean:
+
+   ```bash
+   git switch master
+   git pull --ff-only origin master
+   git status --short
+   ```
+
+3. Preview the version bump, then apply it. Commitizen selects the bump from
+   the conventional commits since the previous tag; review the preview and use
+   an explicit option such as `--increment minor` only when that is the
+   intended release level.
+
+   ```bash
+   cz bump --dry-run
+   cz bump
+   ```
+
+   `cz bump` updates the configured version files, creates a release commit,
+   and adds the corresponding `v...` tag. Check the resulting commit and tag
+   before publishing them:
+
+   ```bash
+   git status --short
+   git log -1 --oneline
+   git describe --tags --exact-match HEAD
+   ```
+
+4. Push the release commit and its tag together. This pushes the exact tag
+   attached to `HEAD` and avoids publishing only one of them:
+
+   ```bash
+   git push --atomic origin master "$(git describe --tags --exact-match HEAD)"
+   ```
+
+5. Confirm that the workflow started and watch its result:
+
+   ```bash
+   gh run list --workflow=wheels.yml --limit 5
+   gh run watch <run-id> --exit-status
+   ```
+
+   Stable `v...` tags build wheels for the configured platforms and an sdist,
+   then publish to PyPI after the jobs succeed. Prerelease tags (for example
+   `v1.2.3rc1`) publish to TestPyPI. GitHub may require approval for the
+   `pypi` environment before publishing can proceed.
+
 In case you run into an error during `cibuildwheel`, like
 
 ```
