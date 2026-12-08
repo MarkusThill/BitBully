@@ -38,8 +38,7 @@ Later, a plain `uv sync` is enough to update the environment.
 This creates `.venv`, builds the C++ extension, and installs BitBully in
 editable mode plus the development tools (Ruff, ty, pytest, coverage,
 Commitizen, prek, and Zensical) in the versions recorded in `uv.lock`. A C++
-compiler and CMake are required. The development tools need Python 3.11 or
-newer, although BitBully itself supports 3.10.
+compiler and CMake are required.
 
 Prefix commands with `uv run` to run them in this environment. You can also
 activate it with `source .venv/bin/activate` (Windows: `.\.venv\Scripts\activate`)
@@ -110,7 +109,7 @@ uv run pytest tests/ -vv
 To test with another Python version without changing `.venv`:
 
 ```bash
-uv run --isolated --python 3.10 --no-dev --group test pytest tests/
+uv run --isolated --python 3.11 --no-dev --group test pytest tests/
 ```
 
 ## 6. Building the package locally (optional)
@@ -382,16 +381,16 @@ sudo update-alternatives --config gcov
 uv uses a suitable installed Python or downloads one, so this step is optional.
 
 ```bash
-sudo apt install python3.11
+sudo apt install python3.12
 ```
 
 Configure alternatives, if you have other versions of python installed:
 
 ```bash
-sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.10 1
-sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.11 2
-sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1
-sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 2
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
+sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.12 2
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 2
 
 sudo update-alternatives --config python
 
