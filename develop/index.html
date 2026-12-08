@@ -781,12 +781,12 @@ If you already cloned earlier without them, run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span>--cov<span class="o">=</span>bitbully<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
 </span></code></pre></div>
 <h2 id="github-actions">GitHub Actions</h2>
-<p>This project uses GitHub Actions to build and test the library. The CI workflow includes:</p>
-<ul>
-<li>Building wheels for Linux and Windows using <code>cibuildwheel</code>.</li>
-<li>Building source distributions (<code>sdist</code>).</li>
-<li>Optionally uploading artifacts to PyPI.</li>
-</ul>
+<p>This project uses GitHub Actions to build and test the library. The wheel
+workflow runs on pull requests to <code>master</code> and builds/tests wheels for Linux,
+macOS, and Windows. It also builds a source distribution.</p>
+<p>Pull-request and manually dispatched runs do not publish packages. Pushing a
+version tag starting with <code>v</code> starts the release workflow, which publishes
+stable releases to PyPI and prereleases to TestPyPI.</p>
 <p>The workflows are found under <code>.github/workflows/</code>.</p>
 <hr />
 <h1 id="contributing">Contributing</h1>
@@ -814,19 +814,20 @@ If you already cloned earlier without them, run:</p>
 <h1 id="development">Development</h1>
 <h2 id="usual-push-procedure">Usual Push Procedure</h2>
 <p>If possible, also try the build on a windows-native machine since there are some subtle differences in the build process:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>pytest<span class="w"> </span>tests/<span class="w"> </span><span class="c1"># ensure that tests run through</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>mv<span class="w"> </span>dist/<span class="w"> </span>dist.old<span class="w"> </span><span class="c1"># if applicable</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span><span class="c1"># local build should pass</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># now build for the other specified platforms</span>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span><span class="c1"># Check package metadata in dist folder</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># Check package metadata in dist folder (strict)</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>pre-commit<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
-</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>cz<span class="w"> </span>bump
-</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
-</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="c1"># build will now be performed on GitHub Runners</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>pytest<span class="w"> </span>tests/<span class="w"> </span><span class="c1"># ensure that tests run through</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>mv<span class="w"> </span>dist/<span class="w"> </span>dist.old<span class="w"> </span><span class="c1"># if applicable</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w"> </span><span class="c1"># local build should pass</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>cibuildwheel<span class="w"> </span>--output-dir<span class="w"> </span>dist<span class="w"> </span><span class="c1"># now build for the other specified platforms</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span><span class="c1"># Check package metadata in dist folder</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>twine<span class="w"> </span>check<span class="w"> </span>dist/*<span class="w"> </span>--strict<span class="w"> </span><span class="c1"># Check package metadata in dist folder (strict)</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>git<span class="w"> </span>add<span class="w"> </span>-u<span class="w"> </span><span class="c1"># or add whatever you want to commit</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>pre-commit<span class="w"> </span>run<span class="w"> </span><span class="c1"># make sure that this passes</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"fix|feat|docs|...: message"</span><span class="w"> </span><span class="c1"># commit using semantic versioning</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>cz<span class="w"> </span>bump<span class="w"> </span>--dry-run
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>cz<span class="w"> </span>bump
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>git<span class="w"> </span>push<span class="w"> </span>--atomic<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>vx.x.x<span class="w"> </span><span class="c1"># make sure that you set the correct version</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="c1"># build will now be performed on GitHub Runners</span>
 </span></code></pre></div>
 <h2 id="merging-and-releasing">Merging and Releasing</h2>
 <p>Merging a pull request does not start the wheel workflow. The workflow in
@@ -1083,6 +1084,7 @@ gcc 13.1.0</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>pip<span class="w"> </span>install<span class="w"> </span>bitbully
 </span></code></pre></div>
 <h2 id="compile-libs-using-cmake">Compile Libs using CMake</h2>
+<p>CMake 3.16 or newer is required, including by the GoogleTest submodule.</p>
 <h3 id="compile-and-run-google-tests">Compile and run Google Tests</h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span><span class="c1"># run in project root</span>
 </span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>gtest_run<span class="w"> </span>--config<span class="w"> </span>Release
