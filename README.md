@@ -136,7 +136,7 @@ print("Winner:", board.winner())
 
 ### Prerequisites
 
-- **Python**: Version 3.10 or higher, PyPy 3.10 or higher
+- **Python**: Version 3.11 or higher, PyPy 3.11 or higher
 
 
 ## Build and Install
@@ -821,7 +821,7 @@ Beyond roughly **14 ply**, solve times become **negligible** (on the order of a 
 
 ### Prerequisites
 
-- **Python**: Version 3.10 or higher
+- **Python**: Version 3.11 or higher
 - **CMake**: Version 3.16 or higher
 - **C++ Compiler**: A compiler supporting C++-17 (e.g., GCC, Clang, MSVC)
 - **Python Development Headers**: Required for building the Python bindings
