@@ -151,7 +151,7 @@ PYBIND11_MODULE(bitbully_core, m) {
                   py::arg("board"))
       .def_static("randomBoard", &B::randomBoard,
                   "Create a random board with n tokens.", py::arg("nPly"),
-                  py::arg("forbidDirectWin"))
+                  py::arg("forbidDirectWin"), py::arg("seed") = py::none())
       .def("toHuffman", &B::toHuffman,
            "Encode position into a huffman-code compressed sequence.")
       .def("uid", &B::uid, "Get the unique identifier for the board")

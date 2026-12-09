@@ -115,13 +115,41 @@ bool Board::isValid(const TBoardArray& board) {
   }
 
   // Yellow cannot have fewer pieces than Red:
-  if (const auto diff = valCounts[P_YELLOW] - valCounts[P_RED];
-      diff < 0 || diff > 1) {
+  const auto diff = valCounts[P_YELLOW] - valCounts[P_RED];
+  if (diff < 0 || diff > 1) {
     return false;
   }
 
-  // TODO: Check for multiple Wins...
-  return true;
+  // A win must have ended the game. Otherwise, play continued after it.
+  TBitBoard yellow{BB_EMPTY}, red{BB_EMPTY}, topStones{BB_EMPTY};
+  for (auto c = 0; c < N_COLUMNS; ++c) {
+    for (auto r = 0; r < N_ROWS; ++r) {
+      const auto val = board[c][r];
+      if (val == P_EMPTY) break;
+      const auto mask = getMaskColRow(c, r);
+      (val == P_YELLOW ? yellow : red) |= mask;
+      if (r == N_ROWS - 1 || board[c][r + 1] == P_EMPTY) topStones |= mask;
+    }
+  }
+
+  const bool yellowWins = hasFourInARow(yellow);
+  const bool redWins = hasFourInARow(red);
+  if (!yellowWins && !redWins) return true;
+  if (yellowWins && redWins) return false;
+
+  // Yellow moves first, so Yellow made the last move if it has one more stone.
+  if (yellowWins != (diff == 1)) return false;
+
+  // The winning move is one of the winner's top stones. Removing it must
+  // remove every four in a row (one stone can complete several lines).
+  const auto winner = yellowWins ? yellow : red;
+  auto candidates = topStones & winner;
+  while (candidates) {
+    const auto stone = candidates & (~candidates + 1);  // lowest set bit
+    if (!hasFourInARow(winner ^ stone)) return true;
+    candidates ^= stone;
+  }
+  return false;
 }
 
 /* [ *,  *,  *,  *,  *,  *,  *]
@@ -252,8 +280,11 @@ Board::TBitBoard Board::winningPositions(const TBitBoard x,
  * [ 0,  9, 18, 27, 36, 45, 54]
  */
 bool Board::hasWin() const {
+  return hasFourInARow(m_bActivePTokens ^ m_bAllTokens);
+}
+
+bool Board::hasFourInARow(const TBitBoard y) {
   // Vertical win:
-  const auto y = m_bActivePTokens ^ m_bAllTokens;
   auto x = y & (y << 2);
   if (x & (x << 1)) return true;
 

@@ -1671,7 +1671,7 @@ class Board:
         return cls(arr)
 
     @staticmethod
-    def random_board(n_ply: int, forbid_direct_win: bool) -> tuple[Board, list[int]]:
+    def random_board(n_ply: int, forbid_direct_win: bool, seed: int | None = None) -> tuple[Board, list[int]]:
         """Generates a random board state by playing a specified number of random moves.
 
         If ``forbid_direct_win`` is ``True``, the generated position is guaranteed
@@ -1682,6 +1682,10 @@ class Board:
                 Number of random moves to simulate (0-42).
             forbid_direct_win (bool):
                 If ``True``, ensures the resulting board has **no immediate winning move**.
+            seed (int | None):
+                Optional seed in the range ``[0, 2**64)``. The same seed gives the
+                same position on every platform. Python's ``random.seed()`` has no
+                effect here, because the moves are generated in C++.
 
         Returns:
             tuple[Board, list[int]]:
@@ -1689,7 +1693,8 @@ class Board:
                 and ``moves`` are the exact random moves performed.
 
         Raises:
-            ValueError: If `n_ply` is outside the valid range [0, 42].
+            ValueError: If `n_ply` is outside the valid range [0, 42], or `seed`
+                is outside the range [0, 2**64).
 
         Example:
             Basic usage:
@@ -1739,6 +1744,18 @@ class Board:
             ```
 
         Example:
+            Reproducible positions with a seed:
+            ```python
+            import bitbully as bb
+
+            b1, moves1 = bb.Board.random_board(12, forbid_direct_win=True, seed=42)
+            b2, moves2 = bb.Board.random_board(12, forbid_direct_win=True, seed=42)
+
+            assert moves1 == moves2
+            assert b1 == b2
+            ```
+
+        Example:
             Ensure randomness by generating many distinct sequences:
             ```python
             import bitbully as bb
@@ -1754,7 +1771,9 @@ class Board:
         """
         if not 0 <= n_ply <= 42:
             raise ValueError(f"n_ply must be between 0 and 42 (inclusive), got {n_ply}.")
-        board_, moves = BoardCore.randomBoard(n_ply, forbid_direct_win)
+        if seed is not None and not 0 <= seed < 2**64:
+            raise ValueError(f"seed must be between 0 and 2**64 - 1 (inclusive), got {seed}.")
+        board_, moves = BoardCore.randomBoard(n_ply, forbid_direct_win, seed)
         board = Board()
         board._board = board_
 

@@ -693,7 +693,10 @@ class BoardCore:
 
         Returns:
             bool: ``True`` if the array has the right shape and encodes a legal
-                position according to engine rules.
+                position according to engine rules. A position with four in a
+                row is only valid if the game ended with that move: the other
+                player has no four in a row, the winner moved last, and no move
+                was played after the win.
 
         Example:
             Validate a board grid before setting it:
@@ -706,17 +709,25 @@ class BoardCore:
 
             grid[3][0] = 3  # invalid token
             assert bbc.BoardCore.isValid(grid) is False
+
+            # Both players have four in a row: play went on after the game ended.
+            grid = [[0] * 6 for _ in range(7)]
+            grid[0][:4] = [1, 1, 1, 1]
+            grid[1][:4] = [2, 2, 2, 2]
+            assert bbc.BoardCore.isValid(grid) is False
             ```
         """
 
     @staticmethod
-    def randomBoard(nPly: int, forbidDirectWin: bool) -> tuple["BoardCore", list[int]]:
+    def randomBoard(nPly: int, forbidDirectWin: bool, seed: int | None = None) -> tuple["BoardCore", list[int]]:
         """Generate a random reachable position by playing random moves.
 
         Args:
             nPly (int): Number of moves (tokens) to play (0-42).
             forbidDirectWin (bool): If ``True``, ensure the generated position
                 does not contain an immediate winning move for the side to move.
+            seed (int | None): Optional seed in the range ``[0, 2**64)``. The same
+                seed gives the same position on every platform.
 
         Returns:
             tuple[BoardCore, list[int]]: ``(board, moves)`` where ``moves`` is the
@@ -729,6 +740,11 @@ class BoardCore:
 
             board, moves = bbc.BoardCore.randomBoard(nPly=8, forbidDirectWin=True)
             assert len(moves) == 8
+
+            # The same seed gives the same moves.
+            _, a = bbc.BoardCore.randomBoard(8, True, seed=7)
+            _, b = bbc.BoardCore.randomBoard(8, True, seed=7)
+            assert a == b
 
             print("Moves:", moves)
             print(board)

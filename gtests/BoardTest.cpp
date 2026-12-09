@@ -407,6 +407,70 @@ TEST_F(BoardTest, hasWon) {
   }
 }
 
+namespace {
+// Column-major 7x6 grid from bottom-up column contents.
+BitBully::Board::TBoardArray makeGrid(
+    std::initializer_list<std::vector<int32_t>> columns) {
+  BitBully::Board::TBoardArray grid{};
+  std::size_t c = 0;
+  for (const auto& col : columns) {
+    for (std::size_t r = 0; r < col.size(); ++r) grid[c][r] = col[r];
+    ++c;
+  }
+  return grid;
+}
+}  // namespace
+
+TEST_F(BoardTest, isValidWinningPositions) {
+  using B = BitBully::Board;
+  // Valid: the win was the last move.
+  EXPECT_TRUE(B::isValid(makeGrid({{1, 1, 1, 1}, {2, 2, 2}})));
+  EXPECT_TRUE(B::isValid(makeGrid({{1, 1, 1}, {2, 2, 2, 2}, {1}})));
+  EXPECT_TRUE(B::isValid(makeGrid({{1, 1, 1, 1}, {2, 2, 2, 1}, {2}})));
+
+  // Invalid: play continued after a win.
+  EXPECT_FALSE(B::isValid(makeGrid({{1, 1, 1, 1}, {2, 2, 2, 2}})));
+  EXPECT_FALSE(B::isValid(makeGrid({{1, 1, 1, 1}, {2, 2, 2}, {2}})));
+  EXPECT_FALSE(B::isValid(makeGrid({{1, 1, 1}, {2, 2, 2, 2}, {1}, {1}})));
+  EXPECT_FALSE(B::isValid(makeGrid({{1, 1, 1, 1, 1}, {2, 2, 2, 2}})));
+  EXPECT_FALSE(
+      B::isValid(makeGrid({{1, 2, 2}, {1, 2}, {1, 1, 2}, {1, 2, 1}, {2, 1}})));
+
+  // One stone completing two lines at once is valid.
+  B b;
+  ASSERT_TRUE(b.play("52643253563530644"));
+  ASSERT_TRUE(b.hasWin());
+  EXPECT_TRUE(B::isValid(b.toArray()));
+}
+
+TEST_F(BoardTest, isValidAfterLegalPlay) {
+  using B = BitBully::Board;
+  // Every position reached by legal moves, including a win, is valid.
+  for (uint64_t seed = 0; seed < 300; ++seed) {
+    auto [b, moves] = B::randomBoard(static_cast<int>(seed % 41), false, seed);
+    for (int col = 0; col < B::N_COLUMNS; ++col) {
+      B next = b;
+      if (!next.play(col)) continue;
+      EXPECT_TRUE(B::isValid(next.toArray())) << next.toString();
+    }
+  }
+}
+
+TEST_F(BoardTest, randomBoardSeed) {
+  using B = BitBully::Board;
+  const auto [b1, moves1] = B::randomBoard(20, true, 123);
+  const auto [b2, moves2] = B::randomBoard(20, true, 123);
+  EXPECT_EQ(moves1, moves2);
+  EXPECT_TRUE(b1 == b2);
+
+  // mt19937_64 is fully specified, so a seed gives the same moves everywhere.
+  EXPECT_THAT(moves1, ElementsAre(6, 0, 6, 0, 5, 0, 2, 2, 2, 1, 0, 1, 4, 6, 2,
+                                  1, 6, 3, 5, 4));
+
+  const auto [b3, moves3] = B::randomBoard(20, true, 124);
+  EXPECT_NE(moves1, moves3);
+}
+
 TEST_F(BoardTest, toString) {
   using B = BitBully::Board;
   B b;
