@@ -28,7 +28,7 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-    "bitbully-databases" # in future, keep the version aligned with this project version
+    "bitbully-databases>=0.1.0" # in future, keep the version aligned with this project version
 ]
 
 [project.urls]
