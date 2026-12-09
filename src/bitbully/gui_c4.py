@@ -528,7 +528,7 @@ class GuiC4:
                     self.m_eval_labels[col].value = "—"
 
         except Exception as e:
-            self.m_logger.error("Evaluation failed: %s", str(e))
+            self.m_logger.error("Evaluation failed: %s", e)
             # Optional: popup on error
             # self._popup(f"Evaluation failed: {e}")
             self._clear_eval_row()
@@ -647,7 +647,7 @@ class GuiC4:
             self._clear_eval_row()
 
         except Exception as e:
-            self.m_logger.error("Error: %s", str(e))
+            self.m_logger.error("Error: %s", e)
             raise
         finally:
             time.sleep(0.25)  # debounce button
@@ -696,7 +696,7 @@ class GuiC4:
             self._clear_eval_row()
 
         except Exception as e:
-            self.m_logger.error("Error: %s", str(e))
+            self.m_logger.error("Error: %s", e)
             raise
         finally:
             # Re-enable all buttons (if columns not full)
