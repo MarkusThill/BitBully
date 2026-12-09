@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <iostream>
 #include <map>
+#include <optional>
 #include <random>
 #include <sstream>
 #include <vector>
@@ -469,6 +470,12 @@ class Board {
    * Checks that all cells contain a known value, that gravity is respected,
    * and that the stone count satisfies `0 <= yellow - red <= 1`.
    *
+   * If a player has four in a row, the position must have ended with that
+   * player's move: the other player has no four in a row, the stone counts
+   * show that the winner moved last, and removing one of the winner's top
+   * stones removes every four in a row. This rejects positions in which play
+   * continued after the game was over.
+   *
    * @param board Column-major array to validate.
    * @return @c true if @p board could appear in a real game.
    */
@@ -683,20 +690,28 @@ class Board {
    * @param nPly Number of plies to play (0&hellip;@c N_ROWS*N_COLUMNS).
    * @param forbidDirectWin Reject positions where the active player has an
    *                        immediate win.
+   * @param seed Optional seed. The same seed gives the same position on every
+   *             platform. Without a seed, a per-thread generator seeded from
+   *             @c std::random_device is used.
    * @return Pair of the generated board and the move sequence used to reach
    *         it. Returns an empty pair if @p nPly is out of range.
    */
   static std::pair<Board, std::vector<int>> randomBoard(
-      const int nPly, const bool forbidDirectWin = true) {
+      const int nPly, const bool forbidDirectWin = true,
+      const std::optional<uint64_t> seed = std::nullopt) {
     if (nPly < 0 || nPly > N_COLUMNS * N_ROWS) {
       return {};
     }
 
-    auto [b, mvList] = randomBoardInternal(nPly);
+    std::mt19937_64 seededGen;
+    if (seed) seededGen.seed(*seed);
+    auto& gen = seed ? seededGen : defaultRandomGenerator();
+
+    auto [b, mvList] = randomBoardInternal(nPly, gen);
 
     while (mvList.size() != static_cast<decltype(mvList.size())>(nPly) ||
            (forbidDirectWin && b.canWin())) {
-      std::tie(b, mvList) = randomBoardInternal(nPly);
+      std::tie(b, mvList) = randomBoardInternal(nPly, gen);
     }
 
     return std::make_pair(b, std::move(mvList));
@@ -826,6 +841,9 @@ class Board {
    */
   static TBitBoard winningPositions(TBitBoard x, bool verticals);
 
+  /// @brief Does bitboard @p x contain four stones in a row?
+  static bool hasFourInARow(TBitBoard x);
+
   auto static inline constexpr getColumnMask(const int column) {
     assert(column >= 0 && column < N_COLUMNS);
     return (UINT64_C(1) << (column * COLUMN_BIT_OFFSET + N_ROWS)) -
@@ -925,28 +943,32 @@ class Board {
     }
   }
 
+  /// Per-thread generator for @ref randomBoard() calls without a seed.
+  static std::mt19937_64& defaultRandomGenerator() {
+    thread_local std::mt19937_64 gen = [] {
+      std::random_device rd;
+      std::seed_seq seq{rd(), rd(), rd(), rd()};
+      return std::mt19937_64(seq);
+    }();
+    return gen;
+  }
+
   static std::pair<Board, std::vector<int>> randomBoardInternal(
-      const int nPly) {
+      const int nPly, std::mt19937_64& gen) {
     if (nPly < 0 || nPly > N_COLUMNS * N_ROWS) {
       return {};
     }
     Board b;
-
-    // Create a random device to seed the random number generator
-    static std::random_device rd;
-
-    // Create a Mersenne Twister random number generator
-    static std::mt19937 gen(rd());
-
-    // Create a uniform integer distribution for the desired range
-    static std::uniform_int_distribution<> nextUniform(0, N_COLUMNS);
 
     std::vector<int> mvSequence;
     static constexpr int MAX_TRIES = 20;
     for (int j = 0; j < nPly; ++j) {
       int randColumn, tries = 0;
       do {
-        randColumn = nextUniform(gen);
+        // Not std::uniform_int_distribution: its output differs between
+        // standard libraries, and a seed must give the same board everywhere.
+        // The modulo bias is negligible (about 1e-19).
+        randColumn = static_cast<int>(gen() % N_COLUMNS);
         tries++;
       } while (tries < MAX_TRIES &&
                (!b.isLegalMove(randColumn) || b.canWin(randColumn)));
