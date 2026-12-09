@@ -850,8 +850,7 @@ for Windows and other options.</p>
 <p>This creates <code>.venv</code>, builds the C++ extension, and installs BitBully in
 editable mode plus the development tools (Ruff, ty, pytest, coverage,
 Commitizen, prek, and Zensical) in the versions recorded in <code>uv.lock</code>. A C++
-compiler and CMake are required. The development tools need Python 3.11 or
-newer, although BitBully itself supports 3.10.</p>
+compiler and CMake are required.</p>
 <p>Prefix commands with <code>uv run</code> to run them in this environment. You can also
 activate it with <code>source .venv/bin/activate</code> (Windows: <code>.\.venv\Scripts\activate</code>)
 and leave the prefix out.</p>
@@ -895,7 +894,7 @@ is needed. The type-check hook calls <code>uv</code>, so <code>uv</code> must be
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-vv
 </span></code></pre></div>
 <p>To test with another Python version without changing <code>.venv</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.10<span class="w"> </span>--no-dev<span class="w"> </span>--group<span class="w"> </span><span class="nb">test</span><span class="w"> </span>pytest<span class="w"> </span>tests/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11<span class="w"> </span>--no-dev<span class="w"> </span>--group<span class="w"> </span><span class="nb">test</span><span class="w"> </span>pytest<span class="w"> </span>tests/
 </span></code></pre></div>
 <h2 id="6-building-the-package-locally-optional">6. Building the package locally (optional)</h2>
 <p>Build the source distribution and a wheel for one Python version:</p>
@@ -1074,13 +1073,13 @@ gcc 13.1.0</p>
 <h1 id="development-debian-based-systems">Development (Debian-based Systems)</h1>
 <h2 id="install-python-3">Install Python 3</h2>
 <p>uv uses a suitable installed Python or downloads one, so this step is optional.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.11
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.12
 </span></code></pre></div>
 <p>Configure alternatives, if you have other versions of python installed:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
-</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
-</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.10<span class="w"> </span><span class="m">1</span>
-</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">2</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python<span class="w"> </span>python<span class="w"> </span>/usr/bin/python3.12<span class="w"> </span><span class="m">2</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.11<span class="w"> </span><span class="m">1</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--install<span class="w"> </span>/usr/bin/python3<span class="w"> </span>python3<span class="w"> </span>/usr/bin/python3.12<span class="w"> </span><span class="m">2</span>
 </span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>
 </span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>python
 </span><span id="__span-39-7"><a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>
@@ -1189,12 +1188,14 @@ gcc 13.1.0</p>
 <a href="https://docs.pypi.org/trusted-publishers/">trusted publishing</a>, so no API token
 or <code>~/.pypirc</code> file is needed.</p>
 <h2 id="test-a-published-version">Test a Published Version</h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--with<span class="w"> </span><span class="nv">bitbully</span><span class="o">==</span>x.x.x<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully; print(bitbully.__version__)"</span>
+<p><code>--refresh-package</code> makes uv check PyPI again, so that it finds a release right
+after publishing:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--refresh-package<span class="w"> </span>bitbully<span class="w"> </span>--with<span class="w"> </span><span class="nv">bitbully</span><span class="o">==</span>x.x.x<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully; print(bitbully.__version__)"</span>
 </span></code></pre></div>
 <p>For a prerelease on TestPyPI (the index strategy lets uv take newer dependency
 versions from PyPI):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--isolated<span class="w"> </span>--no-project<span class="w"> </span>--index<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">  </span>--index-strategy<span class="w"> </span>unsafe-best-match<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">  </span>--index-strategy<span class="w"> </span>unsafe-best-match<span class="w"> </span>--refresh-package<span class="w"> </span>bitbully<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">  </span>--with<span class="w"> </span><span class="nv">bitbully</span><span class="o">==</span>x.x.xrc0<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import bitbully; print(bitbully.__version__)"</span>
 </span></code></pre></div>
 <h2 id="publish-manually-fallback">Publish Manually (Fallback)</h2>
