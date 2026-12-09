@@ -93,7 +93,7 @@ class TestBindingMatchesPythonReference:
     @pytest.mark.parametrize(
         "move_sequence",
         [
-            "33221144005566",  # 14 tokens
+            "64212601625540",  # 14 tokens
             "3333311115555",  # 13 tokens
             "3510131133424344",  # 16 tokens
             "343303342141440222",  # 18 tokens
@@ -111,7 +111,7 @@ class TestBindingMatchesPythonReference:
         "move_sequence",
         [
             "3333311115555",  # 13 tokens
-            "33221144005566",  # 14 tokens
+            "64212601625540",  # 14 tokens
             "343303342141440222",  # 18 tokens
         ],
     )
@@ -147,14 +147,14 @@ class TestHighLevelScoreToMovesLeft:
     def test_with_solver(self) -> None:
         """Solve a position (>12 tokens) and verify moves left."""
         agent = BitBully(opening_book=None)
-        board = Board("33221144005566")  # 14 tokens
+        board = Board("64212601625540")  # 14 tokens
         score = agent.mtdf(board)
         moves_left = BitBully.score_to_moves_left(score, board)
         assert 0 < moves_left <= board.moves_left()
 
     def test_matches_core_binding(self) -> None:
         """High-level wrapper must produce same result as core binding."""
-        board = Board("33221144005566")  # 14 tokens
+        board = Board("64212601625540")  # 14 tokens
         agent = BitBully(opening_book=None)
         score = agent.mtdf(board)
         expected = bbc.BitBullyCore.scoreToMovesLeft(score, board.native)

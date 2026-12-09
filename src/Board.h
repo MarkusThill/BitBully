@@ -253,7 +253,8 @@ class Board {
    * @brief Apply a move given by column index on a copy of this board.
    *
    * @param mv Column index (0&hellip;@c N_COLUMNS-1).
-   * @return A new @c Board with the move applied. If @p mv is illegal a
+   * @return A new @c Board with the move applied. If @p mv is illegal (an
+   *         invalid or full column, or the game is already won) a
    *         freshly-constructed empty board is returned instead.
    */
   [[nodiscard]] Board inline playMoveOnCopy(const int mv) const {
@@ -285,7 +286,8 @@ class Board {
    *                   moves of the active player are always included.
    * @param orderMoves If @c true, sort the moves by the heuristic implemented
    *                   in @c sortMoves() (best first).
-   * @return Vector of column indices (0&hellip;@c N_COLUMNS-1).
+   * @return Vector of column indices (0&hellip;@c N_COLUMNS-1). Empty if the
+   *         game is already won, matching @ref play().
    */
   [[nodiscard]] std::vector<int> legalMoves(bool nonLosing,
                                             bool orderMoves) const;
@@ -317,6 +319,9 @@ class Board {
 
   /**
    * @brief Check whether dropping a stone in @p column is legal.
+   *
+   * Only checks the column: it does not check whether the game is already
+   * won. @ref play() and @ref legalMoves() reject moves after a win.
    *
    * @param column Column index.
    * @return @c true if @p column is in range and not yet full.
@@ -433,15 +438,20 @@ class Board {
 
   /**
    * @brief Drop a stone of the player to move into @p column.
+   *
+   * Moves after a win are rejected: once @ref hasWin() is @c true, every
+   * call returns @c false and leaves the board unchanged.
+   *
    * @param column Column index.
-   * @return @c true if the move was legal and applied, @c false otherwise.
+   * @return @c true if the move was legal and applied, @c false if the
+   *         column is invalid or full, or the game is already won.
    */
   bool play(int column);
   /**
    * @brief Apply a sequence of column-index moves.
    * @param moveSequence Sequence of column indices.
-   * @return @c true if every move was legal, @c false otherwise; on failure
-   *         the board is left unchanged.
+   * @return @c true if every move was legal, @c false otherwise (including
+   *         a move after a win); on failure the board is left unchanged.
    */
   [[nodiscard]] bool play(const std::vector<int>& moveSequence);
   /**
@@ -450,8 +460,9 @@ class Board {
    * Each character must be in `'0'..'0'+N_COLUMNS-1`.
    *
    * @param moveSequence String of column-index digits.
-   * @return @c true on success, @c false on the first illegal move; on
-   *         failure the board is left unchanged.
+   * @return @c true on success, @c false on the first illegal move
+   *         (including a move after a win); on failure the board is left
+   *         unchanged.
    */
   [[nodiscard]] bool play(const std::string& moveSequence);
 

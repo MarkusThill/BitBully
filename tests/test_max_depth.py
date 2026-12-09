@@ -99,7 +99,7 @@ class TestDepthLimited:
         This does not hold for every position, so use a fixed board that needs a
         large full search.
         """
-        board = Board("33221144005566")  # 14 tokens
+        board = Board("64212601625540")  # 14 tokens
         solver = bbc.BitBullyCore()
 
         solver.resetNodeCounter()
@@ -128,7 +128,7 @@ class TestDepthLimited:
 
     def test_converges_to_exact_when_deep_enough(self) -> None:
         """When maxDepth exceeds remaining moves, result matches full search."""
-        board = Board("33221144005566")  # 14 tokens
+        board = Board("64212601625540")  # 14 tokens
         agent = BitBully(opening_book=None)
 
         agent.reset_transposition_table()

@@ -237,17 +237,49 @@ def test_play_move_invalid() -> None:
     assert not b.play(0), "playMove should return False when trying to play in a full column"
 
 
-def test_play_move_valid() -> None:
-    """Test that playMove correctly handles valid moves.
+# A full-board game without a win: column by column, but one stone goes into
+# column 4 before column 3, so that nobody gets four in a row.
+DRAWN_GAME = "000000111111222222433333344444555555666666"
 
-    Note that playMove does not test for winning positions, only for valid column and space availability.
-    """
+
+def test_play_move_valid() -> None:
+    """Test that play accepts every move of a drawn game and rejects full columns."""
     b: bbc.BoardCore = bbc.BoardCore()
+    for col in map(int, DRAWN_GAME):
+        assert b.play(col), f"play should succeed for valid move in column {col}"
+    assert not b.hasWin()
     for col in range(7):
-        for _ in range(6):
-            assert b.play(col), f"playMove should succeed for valid move in column {col}"
+        assert not b.play(col), "play should return False when trying to play in a full column"
+
+
+def test_play_rejects_moves_after_a_win() -> None:
+    """Once a player has won, play() rejects every move and leaves the board unchanged."""
+    b: bbc.BoardCore = bbc.BoardCore()
+    assert b.play("0101010")  # Yellow wins vertically in column 0
+    assert b.hasWin()
+    before = b.copy()
     for col in range(7):
-        assert not b.play(col), "playMove should return False when trying to play in a full column"
+        assert b.isLegalMove(col), "isLegalMove only checks the column"
+        assert not b.play(col), f"play({col}) should be rejected after a win"
+        assert not b.play([col])
+        assert not b.play(str(col))
+    assert b == before
+    assert b.legalMoves(nonLosing=False, orderMoves=False) == []
+    assert b.legalMoves(nonLosing=True, orderMoves=True) == []
+
+
+def test_play_sequence_past_a_win_is_rejected_completely() -> None:
+    """A sequence that continues after a win is rejected as a whole; the board is unchanged."""
+    for seq in ("01010101", [0, 1, 0, 1, 0, 1, 0, 1]):
+        b: bbc.BoardCore = bbc.BoardCore()
+        assert b.play("3")
+        assert not b.play(seq)
+        assert b.countTokens() == 1
+    b = bbc.BoardCore()
+    assert not b.setBoard("01010101")
+    assert b.countTokens() == 0
+    # The winning move itself is accepted.
+    assert bbc.BoardCore().play("0101010")
 
 
 def test_is_legal_move() -> None:
@@ -277,10 +309,8 @@ def test_moves_left() -> None:
     for _ in range(5):
         b.play(0)
     assert b.movesLeft() == 36, f"Expected 36 moves left after filling column 0, got {b.movesLeft()}"
-    # Fill up the rest of the board
-    for col in range(1, 7):
-        for _ in range(6):
-            b.play(col)
+    # Fill up the rest of the board without a win
+    assert b.play(DRAWN_GAME[6:])
     assert b.movesLeft() == 0, f"Expected 0 moves left on full board, got {b.movesLeft()}"
 
 
