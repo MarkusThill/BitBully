@@ -54,6 +54,9 @@
 pip install bitbully
 ```
 
+With [uv](https://docs.astral.sh/uv/), use `uv add bitbully` in a project, or
+`uv pip install bitbully` in an existing virtual environment.
+
 ### Usage
 ```python
 import bitbully as bb
@@ -147,7 +150,13 @@ The easiest way to install the BitBully package is via PyPI:
 
 ```bash
 pip install bitbully
+# or, with uv:
+uv add bitbully          # in a uv project
+uv pip install bitbully  # in an existing virtual environment
 ```
+
+For the Jupyter GUI, install the `gui` extra, for example
+`pip install "bitbully[gui]"` or `uv add "bitbully[gui]"`.
 
 This will automatically download and install the pre-built package, including the Python bindings.
 
@@ -838,6 +847,8 @@ Beyond roughly **14 ply**, solve times become **negligible** (on the order of a 
 2. Build and install the Python package:
    ```bash
    pip install .
+   # or, with uv:
+   uv pip install .
    ```
 
 ### Building Static Library with CMake

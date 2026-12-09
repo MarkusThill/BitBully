@@ -1862,7 +1862,7 @@ class Board:
 
     @property
     def native(self) -> BoardCore:
-        """Return the underlying native board representation.
+        """The underlying native board representation.
 
         This is intended for internal engine integrations and wrappers.
         Users should treat this as read-only.

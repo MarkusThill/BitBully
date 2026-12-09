@@ -25,5 +25,5 @@ sed -i.bak \
     -e "s/^#define PROJECT_PATCH_VERSION .*/#define PROJECT_PATCH_VERSION \"$PATCH\"/" \
     src/version.h
 
-# Remove the backup file created by sed (on macOS)
-rm -f version.h.bak
+# Remove the backup file created by sed (needed for macOS compatibility)
+rm -f src/version.h.bak
