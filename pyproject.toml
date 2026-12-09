@@ -81,8 +81,9 @@ cache-keys = [
 ]
 
 [build-system]
-# TODO: is scikit-build really required???
-requires = ["build", "setuptools>=77.0.0", "wheel", "cmake>=3.16", "scikit-build", "pybind11"]
+# setup.py drives CMake directly. pybind11 comes from the thirdParty/pybind11
+# submodule, so it is not needed here.
+requires = ["setuptools>=77.0.0", "cmake>=3.16"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
@@ -103,7 +104,6 @@ include-package-data = true  # Include additional non-Python files (e.g., librar
 [tool.cibuildwheel]
 build = "cp311-* cp312-* cp313-* cp314-* cp315-* pp311-* pp312-*"
 enable = ["pypy"]  # <-- required in cibuildwheel 3.x
-# build = "cp311-*" # TODO: Change back to above setting
 skip = "*win32*" # 14.09.2025:  removed "cp38-macosx_arm64*"
 environment = "MACOSX_DEPLOYMENT_TARGET=11.0"
 # ----------------------------------------------------------------------------------------------------

@@ -1,12 +1,9 @@
 // Opening Book and transposition table could be the same table?
-// TODO: use project-own google tests!!! Use git sub module!!!
 // TODO: Simple neural net for move ordering? input board, output: 7-dim vector
 // TODO: Use a simple logger. Use glog of google...
 // TODO: Log computation times using a software version into a txt file...
 // TODO: Play n games against a random (or more advanced) player: It has to win
 // every single game! ...
-// TODO: Github CI/CD Pipeline
-// TODO: Namespace for Pons/FierzC4??
 
 #include <chrono>
 
