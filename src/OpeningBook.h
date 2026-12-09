@@ -17,11 +17,16 @@
 
 #include <Board.h>
 
+#include <algorithm>
 #include <cassert>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <stdexcept>
+#include <string>
+#include <system_error>
 #include <tuple>
 #include <vector>
 
@@ -57,6 +62,8 @@ class OpeningBook {
   static constexpr size_t SIZE_12PLY_DB = 1'735'945;
   /// Number of entries in the 12-ply book with distances.
   static constexpr size_t SIZE_12PLY_DB_WITH_DIST = 4'200'899;
+  /// Largest on-disk entry: a 4-byte key plus a distance byte.
+  static constexpr size_t MAX_ENTRY_SIZE = 5;
 
   std::vector<std::tuple<key_t, value_t>>
       m_book;              ///< Sorted (key, value) pairs.
@@ -146,7 +153,8 @@ class OpeningBook {
    * @param bookPath       Path to the binary book file.
    * @param is_8ply        Select the 8-ply database.
    * @param with_distances Indicate that the book stores distances.
-   * @throws std::invalid_argument if @p bookPath does not exist.
+   * @throws std::invalid_argument if @p bookPath does not exist, or if its
+   *         size does not fit the chosen flavour (see @ref readBook()).
    */
   void init(const std::filesystem::path& bookPath, const bool is_8ply,
             const bool with_distances) {
@@ -216,46 +224,68 @@ class OpeningBook {
   static std::tuple<key_t, int> readline(std::ifstream& file,
                                          const bool with_distances,
                                          const bool is_8ply) {
-    const decltype(file.gcount()) bytes_position = is_8ply ? 3 : 4;
-    char buffer[4] = {};  // Max buffer size for reading
-    file.read(buffer, bytes_position);
+    const auto size =
+        static_cast<std::streamsize>(entrySize(with_distances, is_8ply));
+    char buffer[MAX_ENTRY_SIZE] = {};
+    file.read(buffer, size);
 
-    if (file.gcount() != bytes_position) {
+    if (file.gcount() != size) {
       // EOF or read error
       return {0, 0};
     }
 
-    // Convert the read bytes into an integer
-    key_t huffman_position = 0;
-    for (decltype(file.gcount()) i = 0; i < bytes_position; ++i) {
-      huffman_position =
-          (huffman_position << 8) | static_cast<unsigned char>(buffer[i]);
+    const auto [key, value] = decodeEntry(buffer, with_distances, is_8ply);
+    return {key, value};
+  }
+
+  /// @brief On-disk size in bytes of one book entry.
+  /// @param with_distances Whether the book stores a distance byte.
+  /// @param is_8ply        Whether the book is the 8-ply database.
+  /// @return 3 for the 8-ply book, 4 for the 12-ply book, plus 1 with
+  ///         distances.
+  static constexpr std::size_t entrySize(const bool with_distances,
+                                         const bool is_8ply) {
+    return (is_8ply ? 3 : 4) + (with_distances ? 1 : 0);
+  }
+
+  /**
+   * @brief Decode one (Huffman key, value) pair from its on-disk bytes.
+   *
+   * The key is stored big-endian: 3 bytes (unsigned) in the 8-ply book,
+   * 4 bytes (two's complement) in the 12-ply books. Books with distances
+   * store the value in one extra signed byte; the others pack it into the
+   * lowest two bits of the key.
+   *
+   * @param entry          Pointer to @ref entrySize() bytes.
+   * @param with_distances Whether the book stores a distance byte.
+   * @param is_8ply        Whether the book is the 8-ply database.
+   * @return The decoded (key, value) pair.
+   */
+  static std::tuple<key_t, value_t> decodeEntry(const char* entry,
+                                                const bool with_distances,
+                                                const bool is_8ply) {
+    const int keyBytes = is_8ply ? 3 : 4;
+    std::uint32_t raw = 0;
+    for (int i = 0; i < keyBytes; ++i) {
+      raw = (raw << 8) | static_cast<unsigned char>(entry[i]);
     }
 
-    if (!is_8ply) {
-      // Handle signed interpretation for 4-byte numbers
-      if (huffman_position & (1LL << ((bytes_position * 8) - 1))) {
-        huffman_position -= (1LL << (bytes_position * 8));
-      }
+    // 4-byte keys are signed. Convert explicitly: before C++20, casting an
+    // out-of-range unsigned value to a signed type is implementation-defined.
+    std::int64_t key = raw;
+    if (!is_8ply && (raw & 0x8000'0000U)) {
+      key -= std::int64_t{1} << 32;
     }
 
-    value_t score = 0;
+    value_t value = 0;
     if (with_distances) {
-      // Read one additional byte for the score
-      char score_byte;
-      if (file.read(&score_byte, 1)) {
-        score = static_cast<int8_t>(score_byte);
-      } else {
-        // EOF after reading huffman_position
-        return {0, 0};
-      }
+      value = static_cast<value_t>(entry[keyBytes]);
     } else {
-      // Last 2 bits indicate the score
-      score = (static_cast<value_t>(huffman_position) & 3) * -1;
-      huffman_position = huffman_position & ~3;
+      // The lowest two bits hold the negated value.
+      value = static_cast<value_t>(-(key & 3));
+      key &= ~std::int64_t{3};
     }
-
-    return {huffman_position, score};
+    return {static_cast<key_t>(key), value};
   }
 
   /// @brief Number of stones-on-board the book covers (8 or 12).
@@ -269,6 +299,10 @@ class OpeningBook {
    * @param is_8ply        Whether the file is the 8-ply database.
    * @return Sorted vector of (key, value) pairs. Empty if the file cannot
    *         be opened.
+   * @throws std::invalid_argument if the file size is not a multiple of the
+   *         entry size for the chosen flavour (a truncated or wrong file).
+   * @throws std::runtime_error if the file size cannot be determined or the
+   *         file cannot be read completely.
    */
   static std::vector<std::tuple<key_t, value_t>> readBook(
       const std::filesystem::path& filename, const bool with_distances = true,
@@ -280,12 +314,41 @@ class OpeningBook {
       return book;  // Return an empty book if the file can't be opened
     }
 
-    while (true) {
-      auto [position, score] = readline(file, with_distances, is_8ply);
-      if (file.eof()) {
-        break;  // End of file reached
+    // Every entry has the same size, so the file size gives the entry count.
+    // Reserving it up front avoids repeated reallocation: without it, loading
+    // the 12-ply book with distances needed about twice the memory at its
+    // peak and kept capacity for 8.4M entries to hold 4.2M.
+    const std::size_t size = entrySize(with_distances, is_8ply);
+    std::error_code ec;
+    const auto fileSize = std::filesystem::file_size(filename, ec);
+    if (ec) {
+      throw std::runtime_error("Cannot determine the size of book file " +
+                               filename.string() + ": " + ec.message());
+    }
+    if (fileSize % size != 0) {
+      throw std::invalid_argument(
+          "Broken book file (size " + std::to_string(fileSize) +
+          " bytes is not a multiple of the entry size " + std::to_string(size) +
+          "): " + filename.string());
+    }
+    const auto nEntries = static_cast<std::size_t>(fileSize / size);
+    book.reserve(nEntries);
+
+    // Read whole blocks of entries and decode them from memory, instead of
+    // one small read per entry.
+    constexpr std::size_t ENTRIES_PER_BLOCK = std::size_t{1} << 14;
+    std::vector<char> block(ENTRIES_PER_BLOCK * size);
+    for (std::size_t left = nEntries; left > 0;) {
+      const std::size_t n = std::min(left, ENTRIES_PER_BLOCK);
+      if (!file.read(block.data(), static_cast<std::streamsize>(n * size))) {
+        throw std::runtime_error("Failed to read book file: " +
+                                 filename.string());
       }
-      book.emplace_back(position, score);
+      for (std::size_t i = 0; i < n; ++i) {
+        book.emplace_back(
+            decodeEntry(block.data() + i * size, with_distances, is_8ply));
+      }
+      left -= n;
     }
 
     return book;

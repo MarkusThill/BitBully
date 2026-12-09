@@ -76,7 +76,7 @@ wheels = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bitbully-databases" },
+    { name = "bitbully-databases", specifier = ">=0.1.0" },
     { name = "ipympl", marker = "extra == 'gui'" },
     { name = "ipywidgets", marker = "extra == 'gui'" },
     { name = "matplotlib", marker = "extra == 'gui'" },
@@ -108,11 +108,11 @@ wheels = [{ name = "cibuildwheel", specifier = "==4.3.5" }]
 
 [[package]]
 name = "bitbully-databases"
-version = "0.0.2"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/81/fe/ebb52e65e4c2c4d89429baf539c132e59f66ba2eac6d95508016aaed7f35/bitbully_databases-0.0.2.tar.gz", hash = "sha256:ca7a1d8d649af0afcf658fc2e0310585f8ffc0ba061ed26662fe9e01a2b957c1", size = 17906173, upload-time = "2025-11-16T18:13:56.52Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b9/02/96338ae6bcf6de51e340866f6b80337e811487b4ab5ec744f72ee3f53a21/bitbully_databases-0.1.1.tar.gz", hash = "sha256:6ac58b56d6335daa2b6036bc70fbda479b83c38d2b58e1b5f805674d8cddfd04", size = 17910625, upload-time = "2026-12-09T11:10:53.903Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/d9/afba82badfc1c1d91d6c8a2a8e750d664eebbc64b0131083002d3e423788/bitbully_databases-0.0.2-py3-none-any.whl", hash = "sha256:42d4431d964dc37d58a8e776729b247ac3e2096c575f27b185ac013a45e26d74", size = 17898621, upload-time = "2025-11-16T18:13:53.233Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/8d/e65d2fea3e99d0ca6bc9281833f50116e2474577372bc784ea50f21d78ad/bitbully_databases-0.1.1-py3-none-any.whl", hash = "sha256:cfa2fd9c607adbd65346345e4dcd85560866e98a4253bba11e5e592fbff52093", size = 17899405, upload-time = "2026-12-09T11:10:50.565Z" },
 ]
 
 [[package]]

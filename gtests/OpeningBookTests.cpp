@@ -278,6 +278,36 @@ TEST_F(OpeningBookTest, init12PlyDistance) {
   }
 }
 
+TEST_F(OpeningBookTest, readBookRejectsBrokenFiles) {
+  auto assets = std::filesystem::path("../gtests/assets");
+  if (!exists(assets)) {
+    assets = ".." / assets;
+  }
+  const auto book8ply = assets / "book_8ply.dat";
+  ASSERT_TRUE(exists(book8ply));
+
+  // Whole file: the entry count follows from the file size.
+  EXPECT_EQ(BitBully::OpeningBook::readBook(book8ply, false, true).size(),
+            34'515U);
+
+  // A truncated copy, one byte short of a whole 3-byte entry.
+  const auto truncated = std::filesystem::temp_directory_path() /
+                         "bitbully_book_8ply_truncated.dat";
+  std::filesystem::copy_file(book8ply, truncated,
+                             std::filesystem::copy_options::overwrite_existing);
+  std::filesystem::resize_file(truncated,
+                               std::filesystem::file_size(book8ply) - 1);
+  EXPECT_THROW(BitBully::OpeningBook::readBook(truncated, false, true),
+               std::invalid_argument);
+  std::filesystem::remove(truncated);
+
+  // The right file read with the wrong flavour: 21,004,495 bytes is not a
+  // multiple of 4.
+  EXPECT_THROW(BitBully::OpeningBook::readBook(
+                   assets / "book_12ply_distances.dat", false, false),
+               std::invalid_argument);
+}
+
 TEST_F(OpeningBookTest, getBoardValue_8ply) {
   auto bookPath = std::filesystem::path("../gtests/assets/book_8ply.dat");
   if (!exists(bookPath)) {
