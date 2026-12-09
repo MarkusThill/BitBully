@@ -2,10 +2,13 @@
 // TODO: Simple neural net for move ordering? input board, output: 7-dim vector
 // TODO: Use a simple logger. Use glog of google...
 // TODO: Log computation times using a software version into a txt file...
-// TODO: Play n games against a random (or more advanced) player: It has to win
-// every single game! ...
 
+#include <algorithm>
 #include <chrono>
+#include <filesystem>
+#include <random>
+#include <string>
+#include <vector>
 
 #include "BitBully.h"
 #include "Board.h"
@@ -18,6 +21,36 @@ using Clock = std::chrono::steady_clock;  // Use steady_clock on Windows
 using Clock = std::chrono::high_resolution_clock;  // Use high_resolution_clock
                                                    // on other platforms
 #endif
+
+namespace {
+// Pascal Pons' position for a BitBully move list.
+GameSolver::Connect4::Position toPons(const std::vector<int>& moves) {
+  GameSolver::Connect4::Position P;
+  for (const int mv : moves) P.playCol(mv);
+  return P;
+}
+
+std::vector<int> toMoves(const std::string& moves) {
+  std::vector<int> result;
+  for (const char c : moves) result.push_back(c - '0');
+  return result;
+}
+
+std::string toString(const std::vector<int>& moves) {
+  std::string result;
+  for (const int mv : moves) result += static_cast<char>('0' + mv);
+  return result;
+}
+
+std::filesystem::path book12PlyDistPath() {
+  auto bookPath =
+      std::filesystem::path("../gtests/assets/book_12ply_distances.dat");
+  if (!exists(bookPath)) {
+    bookPath = ".." / bookPath;
+  }
+  return bookPath;
+}
+}  // namespace
 
 class BitBullyTest : public ::testing::Test {
  protected:
@@ -185,7 +218,6 @@ TEST_F(BitBullyTest, mtdfWithBook) {
   }
 }
 
-// TODO: This Test is mostly incomplete...
 TEST_F(BitBullyTest, scoreMove) {
   auto bookPath =
       std::filesystem::path("../gtests/assets/book_12ply_distances.dat");
@@ -215,6 +247,145 @@ TEST_F(BitBullyTest, scoreMove) {
   for (int i = 0; i < B::N_COLUMNS; ++i) {
     auto score = bb.scoreMove(b, i, 0);
     EXPECT_EQ(score, *itExp++);
+  }
+}
+
+// The expected scoreMove values below come from Pascal Pons' solver
+// (thirdParty/connect4), an independent perfect solver. Its analyze() uses the
+// same score convention as BitBully and returns -1000 for columns that can't be
+// played.
+
+TEST_F(BitBullyTest, scoreMoveMatchesPons) {
+  using B = BitBully::Board;
+  GameSolver::Connect4::Solver pons;
+  // One instance for all positions: the transposition table is kept between
+  // calls, so stale entries would show up as wrong scores.
+  BitBully::BitBully bb;
+
+  for (int nPly = 11; nPly <= 38; nPly += 3) {
+    for (int seed = 0; seed < 4; ++seed) {
+      // forbidDirectWin = false includes positions with a winning move, which
+      // scoreMove answers without searching.
+      const auto [b, moves] =
+          B::randomBoard(nPly, false, 300 + 10 * nPly + seed);
+      const auto expected = pons.analyze(toPons(moves), false);
+      for (int col = 0; col < B::N_COLUMNS; ++col) {
+        // MTD(f) must give the same result for any first guess.
+        for (const int firstGuess : {0, -5, 3, expected[col]}) {
+          EXPECT_EQ(bb.scoreMove(b, col, firstGuess), expected[col])
+              << toString(moves) << " col=" << col
+              << " firstGuess=" << firstGuess;
+        }
+      }
+    }
+  }
+}
+
+TEST_F(BitBullyTest, scoreMoveWithBookMatchesPons) {
+  // From 11 stones, every move leads to a 12-stone position, which BitBully
+  // looks up in the book instead of searching.
+  using B = BitBully::Board;
+  const auto bookPath = book12PlyDistPath();
+  ASSERT_TRUE(exists(bookPath));
+  BitBully::BitBully bb(bookPath);
+  ASSERT_TRUE(bb.isBookLoaded());
+  GameSolver::Connect4::Solver pons;
+
+  const std::vector<int> nPlies = {11, 11, 11, 11, 12, 13};
+  for (std::size_t i = 0; i < nPlies.size(); ++i) {
+    const auto [b, moves] =
+        B::randomBoard(nPlies[i], false, 900 + static_cast<uint64_t>(i));
+    const auto expected = pons.analyze(toPons(moves), false);
+    for (int col = 0; col < B::N_COLUMNS; ++col) {
+      EXPECT_EQ(bb.scoreMove(b, col, 0), expected[col])
+          << toString(moves) << " col=" << col;
+    }
+  }
+}
+
+TEST_F(BitBullyTest, scoreMoveSpecialCases) {
+  using B = BitBully::Board;
+  GameSolver::Connect4::Solver pons;
+  BitBully::BitBully bb;
+
+  const auto expectScoresMatchPons = [&](const std::string& moves) {
+    B b;
+    EXPECT_TRUE(b.play(moves)) << moves;
+    const auto expected = pons.analyze(toPons(toMoves(moves)), false);
+    for (int col = 0; col < B::N_COLUMNS; ++col) {
+      EXPECT_EQ(bb.scoreMove(b, col, 0), expected[col])
+          << moves << " col=" << col;
+    }
+    EXPECT_EQ(bb.scoreMoves(b), expected) << moves;
+    return expected;
+  };
+
+  // Column 2 wins at once. The score is the largest possible at this point,
+  // (42 + 1 - 20) / 2 = 11; every other move lets Red win at once.
+  const auto winNow = expectScoresMatchPons("22452064205123060353");
+  EXPECT_EQ(winNow.at(2), 11);
+  EXPECT_EQ(winNow.at(0), -11);
+
+  // Every legal move loses; column 0 is full.
+  for (const auto& moves : {"3501403504035006", "264123362663021440524"}) {
+    const auto scores = expectScoresMatchPons(moves);
+    for (const int score : scores) {
+      EXPECT_LT(score, 0) << moves;
+    }
+  }
+  EXPECT_EQ(expectScoresMatchPons("3501403504035006").at(0), -1000);
+
+  // A late position: two stones left in a drawn game.
+  expectScoresMatchPons("0000001111112222224333333444445555556666");
+
+  // Invalid columns.
+  B empty;
+  EXPECT_EQ(bb.scoreMove(empty, -1, 0), -1000);
+  EXPECT_EQ(bb.scoreMove(empty, B::N_COLUMNS, 0), -1000);
+
+  // The game is already won: no move can be played.
+  B won;
+  ASSERT_TRUE(won.play("0101010"));
+  for (int col = 0; col < B::N_COLUMNS; ++col) {
+    EXPECT_EQ(bb.scoreMove(won, col, 0), -1000) << col;
+  }
+}
+
+TEST_F(BitBullyTest, winsEveryGameAgainstRandomPlayer) {
+  // From positions that BitBully wins, it must win every game against a random
+  // player, and no later than the solver's score promises: a weaker opponent
+  // can only make the win come sooner.
+  using B = BitBully::Board;
+  BitBully::BitBully bb;
+  std::mt19937_64 gen(42);  // the random player's moves
+
+  int games = 0;
+  for (int seed = 0; games < 10; ++seed) {
+    auto [b, moves] = B::randomBoard(14, true, 700 + seed);
+    const int score = bb.mtdf(b, 0);
+    if (score <= 0) continue;  // only positions that BitBully wins
+    ++games;
+
+    const int pliesToWin = BitBully::BitBully::scoreToMovesLeft(score, b);
+    const int startTokens = b.countTokens();
+    bool bitbullyToMove = true;
+    while (!b.hasWin()) {
+      ASSERT_GT(b.movesLeft(), 0) << "draw from " << toString(moves);
+      int mv;
+      if (bitbullyToMove) {
+        const auto scores = bb.scoreMoves(b);
+        mv = static_cast<int>(std::max_element(scores.begin(), scores.end()) -
+                              scores.begin());
+      } else {
+        const auto legal = b.legalMoves(false, false);
+        mv = legal.at(gen() % legal.size());
+      }
+      ASSERT_TRUE(b.play(mv));
+      bitbullyToMove = !bitbullyToMove;
+    }
+    EXPECT_FALSE(bitbullyToMove)
+        << "the winning move must be BitBully's: " << toString(moves);
+    EXPECT_LE(b.countTokens() - startTokens, pliesToWin) << toString(moves);
   }
 }
 
@@ -629,8 +800,6 @@ TEST_F(BitBullyTest, scoreToMovesLeftSolvedPositions) {
     int expectedMovesLeft;
   };
 
-  // TODO: Fill in expected values for each position.
-  //       Solve with bb.mtdf(b, 0), then compute the expected moves left.
   std::vector<TestCase> testCases = {
       {"33224", 2},
       {"3324556", 3},

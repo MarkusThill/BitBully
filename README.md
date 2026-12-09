@@ -699,7 +699,7 @@ The benchmark compares **BitBully** against the **Baseline** on identical Connec
 
 **Solvers**
 - Opening books are deactivated for both solvers.
-- **BitBully**: evaluated using its `mtdf` search with transposition tables enabled. Transposition Table size: $2^{20}=1\,048\,576$ entries.
+- **BitBully**: evaluated using its `mtdf` search with transposition tables enabled. Transposition Table size: $2^{22}=4\,194\,304$ entries.
 - **Baseline**: evaluated using its standard `solve` routine, with transposition tables enabled. Transposition Table size: $2^{24}=16\,777\,216$ entries.
 - For correctness, both solvers must return the *same game-theoretic score*; execution aborts if a mismatch occurs.
 
