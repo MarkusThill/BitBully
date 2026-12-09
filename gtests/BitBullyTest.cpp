@@ -38,21 +38,11 @@ TEST_F(BitBullyTest, comparePonsBitbully) {
   BitBully::BitBully bb;
 
   for (auto i = 0; i < 50; i++) {
-    B b;
+    // Seeded, so that a failure can be reproduced. randomBoard() never plays a
+    // winning move, so the position is always a game in progress.
+    const auto [b, moves] = B::randomBoard(15, false, i);
     GameSolver::Connect4::Position P;
-    int j;
-    for (j = 0; j < 15; ++j) {  // TODO: We need a random board generator...
-      int randColumn = rand() % 7;
-      while (!P.canPlay(randColumn)) randColumn = rand() % 7;
-
-      if (P.isWinningMove(randColumn)) {
-        break;
-      }
-      ASSERT_TRUE(b.play(randColumn));
-      P.playCol(randColumn);
-    }
-
-    if (j != 15) continue;
+    for (const int mv : moves) P.playCol(mv);
 
     int scorePons = solver.solve(P, false);
     int scoreMine = bb.mtdf(b, 0);
@@ -77,24 +67,10 @@ TEST_F(BitBullyTest, test2) {
   BitBully::BitBully bb;
 
   for (auto i = 0; i < 5 * 0.5; i++) {
-    B b;
+    // Seeded, so that a failure can be reproduced.
+    const auto [b, moves] = B::randomBoard(12, false, 100 + i);
     GameSolver::Connect4::Position P;
-    // std::cout << std::endl << "MoveSequence:";
-    int j;
-    for (j = 0; j < 12; ++j) {  // TODO: We need a random board generator...
-      int randColumn = rand() % 7;
-      while (!P.canPlay(randColumn)) randColumn = rand() % 7;
-
-      if (P.isWinningMove(randColumn)) {
-        break;
-      }
-      ASSERT_TRUE(b.play(randColumn));
-      P.playCol(randColumn);
-    }
-
-    if (j != 12) continue;
-
-    // std::cout << b.toString();
+    for (const int mv : moves) P.playCol(mv);
 
     auto tstart = Clock::now();
     int scorePons = solver.solve(P, false);
@@ -128,24 +104,11 @@ TEST_F(BitBullyTest, comparePonsBitbullyTime) {
   BitBully::BitBully bb;
 
   for (auto i = 0; i < 5 * 0.5; i++) {
-    B b;
+    // Seeded, so that a failure can be reproduced. forbidDirectWin skips
+    // positions where the player to move can win at once.
+    const auto [b, moves] = B::randomBoard(12, true, 200 + i);
     GameSolver::Connect4::Position P;
-    // std::cout << std::endl << "MoveSequence:";
-    int j;
-    for (j = 0; j < 12; ++j) {  // TODO: We need a random board generator...
-      int randColumn = rand() % 7;
-      while (!P.canPlay(randColumn)) randColumn = rand() % 7;
-
-      if (P.isWinningMove(randColumn)) {
-        break;
-      }
-      ASSERT_TRUE(b.play(randColumn));
-      P.playCol(randColumn);
-      // std::cout << (randColumn + 1);
-    }
-
-    if (j != 12) continue;
-    if (P.canWinNext()) continue;
+    for (const int mv : moves) P.playCol(mv);
 
     // bb.resetTranspositionTable();
     auto tstart = Clock::now();
@@ -370,7 +333,7 @@ TEST_F(BitBullyTest, depthLimitedConvergesToExact) {
   using B = BitBully::Board;
   BitBully::BitBully bb;
   B b;
-  ASSERT_TRUE(b.play("33221144005566"));  // 14 tokens, 28 left
+  ASSERT_TRUE(b.play("64212601625540"));  // 14 tokens, 28 left
 
   bb.resetTranspositionTable();
   int scoreExact = bb.mtdf(b, 0, -1);

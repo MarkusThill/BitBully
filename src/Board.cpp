@@ -163,8 +163,11 @@ bool Board::isValid(const TBoardArray& board) {
  * [ 0,  9, 18, 27, 36, 45, 54]
  */
 bool Board::play(const int column) {
-  // Check, if column full...
-  if (!isLegalMove(column)) return false;
+  // Reject full or invalid columns, and any move after the game is won.
+  // hasWin() checks the player who just moved, the only player who can have a
+  // win in a reachable position. Not used in the search (see negamax), so the
+  // extra check costs nothing there.
+  if (!isLegalMove(column) || hasWin()) return false;
 
   playMoveFast(column);
 
@@ -478,6 +481,9 @@ std::vector<int> Board::legalMovesFromMask(const TBitBoard mvBits) const {
 
 std::vector<int> Board::legalMoves(const bool nonLosing,
                                    const bool orderMoves) const {
+  // No moves after a win, matching play().
+  if (hasWin()) return {};
+
   // Add immediate wins (since generateNonLosingMoves does not consider these
   // situations where a player has a direct win, but all moves lead to a
   // defeat).

@@ -30,7 +30,8 @@ class Board:
                 - None for an empty board
 
         Raises:
-            ValueError: If the provided initial board state is invalid.
+            ValueError: If the provided initial board state is invalid, for
+                example a move sequence that continues after a win.
 
         Example:
             You can initialize an empty board in multiple ways:
@@ -687,11 +688,13 @@ class Board:
         - The column is **not full** (i.e. it still has at least one empty cell).
 
         This method does **not** check for tactical consequences such as
-        leaving an immediate win to the opponent, nor does it stop being
-        usable once a player has already won. It purely validates whether a
-        token can be dropped into the given column according to the basic
-        rules of Connect Four. You have to check for wins separately using
-        [Board.has_win][src.bitbully.board.Board.has_win].
+        leaving an immediate win to the opponent, and it does **not** check
+        whether the game is already won. It purely validates whether the
+        column can take another token. Once a player has won,
+        [Board.play][src.bitbully.board.Board.play] rejects every move and
+        [Board.legal_moves][src.bitbully.board.Board.legal_moves] is empty;
+        check for that with [Board.has_win][src.bitbully.board.Board.has_win]
+        or [Board.is_game_over][src.bitbully.board.Board.is_game_over].
 
 
         Args:
@@ -918,7 +921,9 @@ class Board:
                 The column index or sequence of column indices where tokens should be placed.
 
         Returns:
-            bool: True if the move was played successfully, False if the move was illegal.
+            bool: True if the move was played successfully, False if the move was illegal:
+                an invalid or full column, or a move after a player has already won.
+                A sequence is played completely or not at all; on ``False`` the board is unchanged.
 
 
         Example:
@@ -979,6 +984,18 @@ class Board:
             _  X  _  O  _  _  _
             _  O  _  X  _  _  _
             ```
+
+        Example:
+            No moves are accepted once a player has won:
+            ```python
+            import bitbully as bb
+
+            board = bb.Board("0101010")  # Yellow (X) wins in column 0
+            assert board.has_win()
+            assert not board.play(1)  # rejected; the board is unchanged
+            assert board.legal_moves() == []
+            assert not bb.Board().play("01010101")  # a sequence that runs past a win is rejected
+            ```
         """
         # Case 1: string -> pass through directly
         if isinstance(move, str):
@@ -1004,7 +1021,8 @@ class Board:
                 A new Board instance representing the position after the move.
 
         Raises:
-            ValueError: If the move is illegal (e.g. column is full or out of range).
+            ValueError: If the move is illegal: the column is full or out of range,
+                or a player has already won.
 
         Example:
             ```python
@@ -1021,12 +1039,11 @@ class Board:
             assert new_board != board
             ```
         """
-        # Delegate to C++ (this returns a BoardCore instance)
-        core_new = self._board.playMoveOnCopy(move)
-
-        if core_new is None:
-            # C++ signals illegal move by returning a null board
-            raise ValueError(f"Illegal move: column {move}")
+        # BoardCore.playMoveOnCopy returns an empty board for an illegal move,
+        # which can't be told apart from a real result, so play on a copy here.
+        core_new = self._board.copy()
+        if not core_new.play(move):
+            raise ValueError(f"Illegal move: column {move} is full or out of range, or the game is already won.")
 
         # Wrap in a new high-level Board object
         new_board = Board()
@@ -1184,14 +1201,14 @@ class Board:
         to a NumPy array for further analysis.
 
         Args:
-            column_major_layout (bool): Use column-major format if set to `True`,
-                otherwise the row-major-layout is used.
+            column_major_layout (bool): Use column-major format (`7 x 6`,
+                `[column][row]`, bottom row first) if set to `True`, otherwise
+                row-major format (`6 x 7`, `[row][column]`, top row first, as the
+                board is printed). [Board][src.bitbully.board.Board] accepts both.
 
         Returns:
-            list[list[int]]: A 7x6 2D list representing the board state.
-
-        Raises:
-            NotImplementedError: If `column_major_layout` is set to `False`.
+            list[list[int]]: A 7x6 (column-major) or 6x7 (row-major) 2D list
+                representing the board state.
 
         Example:
             === "Column-major Format:"
@@ -1215,7 +1232,7 @@ class Board:
                 # Create a position from a move sequence.
                 board = bb.Board("33333111")
 
-                # Extract the board as a 2D list (rows x columns).
+                # Extract the board as a 2D list (columns x rows).
                 arr = board.to_array()
 
                 # Reconstruct the same position from the 2D array.
@@ -1241,15 +1258,38 @@ class Board:
 
             === "Row-major Format:"
 
-                ``` markdown
-                TODO: This is not supported yet
+                With `column_major_layout=False`, the array has shape `6 x 7`
+                (`[row][column]`) and the **top row comes first**, so it reads like
+                the printed board:
+
+                ```python
+                import bitbully as bb
+                from pprint import pprint
+
+                board = bb.Board("33333111")
+                rows = board.to_array(column_major_layout=False)
+
+                # The row-major array also reconstructs the same position.
+                assert bb.Board(rows) == board
+
+                pprint(rows)
+                ```
+                Expected output:
+                ```text
+                [[0, 0, 0, 0, 0, 0, 0],
+                 [0, 0, 0, 1, 0, 0, 0],
+                 [0, 0, 0, 2, 0, 0, 0],
+                 [0, 2, 0, 1, 0, 0, 0],
+                 [0, 1, 0, 2, 0, 0, 0],
+                 [0, 2, 0, 1, 0, 0, 0]]
                 ```
         """
-        if not column_major_layout:
-            # TODO: Implement in C++
-            raise NotImplementedError("Row-major Layout is yet to be implemented")
-
-        return self._board.toArray()
+        columns = self._board.toArray()
+        if column_major_layout:
+            return columns
+        # Transpose, top row first.
+        n_rows = len(columns[0])
+        return [[column[r] for column in columns] for r in reversed(range(n_rows))]
 
     def to_string(self) -> str:
         """Returns a human-readable ASCII representation of the board.
@@ -1444,9 +1484,10 @@ class Board:
             assert board.moves_left() == 42
             assert board.count_tokens() == 0
 
-            # Fill the board column by column.
-            for _ in range(6):
-                assert board.play("0123456")  # one token per column, per row
+            # Fill the board column by column with a drawn game. One stone goes
+            # into column 4 before column 3, so that nobody gets four in a row:
+            # once a player has won, no further moves are accepted.
+            assert board.play("000000111111222222" + "4" + "333333" + "44444" + "555555666666")
 
             # Now every cell is occupied.
             assert board.is_full()
@@ -1844,6 +1885,8 @@ class Board:
 
         Returns:
             list[int]: A list of column indices (0-6) where a token can be legally dropped.
+                Empty if the board is full or a player has already won, matching
+                [Board.play][src.bitbully.board.Board.play].
 
         Example:
             ```python

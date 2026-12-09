@@ -229,7 +229,8 @@ class BitBully:
             ```
 
         Raises:
-            ValueError: If the column is outside the valid range or if the column is full.
+            ValueError: If the column is outside the valid range, if the column is full,
+                or if a player has already won.
 
         Notes:
             - This is a wrapper around
@@ -237,6 +238,8 @@ class BitBully:
         """
         if not board.is_legal_move(column):
             raise ValueError(f"Column {column} is either full or invalid; cannot score move.")
+        if board.has_win():
+            raise ValueError("The game is already won; cannot score move.")
 
         effective_max_depth = max_depth if max_depth is not None else self.max_depth
         return int(self._core.scoreMove(board.native, column, first_guess, max_depth=effective_max_depth))
@@ -253,7 +256,8 @@ class BitBully:
             dict[int, int]:
                 A dictionary of up to 7 column-value pairs, one per reachable column (0-6).
                 Higher values generally indicate better moves for the player to move. If a
-                column is full, it will not be listed in the returned dictionary.
+                column is full, it will not be listed in the returned dictionary. Empty if
+                the board is full or a player has already won.
 
         Example:
             ```python
@@ -333,8 +337,9 @@ class BitBully:
             int: The selected column index (0-6).
 
         Raises:
-            ValueError: If there are no legal moves (board is full) or
-                if an unknown tie-breaking strategy is specified.
+            ValueError: If there are no legal moves (the board is full or a
+                player has already won) or if an unknown tie-breaking strategy
+                is specified.
 
         Example:
             ```python
@@ -385,7 +390,7 @@ class BitBully:
         """
         scores = self.score_all_moves(board, max_depth=max_depth)
         if not scores:
-            raise ValueError("No legal moves available (board appears to be full).")
+            raise ValueError("No legal moves available: the board is full or the game is already won.")
 
         best_score = max(scores.values())
         best_cols = [c for c, s in scores.items() if s == best_score]

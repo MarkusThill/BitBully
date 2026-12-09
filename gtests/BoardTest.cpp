@@ -295,9 +295,8 @@ TEST_F(BoardTest, canWin) {
   using time_point = std::chrono::time_point<Clock>;
   using duration = std::chrono::duration<float>;
 
-  // Create a random number generator
-  std::random_device rd;   // Seed source
-  std::mt19937 gen(rd());  // Mersenne Twister RNG seeded with rd()
+  // Fixed seed, so that a failure can be reproduced.
+  std::mt19937 gen(12345);
 
   // Define a uniform distribution
   std::uniform_int_distribution<> distrib(0, B::N_COLUMNS - 1);
@@ -325,10 +324,12 @@ TEST_F(BoardTest, canWin) {
       int randColumn = distrib(gen);
       while (!P.canPlay(randColumn)) randColumn = distrib(gen);
 
+      // Check before playing: no moves are accepted after a win.
+      const bool wins = P.isWinningMove(randColumn);
       ASSERT_TRUE(b.play(randColumn));
       P.playCol(randColumn);
 
-      if (P.isWinningMove(randColumn)) {
+      if (wins) {
         break;
       }
     }
@@ -343,9 +344,8 @@ TEST_F(BoardTest, canWin) {
 TEST_F(BoardTest, canWin2) {
   using B = BitBully::Board;
 
-  // Create a random number generator
-  std::random_device rd;   // Seed source
-  std::mt19937 gen(rd());  // Mersenne Twister RNG seeded with rd()
+  // Fixed seed, so that a failure can be reproduced.
+  std::mt19937 gen(12345);
 
   // Define a uniform distribution
   std::uniform_int_distribution<> distrib(0, B::N_COLUMNS - 1);
@@ -353,8 +353,9 @@ TEST_F(BoardTest, canWin2) {
   for (auto i = 0; i < 5000; i++) {
     B b;
     GameSolver::Connect4::Position P;
+    // Whole games up to a win, so not randomBoard(), which never plays a
+    // winning move. The generator is seeded instead.
     for (auto j = 0; j < B::N_COLUMNS * B::N_ROWS; ++j) {
-      // TODO: We need a random board generator...
       const auto canWin = b.canWin();
 
       for (int x = 0; x < B::N_COLUMNS && canWin; ++x) {
@@ -366,10 +367,12 @@ TEST_F(BoardTest, canWin2) {
       int randColumn = distrib(gen);
       while (!P.canPlay(randColumn)) randColumn = distrib(gen);
 
+      // Check before playing: no moves are accepted after a win.
+      const bool wins = P.isWinningMove(randColumn);
       ASSERT_TRUE(b.play(randColumn)) << randColumn;
       P.playCol(randColumn);
 
-      if (P.isWinningMove(randColumn)) {
+      if (wins) {
         break;
       }
     }
@@ -379,9 +382,8 @@ TEST_F(BoardTest, canWin2) {
 TEST_F(BoardTest, hasWon) {
   using B = BitBully::Board;
 
-  // Create a random number generator
-  std::random_device rd;   // Seed source
-  std::mt19937 gen(rd());  // Mersenne Twister RNG seeded with rd()
+  // Fixed seed, so that a failure can be reproduced.
+  std::mt19937 gen(12345);
 
   // Define a uniform distribution
   std::uniform_int_distribution<> distrib(0, B::N_COLUMNS - 1);
@@ -1295,8 +1297,7 @@ TEST_F(BoardTest, LegalMoves_orderMoves) {
 }
 
 TEST_F(BoardTest, LegalMoves2) {
-  std::random_device rd;
-  std::mt19937 gen(rd());
+  std::mt19937 gen(12345);  // fixed seed, so that a failure can be reproduced
 
   constexpr int nGames = 2000;
   for (int i = 0; i < nGames; ++i) {
@@ -1334,6 +1335,31 @@ TEST_F(BoardTest, LegalMoves2) {
   }
 }
 
+TEST_F(BoardTest, playRejectsMovesAfterWin) {
+  using B = BitBully::Board;
+  B b;
+  ASSERT_TRUE(b.play("0101010"));  // Yellow wins vertically in column 0
+  ASSERT_TRUE(b.hasWin());
+  const B before = b;
+
+  for (int col = 0; col < B::N_COLUMNS; ++col) {
+    EXPECT_TRUE(b.isLegalMove(col));  // only checks the column
+    EXPECT_FALSE(b.play(col)) << col;
+    EXPECT_FALSE(b.play(std::vector<int>{col})) << col;
+    EXPECT_FALSE(b.play(std::to_string(col))) << col;
+    EXPECT_EQ(b.playMoveOnCopy(col), B()) << col;  // illegal: empty board
+  }
+  EXPECT_EQ(b, before);
+  EXPECT_TRUE(b.legalMoves(false, false).empty());
+  EXPECT_TRUE(b.legalMoves(true, true).empty());
+
+  // A sequence that runs past a win is rejected as a whole.
+  B c;
+  EXPECT_FALSE(c.play("01010101"));
+  EXPECT_FALSE(c.setBoard("01010101"));
+  EXPECT_EQ(c, B());
+}
+
 TEST_F(BoardTest, getColumnHeight) {
   BitBully::Board b;  // empty board
 
@@ -1341,7 +1367,7 @@ TEST_F(BoardTest, getColumnHeight) {
     EXPECT_EQ(b.getColumnHeight(col), 0);
   }
 
-  ASSERT_TRUE(b.play("00112233445566"));
+  ASSERT_TRUE(b.play("01234560123456"));  // two per column, no win
 
   for (int col = 0; col < BitBully::Board::N_COLUMNS; ++col) {
     EXPECT_EQ(b.getColumnHeight(col), 2);
