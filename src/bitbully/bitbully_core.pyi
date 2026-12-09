@@ -1586,6 +1586,11 @@ class OpeningBookCore:
         Returns:
             list[tuple[int, int]]: List of ``(key, value)`` entries.
 
+        Raises:
+            ValueError: If the file size is not a multiple of the entry size
+                for the chosen flavour, for example a truncated file or a
+                book read with the wrong ``is_8ply``/``with_distances`` flags.
+
         Example:
             Read the raw book table:
             ```python

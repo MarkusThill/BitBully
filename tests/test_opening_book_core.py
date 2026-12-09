@@ -1,5 +1,7 @@
 """Test the opening book functionality."""
 
+from pathlib import Path
+
 import bitbully_databases as bbd
 import pytest
 
@@ -265,12 +267,61 @@ def test_convert_value(openingbook_8ply: bbc.OpeningBookCore) -> None:
     assert converted == v
 
 
-def test_read_book_static_8ply() -> None:
-    """Test static reading of the 8-ply OpeningBookCore and check the size."""
-    db_path = bbd.BitBullyDatabases.get_database_path("8-ply")
-    book = bbc.OpeningBookCore.readBook(db_path, with_distances=False, is_8ply=True)
+@pytest.mark.parametrize(
+    ("name", "is_8ply", "with_distances", "expected_size"),
+    [
+        ("8-ply", True, False, 34515),
+        ("12-ply", False, False, 1735945),
+        ("12-ply-dist", False, True, 4200899),
+    ],
+)
+def test_read_book_static(name: str, is_8ply: bool, with_distances: bool, expected_size: int) -> None:
+    """Test static reading of each book: the entry count follows from the file size.
+
+    Args:
+        name (str): The database name.
+        is_8ply (bool): Whether the book is the 8-ply database.
+        with_distances (bool): Whether the book stores distances.
+        expected_size (int): The expected number of entries.
+    """
+    db_path = bbd.BitBullyDatabases.get_database_path(name)
+    book = bbc.OpeningBookCore.readBook(db_path, with_distances=with_distances, is_8ply=is_8ply)
     assert isinstance(book, list)
-    assert len(book) == 34515
+    assert len(book) == expected_size
+
+
+def test_read_book_rejects_truncated_file(tmp_path: Path) -> None:
+    """A book whose size is not a multiple of the entry size is reported as broken.
+
+    Args:
+        tmp_path (Path): A temporary directory for the truncated copy.
+    """
+    data = Path(bbd.BitBullyDatabases.get_database_path("8-ply")).read_bytes()
+    truncated = tmp_path / "book_8ply_truncated.dat"
+    truncated.write_bytes(data[:-1])  # 3-byte entries: one byte short
+
+    with pytest.raises(ValueError, match="Broken book file"):
+        bbc.OpeningBookCore.readBook(truncated, with_distances=False, is_8ply=True)
+
+
+@pytest.mark.parametrize(
+    ("name", "is_8ply", "with_distances"),
+    [
+        ("12-ply-dist", False, False),  # 21,004,495 bytes, not a multiple of 4
+        ("12-ply", True, False),  # 6,943,780 bytes, not a multiple of 3
+    ],
+)
+def test_read_book_rejects_wrong_flavour(name: str, is_8ply: bool, with_distances: bool) -> None:
+    """Reading a book with the wrong entry size is reported instead of returning garbage.
+
+    Args:
+        name (str): The database name.
+        is_8ply (bool): The (wrong) 8-ply flag.
+        with_distances (bool): The (wrong) distances flag.
+    """
+    db_path = bbd.BitBullyDatabases.get_database_path(name)
+    with pytest.raises(ValueError, match="not a multiple of the entry size"):
+        bbc.OpeningBookCore.readBook(db_path, with_distances=with_distances, is_8ply=is_8ply)
 
 
 @pytest.mark.parametrize(
