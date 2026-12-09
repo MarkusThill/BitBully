@@ -3,22 +3,28 @@
 
 ## Installing BitBully
 
-Install BitBully via pip:
-
+Install BitBully with pip or [uv](https://docs.astral.sh/uv/). With uv, use
+`uv add` in a project, or `uv pip install` in an existing virtual environment.
 
 === "Latest"
     ```bash
     pip install bitbully
+    # or
+    uv add bitbully
     ```
 
-=== "With GUI Support (Jupyter Notebboks)"
+=== "With GUI Support (Jupyter Notebooks)"
     ```bash
-    pip install bitbully[gui]
+    pip install "bitbully[gui]"
+    # or
+    uv add "bitbully[gui]"
     ```
 
 === "Version x.y.z"
     ```bash
     pip install bitbully==x.y.z
+    # or
+    uv add bitbully==x.y.z
     ```
 
 ## Usage

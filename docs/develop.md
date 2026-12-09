@@ -456,8 +456,11 @@ or `~/.pypirc` file is needed.
 
 ## Test a Published Version
 
+`--refresh-package` makes uv check PyPI again, so that it finds a release right
+after publishing:
+
 ```bash
-uv run --isolated --no-project --with bitbully==x.x.x python -c "import bitbully; print(bitbully.__version__)"
+uv run --isolated --no-project --refresh-package bitbully --with bitbully==x.x.x python -c "import bitbully; print(bitbully.__version__)"
 ```
 
 For a prerelease on TestPyPI (the index strategy lets uv take newer dependency
@@ -465,7 +468,7 @@ versions from PyPI):
 
 ```bash
 uv run --isolated --no-project --index https://test.pypi.org/simple/ \
-  --index-strategy unsafe-best-match \
+  --index-strategy unsafe-best-match --refresh-package bitbully \
   --with bitbully==x.x.xrc0 python -c "import bitbully; print(bitbully.__version__)"
 ```
 
