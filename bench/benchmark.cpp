@@ -24,6 +24,9 @@
  *                  with `both` the program stops with an error if the
  *                  scores differ)
  *  - `--repeat R`  solve each position R times (default 1)
+ *  - `--warmup S`  before measuring, solve throwaway positions for S seconds
+ *                  (default 0.2), so the first measured solve doesn't pay for
+ *                  a cold start: CPU clock, caches, branch predictors
  *  - `--output F`  CSV file (default: standard output)
  *  - `--info`      print compiler information as JSON and exit
  *
@@ -125,6 +128,37 @@ void printInfo() {
   std::exit(2);
 }
 
+/// The reference solver's position for a move list (columns 0..6).
+GameSolver::Connect4::Position referencePosition(
+    const std::vector<int>& moveList) {
+  std::string refMoves;  // columns 1..7, as the reference solver expects
+  for (const int mv : moveList) refMoves += static_cast<char>('1' + mv);
+  GameSolver::Connect4::Position P;
+  if (P.play(refMoves) != moveList.size())
+    fail("the reference solver rejected the position " + refMoves +
+         " (columns 1..7)");
+  return P;
+}
+
+/// Warm-up positions: 12 stones (solved in about 1 to 100 ms), with seeds
+/// that scripts/bench_compare.py never measures.
+constexpr int WARMUP_NPLY = 12;
+constexpr uint64_t WARMUP_FIRST_SEED = 3'000'000;
+
+/// Solve throwaway positions until @p seconds have passed. Nothing is written.
+void warmUp(const double seconds, BitBully::BitBully* bitbully,
+            GameSolver::Connect4::Solver* reference) {
+  const auto start = Clock::now();
+  for (uint64_t seed = WARMUP_FIRST_SEED;
+       std::chrono::duration<double>(Clock::now() - start).count() < seconds;
+       ++seed) {
+    const auto [board, moveList] =
+        BitBully::Board::randomBoard(WARMUP_NPLY, true, seed);
+    if (bitbully) solveBitBully(*bitbully, board);
+    if (reference) solveReference(*reference, referencePosition(moveList));
+  }
+}
+
 }  // namespace
 
 int main(const int argc, const char* const argv[]) {
@@ -132,6 +166,7 @@ int main(const int argc, const char* const argv[]) {
   int count = 10;
   uint64_t firstSeed = 0;
   int repeat = 1;
+  double warmupSeconds = 0.2;
   std::string solverName = "both";
   std::string outputPath;
 
@@ -152,6 +187,8 @@ int main(const int argc, const char* const argv[]) {
         firstSeed = std::stoull(value);
       } else if (key == "--repeat") {
         repeat = std::stoi(value);
+      } else if (key == "--warmup") {
+        warmupSeconds = std::stod(value);
       } else if (key == "--solver") {
         solverName = value;
       } else if (key == "--output") {
@@ -166,6 +203,7 @@ int main(const int argc, const char* const argv[]) {
   if (nPly < 0 || nPly > BitBully::Board::N_COLUMNS * BitBully::Board::N_ROWS)
     fail("--nply must be between 0 and 42");
   if (count < 0 || repeat < 1) fail("--count must be >= 0, --repeat >= 1");
+  if (!(warmupSeconds >= 0)) fail("--warmup must be >= 0");
   const bool runBitBully = solverName == "bitbully" || solverName == "both";
   const bool runReference = solverName == "reference" || solverName == "both";
   if (!runBitBully && !runReference)
@@ -185,6 +223,7 @@ int main(const int argc, const char* const argv[]) {
   if (runBitBully) bitbully = std::make_unique<BitBully::BitBully>();
   if (runReference)
     reference = std::make_unique<GameSolver::Connect4::Solver>();
+  if (count > 0) warmUp(warmupSeconds, bitbully.get(), reference.get());
 
   const auto writeRow = [&](const char* solver, const uint64_t seed,
                             const int rep, const std::string& moves,
@@ -199,15 +238,9 @@ int main(const int argc, const char* const argv[]) {
     const auto [board, moveList] =
         BitBully::Board::randomBoard(nPly, true, seed);
 
-    std::string moves;     // columns 0..6, as in the BitBully API
-    std::string refMoves;  // columns 1..7, as the reference solver expects
-    for (const int mv : moveList) {
-      moves += static_cast<char>('0' + mv);
-      refMoves += static_cast<char>('1' + mv);
-    }
-    GameSolver::Connect4::Position P;
-    if (P.play(refMoves) != moveList.size())
-      fail("the reference solver rejected the position " + moves);
+    std::string moves;  // columns 0..6, as in the BitBully API
+    for (const int mv : moveList) moves += static_cast<char>('0' + mv);
+    const auto P = referencePosition(moveList);
 
     for (int rep = 0; rep < repeat; ++rep) {
       int scoreBitBully = 0;

@@ -52,6 +52,7 @@ REPO = Path(__file__).resolve().parent.parent
 WORKTREE = "worktree"  # candidate value for the current, possibly uncommitted, sources
 
 # Decision rules (agreed 2026-12-10, see TODO/docs).
+WARMUP_SECONDS = 0.2  # each benchmark process first solves throwaway positions this long
 MIN_GAIN = 0.97  # overall at least 3% faster
 MAX_GROUP_LOSS = 1.02  # no group more than 2% slower (upper CI bound)
 PROTECTED_BELOW = 16  # no group under 16 plies significantly slower
@@ -393,7 +394,8 @@ def run_benchmark(builds: list[Build], groups: list[Group], first_seed: int, ref
                 for role, exe, solver in order:
                     run([
                         str(exe), "--nply", str(g.nply), "--seed", str(seed), "--count", str(count),
-                        "--solver", solver, "--repeat", str(g.repeat), "--output", str(tmp),
+                        "--solver", solver, "--repeat", str(g.repeat), "--warmup", str(WARMUP_SECONDS),
+                        "--output", str(tmp),
                     ])  # fmt: skip
                     with tmp.open(newline="", encoding="utf-8") as part:
                         writer.writerows([role, *row] for row in list(csv.reader(part))[1:])
@@ -885,6 +887,7 @@ def main() -> None:
     meta = {
         "stage": args.stage,
         "first_seed": first_seed,
+        "warmup_seconds": WARMUP_SECONDS,
         "positions": [asdict(g) for g in groups],
         "machine": machine,
         "compiler": compiler["compiler"],
