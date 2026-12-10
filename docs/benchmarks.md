@@ -117,8 +117,10 @@ A candidate is kept only if all of these hold on the confirmation set:
 4. No ply count under 16 is significantly slower.
 5. The code stays small and understandable (checked by hand).
 
-On the screening set, a candidate is **promising** if it reduces nodes or time
-overall; only then is it worth running the confirmation stage. A noise check
+On the screening set, a candidate is **promising** if it needs at least 1%
+fewer nodes or is at least 3% faster overall (a smaller time difference is
+often just noise on so few positions); only then is it worth running the
+confirmation stage. A noise check
 (A and B are the same commit) **passes** if nothing comes out significant.
 
 ## Result folders
@@ -153,7 +155,8 @@ are never mixed: each comparison of A and B is made within one run on one
 machine, and the results of several machines are only shown side by side.
 
 1. Run the same command on every machine, for example
-   `bench_compare.py --baseline v0.1.1 --candidate my-branch --stage confirmation --machine-label my-laptop`.
+   `bench_compare.py --baseline v0.1.1 --candidate my-branch --stage confirmation --machine-label my-laptop`,
+   or let GitHub do it (see [Running on GitHub](#running-on-github)).
 2. Copy the result folders (or zip files of them) into one place.
 3. Combine them:
 
@@ -172,6 +175,93 @@ with one column per machine, plus a table of the verdicts.
 - On Linux, the `performance` CPU frequency governor gives steadier timings.
 - Run the noise check once on a new machine. If it fails, the machine is too
   noisy for timing; node counts are still valid.
+
+## Running on GitHub
+
+The workflow [`benchmark.yml`](https://github.com/MarkusThill/BitBully/blob/master/.github/workflows/benchmark.yml)
+runs `bench_compare.py` on four GitHub-hosted machines at once:
+
+| Machine label | Runner |
+|---|---|
+| `gh-ubuntu-24.04-x64` | `ubuntu-24.04` |
+| `gh-ubuntu-24.04-arm64` | `ubuntu-24.04-arm` |
+| `gh-windows-x64` | `windows-latest` |
+| `gh-macos-15-arm64` | `macos-15` |
+
+Optionally it also runs on a self-hosted runner (see below). A final job
+combines the results with `bench_aggregate.py`.
+
+Start it from the **Actions** tab (workflow **Benchmark**, **Run workflow**) or
+with the GitHub CLI:
+
+```bash
+# Screening of a branch against the last release
+gh workflow run benchmark.yml --ref my-branch
+
+# Confirmation, also on the self-hosted runner
+gh workflow run benchmark.yml --ref my-branch \
+    -f stage=confirmation -f self_hosted=true
+
+# A noise check of the hosted runners
+gh workflow run benchmark.yml --ref master -f baseline=master
+```
+
+`--ref` selects the commit whose benchmark tools run; it is also the candidate
+unless `-f candidate=<git reference>` is given. The other inputs are
+`baseline`, `stage`, `groups`, `count` and `reference` (`false` skips the
+reference solver), as in `bench_compare.py`.
+
+Every machine adds its summary to the run's page and uploads its result folder
+as the artifact `bench-<machine label>`; the combined report is the artifact
+`benchmark-report` and appears on the run's page as well. To combine the
+results of a run with results from your own machines:
+
+```bash
+gh run download <run id> --dir results/   # all artifacts of the run
+uv run --group bench python scripts/bench_aggregate.py results/ bench-results/
+```
+
+A GitHub-hosted job may run for at most 6 hours. If the confirmation stage
+needs longer on a machine, split it with `groups` (for example one run with
+`4,6` and one with the rest).
+
+Pull requests that change the benchmark tools (`bench/`, `scripts/bench_*.py`,
+the workflow) run a short smoke test (10 and 12 plies, 4 positions each,
+against the pull request's target branch) on the hosted machines, to check that
+the tools still work on every platform. Its timings are not meant for
+decisions.
+
+### A self-hosted runner
+
+A machine of your own can join the GitHub runs as a self-hosted runner. It
+only runs this workflow when it is started by hand with `self_hosted=true`;
+pull requests never use it.
+
+The repository is public, and GitHub advises against self-hosted runners for
+public repositories: a pull request from a fork could change a workflow so that
+it runs on your machine. To keep the risk small:
+
+- In the repository settings (**Settings**, **Actions**, **General**), require
+  approval before workflows from fork pull requests run, for all external
+  contributors.
+- Start the runner only for a benchmark run and stop it afterwards; don't
+  install it as a service.
+- Run it as a normal user without access to anything else of value, for
+  example inside WSL on Windows, with no credentials stored in that account.
+
+Setup on Linux or WSL:
+
+1. Install the build tools: `sudo apt install build-essential cmake git curl`.
+2. On GitHub, open **Settings**, **Actions**, **Runners**, **New self-hosted
+   runner**, choose Linux and follow the download and `./config.sh` steps.
+   When `config.sh` asks for additional labels, enter `bitbully-bench`.
+3. For each benchmark run: start the runner with `./run.sh`, start the
+   workflow with `self_hosted=true`, and stop the runner with Ctrl+C when its
+   job has finished. The job may take a long time on a slow machine (the
+   limit is 48 hours).
+
+The measurement advice above applies here too: power supply, no other work on
+the machine during the run.
 
 ## Running the benchmark program directly
 

@@ -34,7 +34,7 @@ def find_summaries(paths: list[Path]) -> list[dict[str, object]]:
         files = [path] if path.is_file() else sorted(path.rglob("*"))
         for f in files:
             if f.name == "summary.json":
-                summaries.append(json.loads(f.read_text()))
+                summaries.append(json.loads(f.read_text(encoding="utf-8")))
             elif f.suffix == ".zip":
                 with zipfile.ZipFile(f) as z:
                     summaries += [json.loads(z.read(n)) for n in z.namelist() if n.endswith("summary.json")]
@@ -115,9 +115,11 @@ def main() -> None:
     ]
     for runs in comparisons.values():
         lines += comparison_report(sorted(runs, key=lambda r: r["machine"]["label"]))
+    if not comparisons:
+        lines.append("No results found.")
     report = "\n".join(lines)
     if args.output:
-        args.output.write_text(report)
+        args.output.write_text(report, encoding="utf-8")
     else:
         print(report)
 
