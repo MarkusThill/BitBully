@@ -91,13 +91,15 @@ pybind11_add_module(bitbully_core src/bitbully_core.cpp)
 target_link_libraries(bitbully_core PUBLIC cppBitBully)
 install(TARGETS bitbully_core DESTINATION .)
 
-# bitbully:
-# ---------
-# Add a new executable target that compiles main.cpp and links cppBitBully
-add_executable(bitbully src/main.cpp)
+# bitbully_bench:
+# ---------------
+# The benchmark program (bench/benchmark.cpp) built against this checkout.
+# To compare versions, scripts/bench_compare.py builds it with
+# bench/CMakeLists.txt instead, once per version.
+add_executable(bitbully_bench bench/benchmark.cpp)
 
 # Link the existing cppBitBully library to the new executable
-target_link_libraries(bitbully PRIVATE cppBitBully third_party)
+target_link_libraries(bitbully_bench PRIVATE cppBitBully third_party)
 
 # Ensure it uses the same include directories as cppBitBully
-target_include_directories(bitbully PRIVATE ${BB_PROJECT_INCS})
+target_include_directories(bitbully_bench PRIVATE ${BB_PROJECT_INCS})

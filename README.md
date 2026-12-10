@@ -742,7 +742,7 @@ To assess whether observed speed differences are statistically meaningful, a **W
 - Results might depend on compiler optimizations, hardware, and cache behavior.
 - Small p-values are expected for large `nrepeats` when even modest speed differences are consistent.
 
-The full [benchmark code](https://github.com/MarkusThill/BitBully/blob/master/src/main.cpp) and [analysis notebook](https://github.com/MarkusThill/BitBully/blob/master/notebooks/c4_analyze_runtimes.ipynb) are included in the repository for reproducibility.
+The [benchmark code](https://github.com/MarkusThill/BitBully/blob/master/bench/benchmark.cpp) and the [analysis notebook](https://github.com/MarkusThill/BitBully/blob/master/notebooks/c4_analyze_runtimes.ipynb) are included in the repository; the notebook reads the output of an earlier version of the benchmark program. The [benchmark documentation](https://markusthill.github.io/BitBully/benchmarks/) explains how to compare versions and machines.
 
 ### Machine Setup
 

@@ -56,6 +56,10 @@ docs = [
 wheels = [
     "cibuildwheel==4.3.5",
 ]
+bench = [ # scripts/bench_compare.py; not needed to use or develop BitBully
+    "numpy>=2.0",
+    "scipy>=1.13",
+]
 dev = [
     { include-group = "test" },
     { include-group = "docs" },

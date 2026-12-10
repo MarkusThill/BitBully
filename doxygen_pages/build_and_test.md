@@ -22,8 +22,9 @@ cmake --build build -j
 
 The build produces:
 
-- `build/bitbully_main` — the benchmark binary defined in
-  [main.cpp](main_8cpp.html).
+- `build/bitbully_bench` — the benchmark program from `bench/benchmark.cpp`,
+  which times BitBully against a reference solver (see the
+  [benchmark documentation](https://markusthill.github.io/BitBully/benchmarks/)).
 - `build/bitbully_core.*.so` (or `.pyd` on Windows) — the pybind11 module
   that backs the Python package.
 
