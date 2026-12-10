@@ -1,0 +1,179 @@
+name: Benchmark
+
+# Compares the search speed of two BitBully versions (and the reference
+# solver) on several machines; see docs/benchmarks.md.
+#
+# - Started by hand (Actions tab or `gh workflow run benchmark.yml`): the full
+#   benchmark with the inputs below. Optionally also on the maintainer's
+#   self-hosted runner (label `bitbully-bench`).
+# - On pull requests that change the benchmark tools: a short smoke test on the
+#   GitHub-hosted runners only, to check that the tools still work everywhere.
+#   Pull requests never run on the self-hosted runner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "Baseline A: git reference (tag, branch, commit)"
+        default: "v0.1.1"
+        type: string
+      candidate:
+        description: "Candidate B: git reference; empty = the commit this run starts from"
+        default: ""
+        type: string
+      stage:
+        description: "Position set"
+        default: "screening"
+        type: choice
+        options: ["screening", "confirmation"]
+      groups:
+        description: "Only these ply counts, for example 8,10,12 (empty = all of the stage)"
+        default: ""
+        type: string
+      count:
+        description: "Positions per ply count (empty = as defined by the stage)"
+        default: ""
+        type: string
+      reference:
+        description: "Also run the reference solver"
+        default: true
+        type: boolean
+      self_hosted:
+        description: "Also run on the self-hosted runner (label bitbully-bench; must be online)"
+        default: false
+        type: boolean
+  pull_request:
+    branches: ["master"]
+    paths:
+      - "bench/**"
+      - "scripts/bench_*.py"
+      - ".github/workflows/benchmark.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  # Pull requests: only the newest push counts. Manual runs never cancel each other.
+  group: benchmark-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Choose machines
+    runs-on: ubuntu-latest
+    outputs:
+      machines: ${{ steps.machines.outputs.machines }}
+    steps:
+      - id: machines
+        shell: bash
+        env:
+          SELF_HOSTED: ${{ github.event_name == 'workflow_dispatch' && inputs.self_hosted }}
+        run: |
+          machines='{"runs_on": "ubuntu-24.04", "label": "gh-ubuntu-24.04-x64", "minutes": 340}'
+          machines+=',{"runs_on": "ubuntu-24.04-arm", "label": "gh-ubuntu-24.04-arm64", "minutes": 340}'
+          machines+=',{"runs_on": "windows-latest", "label": "gh-windows-x64", "minutes": 340}'
+          machines+=',{"runs_on": "macos-15", "label": "gh-macos-15-arm64", "minutes": 340}'
+          if [[ "$SELF_HOSTED" == "true" ]]; then
+            machines+=',{"runs_on": ["self-hosted", "bitbully-bench"], "label": "self-hosted-laptop", "minutes": 2880}'
+          fi
+          echo "machines=[$machines]" >> "$GITHUB_OUTPUT"
+
+  bench:
+    name: ${{ matrix.machine.label }}
+    needs: plan
+    runs-on: ${{ matrix.machine.runs_on }}
+    timeout-minutes: ${{ matrix.machine.minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJSON(needs.plan.outputs.machines) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the baseline's sources come from git history
+
+      - name: Get the reference solver
+        run: git submodule update --init --depth 1 thirdParty/connect4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+
+      # Inputs are passed as environment variables, never pasted into the script.
+      - name: Run the benchmark
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BASELINE: ${{ inputs.baseline }}
+          CANDIDATE: ${{ inputs.candidate }}
+          STAGE: ${{ inputs.stage }}
+          PLY_GROUPS: ${{ inputs.groups }} # not GROUPS: bash reserves that name
+          COUNT: ${{ inputs.count }}
+          REFERENCE: ${{ inputs.reference }}
+          LABEL: ${{ matrix.machine.label }}
+        run: |
+          args=(--machine-label "$LABEL")
+          if [[ "$EVENT" == "pull_request" ]]; then
+            # Smoke test: the pull request against its target branch, few positions.
+            args+=(--baseline "$PR_BASE" --stage screening --groups 10,12 --count 4)
+          else
+            args+=(--baseline "$BASELINE" --candidate "${CANDIDATE:-worktree}" --stage "$STAGE")
+            if [[ -n "$PLY_GROUPS" ]]; then args+=(--groups "$PLY_GROUPS"); fi
+            if [[ -n "$COUNT" ]]; then args+=(--count "$COUNT"); fi
+            if [[ "$REFERENCE" == "false" ]]; then args+=(--no-reference); fi
+          fi
+          uv run --locked --only-group bench python scripts/bench_compare.py "${args[@]}"
+
+      - name: Add the result to the job summary
+        if: always()
+        run: cat bench-results/*/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Upload the result folder
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bench-${{ matrix.machine.label }}
+          path: |
+            bench-results/
+            !bench-results/.work/
+          if-no-files-found: warn
+
+  report:
+    name: Combine results
+    needs: bench
+    if: always() && needs.bench.result != 'skipped'
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+
+      - name: Download all result folders
+        uses: actions/download-artifact@v8
+        with:
+          pattern: bench-*
+          path: results
+
+      - name: Combine
+        run: |
+          uv run --locked --only-group bench python scripts/bench_aggregate.py results --output report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the combined report
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-report
+          path: report.md

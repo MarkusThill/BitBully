@@ -60,11 +60,12 @@ ALPHA_GROUP = 0.05
 
 N_BOOT = 10_000
 N_PERM = 10_000
-RNG_SEED = 20261210
+RNG_SEED = 20261210  # fixed, so that a summary can be recomputed exactly
+# Screening: promising with at least 1% fewer nodes, or at least MIN_GAIN in time
+# (on few positions, noise alone puts the time ratio below 1 half the time).
+MAX_SCREEN_NODES = 0.99
 N_WORST = 10  # positions listed per report table
-MIN_LISTED_SECONDS = (
-    1e-4  # shorter solves are mostly timer and cache noise  # fixed, so that a summary can be recomputed exactly
-)
+MIN_LISTED_SECONDS = 1e-4  # shorter solves are mostly timer and cache noise
 
 
 @dataclass(frozen=True)
@@ -132,8 +133,30 @@ def run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
 
     Returns:
         subprocess.CompletedProcess[str]: The finished process.
+
+    Raises:
+        SystemExit: If the command fails; the message contains its output.
     """
-    return subprocess.run(cmd, check=True, text=True, capture_output=True, **kwargs)
+    result = subprocess.run(cmd, check=False, text=True, capture_output=True, **kwargs)
+    if result.returncode:
+        raise SystemExit(f"Command failed ({result.returncode}): {' '.join(cmd)}\n{result.stdout}{result.stderr}")
+    return result
+
+
+def output(cmd: list[str]) -> str:
+    """Standard output of a command, or an empty string if it fails or is missing.
+
+    Args:
+        cmd (list[str]): The command.
+
+    Returns:
+        str: Standard output.
+    """
+    try:
+        result = subprocess.run(cmd, check=False, text=True, capture_output=True)
+    except OSError:
+        return ""
+    return result.stdout if result.returncode == 0 else ""
 
 
 def git(*args: str) -> str:
@@ -192,17 +215,17 @@ def cpu_model() -> str:
     system = platform.system()
     try:
         if system == "Linux":
-            for line in run(["lscpu"]).stdout.splitlines():
+            for line in output(["lscpu"]).splitlines():
                 if line.startswith("Model name:"):
                     return line.split(":", 1)[1].strip()
         elif system == "Darwin":
-            return run(["sysctl", "-n", "machdep.cpu.brand_string"]).stdout.strip()
+            return output(["sysctl", "-n", "machdep.cpu.brand_string"]).strip() or platform.machine()
         elif system == "Windows":
             import winreg
 
             key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0")
             return str(winreg.QueryValueEx(key, "ProcessorNameString")[0]).strip()
-    except (OSError, subprocess.CalledProcessError):
+    except OSError:
         pass
     return platform.processor() or platform.machine()
 
@@ -217,8 +240,8 @@ def memory_gb() -> float | None:
         if hasattr(os, "sysconf") and "SC_PHYS_PAGES" in os.sysconf_names:
             return round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1e9, 1)
         if platform.system() == "Darwin":
-            return round(int(run(["sysctl", "-n", "hw.memsize"]).stdout) / 1e9, 1)
-    except (OSError, ValueError, subprocess.CalledProcessError):
+            return round(int(output(["sysctl", "-n", "hw.memsize"])) / 1e9, 1)
+    except (OSError, ValueError):
         pass
     return None
 
@@ -254,9 +277,9 @@ def machine_info(label: str | None) -> dict[str, object]:
         "cpu": cpu,
         "logical_cpus": os.cpu_count(),
         "memory_gb": memory_gb(),
-        "cpu_governor": governor.read_text().strip() if governor.exists() else None,
+        "cpu_governor": governor.read_text(encoding="utf-8").strip() if governor.exists() else None,
         "python": platform.python_version(),
-        "cmake": run(["cmake", "--version"]).stdout.splitlines()[0],
+        "cmake": (output(["cmake", "--version"]).splitlines() or ["unknown"])[0],
         "load_before": load_average(),
     }
     if os.environ.get("GITHUB_ACTIONS"):
@@ -325,7 +348,7 @@ def compile_build(build: Build, work: Path, log: Path) -> Path:
         ],
         ["cmake", "--build", str(build_dir), "--config", "Release", "--parallel"],
     ]
-    with log.open("w") as out:
+    with log.open("wb") as out:
         for cmd in commands:
             result = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, check=False)
             if result.returncode:
@@ -358,7 +381,7 @@ def run_benchmark(builds: list[Build], groups: list[Group], first_seed: int, ref
         runners.append(("R", builds[1].exe, "reference"))
     start = time.monotonic()
     tmp = runs_csv.with_suffix(".part.csv")
-    with runs_csv.open("w", newline="") as f:
+    with runs_csv.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["build", "solver", "nply", "seed", "rep", "moves", "score", "nodes", "seconds"])
         for g in groups:
@@ -372,7 +395,7 @@ def run_benchmark(builds: list[Build], groups: list[Group], first_seed: int, ref
                         str(exe), "--nply", str(g.nply), "--seed", str(seed), "--count", str(count),
                         "--solver", solver, "--repeat", str(g.repeat), "--output", str(tmp),
                     ])  # fmt: skip
-                    with tmp.open(newline="") as part:
+                    with tmp.open(newline="", encoding="utf-8") as part:
                         writer.writerows([role, *row] for row in list(csv.reader(part))[1:])
                 f.flush()
                 print(
@@ -405,7 +428,7 @@ def load_runs(runs_csv: Path) -> tuple[dict[str, dict[tuple[int, int], Solved]],
             positions keyed by (plies, seed); and a list of problems found.
     """
     raw: dict[str, dict[tuple[int, int], list[dict[str, str]]]] = {}
-    with runs_csv.open(newline="") as f:
+    with runs_csv.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             raw.setdefault(row["build"], {}).setdefault((int(row["nply"]), int(row["seed"])), []).append(row)
     problems: list[str] = []
@@ -634,8 +657,15 @@ def decide(
         verdict = "NOISE CHECK PASSED" if ok else f"NOISE CHECK FAILED (significant: {significant or 'overall'})"
     elif meta["stage"] == "screening":
         node_ratio = math.exp(np.mean([math.log(g["node_ratio"]) for g in groups]))
-        improves = node_ratio < 1 or overall["geo"] < 1
-        verdict = "PROMISING: run the confirmation stage" if improves else "DROP: neither nodes nor time improve"
+        if node_ratio <= MAX_SCREEN_NODES:
+            verdict = f"PROMISING: {1 - node_ratio:.1%} fewer nodes; run the confirmation stage"
+        elif overall["geo"] <= MIN_GAIN:
+            verdict = f"PROMISING: {1 - overall['geo']:.1%} faster; run the confirmation stage"
+        else:
+            verdict = (
+                f"DROP: nodes B/A = {node_ratio:.3f}, time B/A = {overall['geo']:.3f} "
+                f"(needs at most {MAX_SCREEN_NODES} or {MIN_GAIN})"
+            )
     else:
         verdict = "KEEP" if all(r[1] for r in rules[:4]) else "REJECT"
     return {"rules": [{"rule": r[0], "passed": r[1], "detail": r[2]} for r in rules], "verdict": verdict}
@@ -650,7 +680,7 @@ def analyze(folder: Path) -> dict[str, object]:
     Returns:
         dict[str, object]: The summary.
     """
-    meta = json.loads((folder / "meta.json").read_text())
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
     data, problems = load_runs(folder / "runs.csv")
     problems += check_scores(data)
     rng = np.random.default_rng(RNG_SEED)
@@ -659,8 +689,8 @@ def analyze(folder: Path) -> dict[str, object]:
     summary = {**meta, "groups": groups, "overall": overall, **decide(meta, groups, overall, problems)}
     if not problems:
         summary["worst"] = worst_positions(data)
-    (folder / "summary.json").write_text(json.dumps(summary, indent=2))
-    (folder / "summary.md").write_text(to_markdown(summary))
+    (folder / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (folder / "summary.md").write_text(to_markdown(summary), encoding="utf-8")
     return summary
 
 
@@ -866,7 +896,7 @@ def main() -> None:
         },
         "date": stamp,
     }
-    (folder / "meta.json").write_text(json.dumps(meta, indent=2))
+    (folder / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(to_markdown(analyze(folder)))
 
 
