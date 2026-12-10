@@ -1,10 +1,12 @@
 var searchData=
 [
-  ['scoremove_0',['scoreMove',['../classBitBully_1_1BitBully.html#a8c405dc66e7e933d1a46b43ddd2492a8',1,'BitBully::BitBully']]],
-  ['scoremoves_1',['scoreMoves',['../classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044',1,'BitBully::BitBully']]],
-  ['scoretomovesleft_2',['scoreToMovesLeft',['../classBitBully_1_1BitBully.html#a5c568bf905c59bfe05913b25052cf44c',1,'BitBully::BitBully']]],
-  ['setboard_3',['setBoard',['../classBitBully_1_1Board.html#a84173ebdfe1b8e57961522b464983941',1,'BitBully::Board::setBoard(const TBoardArray &amp;board)'],['../classBitBully_1_1Board.html#ab568cd8d26d7b86e6b9de74cad269e84',1,'BitBully::Board::setBoard(const TBoardArrayT &amp;board)'],['../classBitBully_1_1Board.html#a9a71192a965bd34a2046d202c2d4f80e',1,'BitBully::Board::setBoard(const std::vector&lt; int &gt; &amp;moveSequence)'],['../classBitBully_1_1Board.html#af68094c778fb01a6956eec5b853671c2',1,'BitBully::Board::setBoard(const std::string &amp;moveSequence)']]],
-  ['setrawstate_4',['setRawState',['../classBitBully_1_1Board.html#a1502e21f58934185d678ae641ced3e30',1,'BitBully::Board']]],
-  ['sign_5',['sign',['../classBitBully_1_1OpeningBook.html#acf4c1f16463aab37e5f31eba5d299ad4',1,'BitBully::OpeningBook']]],
-  ['sortmoves_6',['sortMoves',['../classBitBully_1_1Board.html#a0d3c307cd8aa9aa2654254b6e801db6b',1,'BitBully::Board']]]
+  ['randomboard_0',['randomBoard',['../classBitBully_1_1Board.html#abc7b9d84f556af45fde2102833b853d6',1,'BitBully::Board']]],
+  ['rawstate_1',['rawState',['../classBitBully_1_1Board.html#acc57d99498f8bf1f2647cc46013d4704',1,'BitBully::Board']]],
+  ['readbook_2',['readBook',['../classBitBully_1_1OpeningBook.html#a4c4d2b0a00e03a84c9a54fae6b9234dc',1,'BitBully::OpeningBook']]],
+  ['readline_3',['readline',['../classBitBully_1_1OpeningBook.html#a37db8640da53e0f0bfbb55a116a84931',1,'BitBully::OpeningBook']]],
+  ['reset_4',['reset',['../classBitBully_1_1MoveList.html#a2e7657dbb3f9197cd40dcd824d4b6efa',1,'BitBully::MoveList::reset()'],['../classGameSolver_1_1Connect4_1_1MoveSorter.html#a662bb710ea45ac02246b55bc07c911e2',1,'GameSolver::Connect4::MoveSorter::reset()'],['../classGameSolver_1_1Connect4_1_1TranspositionTable.html#a196afbb8f16ce7e5cf3e225cbc31791f',1,'GameSolver::Connect4::TranspositionTable::reset()']]],
+  ['resetbook_5',['resetBook',['../classBitBully_1_1BitBully.html#afdc857dc3db5da0cb81e4b3b9eae4543',1,'BitBully::BitBully']]],
+  ['resetnodecounter_6',['resetNodeCounter',['../classBitBully_1_1BitBully.html#a4d03943682b98ae771ce1b79fc8da935',1,'BitBully::BitBully']]],
+  ['resettranspositiontable_7',['resetTranspositionTable',['../classBitBully_1_1BitBully.html#a87c2b73dedea279fdae57f4a012381d7',1,'BitBully::BitBully']]],
+  ['rollout_8',['rollout',['../classBitBully_1_1BitBully.html#aeeb900218ac6cd155adc27ff4283c904',1,'BitBully::BitBully']]]
 ];

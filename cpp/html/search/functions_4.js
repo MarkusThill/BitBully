@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['findoddthreats_0',['findOddThreats',['../classBitBully_1_1Board.html#a1cb7eb6673dabac4feb0d25af9d6580a',1,'BitBully::Board']]],
-  ['findthreats_1',['findThreats',['../classBitBully_1_1Board.html#aa1a6fa84e11fe0fc5a7abb64ee713cf6',1,'BitBully::Board']]]
+  ['entrysize_0',['entrySize',['../classBitBully_1_1OpeningBook.html#aae9b924b91a2e208ed9a3a49564ad4fb',1,'BitBully::OpeningBook']]]
 ];

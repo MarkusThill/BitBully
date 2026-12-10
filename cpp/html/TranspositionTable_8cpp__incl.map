@@ -1,30 +1,32 @@
 <map id="src/TranspositionTable.cpp" name="src/TranspositionTable.cpp">
-<area shape="rect" id="Node000001" title="Translation&#45;unit anchor for BitBully::TranspositionTable." alt="" coords="260,5,451,33"/>
-<area shape="rect" id="Node000002" href="$TranspositionTable_8h.html" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="279,81,432,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="357,31,358,66,353,64,354,36"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="270,157,346,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="349,107,326,146,323,142,345,111"/>
-<area shape="rect" id="Node000004" href="$Board_8h.html" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="369,157,441,184"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="365,107,390,144,385,143,364,112"/>
+<area shape="rect" id="Node000001" title="Translation&#45;unit anchor for BitBully::TranspositionTable." alt="" coords="305,5,497,33"/>
+<area shape="rect" id="Node000002" href="$TranspositionTable_8h.html" title="Direct&#45;mapped, replacement&#45;free transposition table used by the solver." alt="" coords="324,81,478,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="402,31,403,66,399,64,400,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="315,157,391,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,107,372,146,368,142,390,111"/>
+<area shape="rect" id="Node000004" href="$Board_8h.html" title="Bitboard&#45;based representation of a Connect&#45;4 position." alt="" coords="415,157,486,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="411,107,436,144,430,143,409,112"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="5,232,61,260"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="366,183,359,187,281,201,218,210,156,218,77,234,75,229,155,213,218,204,280,196,358,182,371,181"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="412,183,404,187,313,202,241,210,168,217,77,234,75,229,167,212,240,204,313,197,403,182,417,181"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="84,232,152,260"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="366,182,359,187,169,234,167,229,358,182,371,181"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="412,183,404,187,288,211,168,234,167,229,287,205,403,182,417,181"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="177,232,246,260"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="368,186,261,229,259,224,373,184"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="522,308,587,336"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="374,184,345,201,320,219,306,239,306,248,311,258,323,269,342,278,393,294,509,316,504,316,392,299,340,283,320,273,307,262,301,249,301,237,316,215,342,197,369,186"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="412,184,262,232,260,227,417,182"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="571,308,636,336"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="412,183,353,207,327,221,311,234,306,246,311,258,327,271,351,282,416,298,490,309,558,318,553,318,489,314,415,304,349,287,324,275,307,262,301,246,307,231,324,216,351,202,417,181"/>
 <area shape="rect" id="Node000009" title=" " alt="" coords="321,232,401,260"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="399,183,378,221,375,217,395,186"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="437,184,390,225,387,220,432,186"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="425,232,476,260"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="414,182,437,220,432,218,412,187"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="500,232,571,260"/>
-<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="429,182,502,225,497,224,428,188"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="596,232,670,260"/>
-<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="441,181,584,228,579,229,441,186"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="694,232,756,260"/>
-<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="441,176,545,198,681,231,676,232,543,203,441,182"/>
-<area shape="rect" id="Node000014" href="$MoveList_8h.html" title="Tiny priority queue used by the engine for move ordering." alt="" coords="780,232,872,260"/>
-<area shape="poly" id="edge13_Node000004_Node000014" title=" " alt="" coords="441,175,767,231,762,233,441,180"/>
-<area shape="poly" id="edge14_Node000014_Node000008" title=" " alt="" coords="782,260,603,310,602,305,777,260"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="452,183,453,218,448,215,449,187"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="500,232,574,260"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="467,182,513,223,508,222,465,187"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="599,232,670,260"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="484,182,590,226,585,226,483,188"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="694,232,769,260"/>
+<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="487,179,682,231,677,232,486,184"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="792,232,855,260"/>
+<area shape="poly" id="edge13_Node000004_Node000014" title=" " alt="" coords="486,174,612,195,780,231,775,232,611,201,486,180"/>
+<area shape="rect" id="Node000015" href="$MoveList_8h.html" title="Tiny priority queue used by the engine for move ordering." alt="" coords="879,232,971,260"/>
+<area shape="poly" id="edge14_Node000004_Node000015" title=" " alt="" coords="487,174,646,195,866,232,861,232,646,200,487,179"/>
+<area shape="poly" id="edge15_Node000015_Node000008" title=" " alt="" coords="881,258,652,312,651,307,876,258"/>
 </map>

@@ -69,7 +69,7 @@ window.MathJax = {
                 <tr id="projectrow">
                     <td id="projectlogo"><img  alt="Logo" src="bitbully-logo.png"/></td>
                     <td id="projectalign">
-                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.0</span>
+                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.1</span>
                         </div>
                         <div id="projectbrief">A fast, perfect-play Connect-4 engine in modern C++</div>
                     </td>
@@ -185,6 +185,10 @@ Public Member Functions</h2></td></tr>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a37db8640da53e0f0bfbb55a116a84931" id="r_a37db8640da53e0f0bfbb55a116a84931"><td class="memItemLeft">static std::tuple&lt; key_t, int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a37db8640da53e0f0bfbb55a116a84931">readline</a> (std::ifstream &amp;file, const bool with_distances, const bool is_8ply)</td></tr>
 <tr class="memdesc:a37db8640da53e0f0bfbb55a116a84931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a single entry from a binary book stream.  <br /></td></tr>
+<tr class="memitem:aae9b924b91a2e208ed9a3a49564ad4fb" id="r_aae9b924b91a2e208ed9a3a49564ad4fb"><td class="memItemLeft">static constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#aae9b924b91a2e208ed9a3a49564ad4fb">entrySize</a> (const bool with_distances, const bool is_8ply)</td></tr>
+<tr class="memdesc:aae9b924b91a2e208ed9a3a49564ad4fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">On-disk size in bytes of one book entry.  <br /></td></tr>
+<tr class="memitem:a2e9908ea4faabc0311e793c8e9018f7a" id="r_a2e9908ea4faabc0311e793c8e9018f7a"><td class="memItemLeft">static std::tuple&lt; key_t, value_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2e9908ea4faabc0311e793c8e9018f7a">decodeEntry</a> (const char *entry, const bool with_distances, const bool is_8ply)</td></tr>
+<tr class="memdesc:a2e9908ea4faabc0311e793c8e9018f7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode one (Huffman key, value) pair from its on-disk bytes.  <br /></td></tr>
 <tr class="memitem:a4c4d2b0a00e03a84c9a54fae6b9234dc" id="r_a4c4d2b0a00e03a84c9a54fae6b9234dc"><td class="memItemLeft">static std::vector&lt; std::tuple&lt; key_t, value_t &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4c4d2b0a00e03a84c9a54fae6b9234dc">readBook</a> (const std::filesystem::path &amp;filename, const bool with_distances=true, const bool is_8ply=false)</td></tr>
 <tr class="memdesc:a4c4d2b0a00e03a84c9a54fae6b9234dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slurp an entire opening book file into memory.  <br /></td></tr>
 <tr class="memitem:acf4c1f16463aab37e5f31eba5d299ad4" id="r_acf4c1f16463aab37e5f31eba5d299ad4"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -200,7 +204,7 @@ Static Public Attributes</h2></td></tr>
 <div class="textblock"><p>Sorted in-memory table mapping Huffman-encoded positions to scores. </p>
 <p>Lookups use binary search over <a class="el" href="classBitBully_1_1Board.html#adcabaf7694d4fb3ff607068be70c377f" title="Board::toHuffman()">Board::toHuffman()</a> keys. Lookups automatically check the mirrored variant if the original key is not in the book, since only one of the two symmetric positions is stored on disk. </p>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00041">41</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00046">46</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afb6ac02ccf35560761a0df2a3d01a12b" name="afb6ac02ccf35560761a0df2a3d01a12b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afb6ac02ccf35560761a0df2a3d01a12b">&#9670;&#160;</a></span>OpeningBook() <span class="overload">[1/2]</span></h2>
@@ -250,11 +254,11 @@ Static Public Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00109">109</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00116">116</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_afb6ac02ccf35560761a0df2a3d01a12b_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_afb6ac02ccf35560761a0df2a3d01a12b_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -297,11 +301,11 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00122">122</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00129">129</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_aa3362b0f56d734786c670230dfcccb43_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_aa3362b0f56d734786c670230dfcccb43_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -345,7 +349,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Score in the engine's convention. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00317">317</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00380">380</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -355,6 +359,105 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_a8d285671ab0cbd1e0625ac219d8dbcf0_icgraph.svg" width="590" height="87"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2e9908ea4faabc0311e793c8e9018f7a" name="a2e9908ea4faabc0311e793c8e9018f7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e9908ea4faabc0311e793c8e9018f7a">&#9670;&#160;</a></span>decodeEntry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::tuple&lt; key_t, value_t &gt; BitBully::OpeningBook::decodeEntry </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>entry</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>with_distances</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>is_8ply</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode one (Huffman key, value) pair from its on-disk bytes. </p>
+<p>The key is stored big-endian: 3 bytes (unsigned) in the 8-ply book, 4 bytes (two's complement) in the 12-ply books. Books with distances store the value in one extra signed byte; the others pack it into the lowest two bits of the key.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>Pointer to <a class="el" href="#aae9b924b91a2e208ed9a3a49564ad4fb" title="entrySize()">entrySize()</a> bytes. </td></tr>
+    <tr><td class="paramname">with_distances</td><td>Whether the book stores a distance byte. </td></tr>
+    <tr><td class="paramname">is_8ply</td><td>Whether the book is the 8-ply database. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decoded (key, value) pair. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00264">264</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_a2e9908ea4faabc0311e793c8e9018f7a_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="aae9b924b91a2e208ed9a3a49564ad4fb" name="aae9b924b91a2e208ed9a3a49564ad4fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae9b924b91a2e208ed9a3a49564ad4fb">&#9670;&#160;</a></span>entrySize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::size_t BitBully::OpeningBook::entrySize </td>
+          <td>(</td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>with_distances</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>is_8ply</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>On-disk size in bytes of one book entry. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">with_distances</td><td>Whether the book stores a distance byte. </td></tr>
+    <tr><td class="paramname">is_8ply</td><td>Whether the book is the 8-ply database. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>3 for the 8-ply book, 4 for the 12-ply book, plus 1 with distances. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00246">246</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_aae9b924b91a2e208ed9a3a49564ad4fb_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -392,7 +495,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Engine score, or <a class="el" href="#ac963c6db2a24b98dca8a0d39b2e445df" title="NONE_VALUE">NONE_VALUE</a> if <code class="param">b</code> is not covered by the book. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00352">352</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00415">415</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -431,7 +534,7 @@ Here is the caller graph for this function:</div>
 
 <p>Copy of the underlying sorted (key, value) array. </p>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00137">137</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00144">144</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -465,7 +568,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of entries currently held in memory. </p>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00201">201</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00209">209</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -512,7 +615,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00196">196</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00204">204</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -546,7 +649,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of stones-on-board the book covers (8 or 12). </p>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00262">262</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00292">292</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -599,16 +702,16 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::invalid_argument</td><td>if <code class="param">bookPath</code> does not exist. </td></tr>
+    <tr><td class="paramname">std::invalid_argument</td><td>if <code class="param">bookPath</code> does not exist, or if its size does not fit the chosen flavour (see <a class="el" href="#a4c4d2b0a00e03a84c9a54fae6b9234dc" title="readBook()">readBook()</a>). </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00151">151</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00159">159</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_ad5c80588e45a33ab50690392a764a64f_cgraph.svg" width="606" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_ad5c80588e45a33ab50690392a764a64f_cgraph.svg" width="606" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -651,7 +754,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> if the position is stored verbatim. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00335">335</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00398">398</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -707,12 +810,19 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Sorted vector of (key, value) pairs. Empty if the file cannot be opened. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if the file size is not a multiple of the entry size for the chosen flavour (a truncated or wrong file). </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>if the file size cannot be determined or the file cannot be read completely. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00273">273</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00307">307</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_a4c4d2b0a00e03a84c9a54fae6b9234dc_cgraph.svg" width="392" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_a4c4d2b0a00e03a84c9a54fae6b9234dc_cgraph.svg" width="392" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -766,11 +876,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The decoded (key, value) pair, or <span class="tt">{0, 0}</span> if the read fails. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00216">216</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00224">224</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
-Here is the caller graph for this function:</div>
+Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_a37db8640da53e0f0bfbb55a116a84931_icgraph.svg" width="100%" height="450"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1OpeningBook_a37db8640da53e0f0bfbb55a116a84931_cgraph.svg" width="392" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -815,7 +925,7 @@ template&lt;typename T&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Sign of <code class="param">value</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00301">301</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00364">364</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -847,7 +957,7 @@ Here is the caller graph for this function:</div>
 
 <p>Sentinel returned when a position is not present in the book. </p>
 
-<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00097">97</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="OpeningBook_8h_source.html#l00104">104</a> of file <a class="el" href="OpeningBook_8h_source.html">OpeningBook.h</a>.</p>
 
 </div>
 </div>

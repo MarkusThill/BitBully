@@ -69,7 +69,7 @@ window.MathJax = {
                 <tr id="projectrow">
                     <td id="projectlogo"><img  alt="Logo" src="bitbully-logo.png"/></td>
                     <td id="projectalign">
-                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.0</span>
+                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.1</span>
                         </div>
                         <div id="projectbrief">A fast, perfect-play Connect-4 engine in modern C++</div>
                     </td>
@@ -169,8 +169,8 @@ Evaluating a position</h1>
 <div class="ttc" id="aclassBitBully_1_1BitBully_html"><div class="ttname"><a href="classBitBully_1_1BitBully.html">BitBully::BitBully</a></div><div class="ttdoc">Perfect-play Connect-4 solver.</div><div class="ttdef"><b>Definition</b> <a href="BitBully_8h_source.html#l00045">BitBully.h:45</a></div></div>
 <div class="ttc" id="aclassBitBully_1_1BitBully_html_a5c568bf905c59bfe05913b25052cf44c"><div class="ttname"><a href="classBitBully_1_1BitBully.html#a5c568bf905c59bfe05913b25052cf44c">BitBully::BitBully::scoreToMovesLeft</a></div><div class="ttdeci">static int scoreToMovesLeft(const int score, const Board &amp;b) noexcept</div><div class="ttdoc">Convert a solver score to the number of moves until the game ends.</div><div class="ttdef"><b>Definition</b> <a href="BitBully_8h_source.html#l00115">BitBully.h:115</a></div></div>
 <div class="ttc" id="aclassBitBully_1_1BitBully_html_a76cec6e90a0420017774f74dd489d251"><div class="ttname"><a href="classBitBully_1_1BitBully.html#a76cec6e90a0420017774f74dd489d251">BitBully::BitBully::mtdf</a></div><div class="ttdeci">int mtdf(const Board &amp;b, const int firstGuess, const int maxDepth=-1) noexcept</div><div class="ttdoc">Solve a position using the MTD(f) driver.</div><div class="ttdef"><b>Definition</b> <a href="BitBully_8h_source.html#l00188">BitBully.h:188</a></div></div>
-<div class="ttc" id="aclassBitBully_1_1Board_html"><div class="ttname"><a href="classBitBully_1_1Board.html">BitBully::Board</a></div><div class="ttdoc">Connect-4 position represented as a pair of 64-bit bitboards.</div><div class="ttdef"><b>Definition</b> <a href="Board_8h_source.html#l00204">Board.h:204</a></div></div>
-<div class="ttc" id="aclassBitBully_1_1Board_html_a4e2be92545e14189714535aa5c5a6745"><div class="ttname"><a href="classBitBully_1_1Board.html#a4e2be92545e14189714535aa5c5a6745">BitBully::Board::play</a></div><div class="ttdeci">bool play(int column)</div><div class="ttdoc">Drop a stone of the player to move into column.</div><div class="ttdef"><b>Definition</b> <a href="Board_8cpp_source.html#l00137">Board.cpp:137</a></div></div>
+<div class="ttc" id="aclassBitBully_1_1Board_html"><div class="ttname"><a href="classBitBully_1_1Board.html">BitBully::Board</a></div><div class="ttdoc">Connect-4 position represented as a pair of 64-bit bitboards.</div><div class="ttdef"><b>Definition</b> <a href="Board_8h_source.html#l00205">Board.h:205</a></div></div>
+<div class="ttc" id="aclassBitBully_1_1Board_html_a4e2be92545e14189714535aa5c5a6745"><div class="ttname"><a href="classBitBully_1_1Board.html#a4e2be92545e14189714535aa5c5a6745">BitBully::Board::play</a></div><div class="ttdeci">bool play(int column)</div><div class="ttdoc">Drop a stone of the player to move into column.</div><div class="ttdef"><b>Definition</b> <a href="Board_8cpp_source.html#l00165">Board.cpp:165</a></div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="ex_score_moves"></a>
 Ranking all candidate moves</h1>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classBitBully_1_1BitBully.html">BitBully::BitBully</a> solver;</div>
@@ -181,7 +181,7 @@ Ranking all candidate moves</h1>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;column &quot;</span> &lt;&lt; c &lt;&lt; <span class="stringliteral">&quot;: &quot;</span> &lt;&lt; scores[c] &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassBitBully_1_1BitBully_html_ab4c3408f62623c65181ff00f1d5d6044"><div class="ttname"><a href="classBitBully_1_1BitBully.html#ab4c3408f62623c65181ff00f1d5d6044">BitBully::BitBully::scoreMoves</a></div><div class="ttdeci">auto scoreMoves(const Board &amp;b, const int maxDepth=-1)</div><div class="ttdoc">Evaluate every column move from b.</div><div class="ttdef"><b>Definition</b> <a href="BitBully_8h_source.html#l00499">BitBully.h:499</a></div></div>
-<div class="ttc" id="aclassBitBully_1_1Board_html_a683e25a3ef9286422b0d0647996b279a"><div class="ttname"><a href="classBitBully_1_1Board.html#a683e25a3ef9286422b0d0647996b279a">BitBully::Board::N_COLUMNS</a></div><div class="ttdeci">static constexpr int N_COLUMNS</div><div class="ttdoc">Number of columns in a Connect-4 grid.</div><div class="ttdef"><b>Definition</b> <a href="Board_8h_source.html#l00211">Board.h:211</a></div></div>
+<div class="ttc" id="aclassBitBully_1_1Board_html_a683e25a3ef9286422b0d0647996b279a"><div class="ttname"><a href="classBitBully_1_1Board.html#a683e25a3ef9286422b0d0647996b279a">BitBully::Board::N_COLUMNS</a></div><div class="ttdeci">static constexpr int N_COLUMNS</div><div class="ttdoc">Number of columns in a Connect-4 grid.</div><div class="ttdef"><b>Definition</b> <a href="Board_8h_source.html#l00212">Board.h:212</a></div></div>
 </div><!-- fragment --><p>Illegal moves receive the sentinel score <span class="tt">-1000</span>.</p>
 <h1 class="doxsection"><a class="anchor" id="ex_book"></a>
 Loading an opening book</h1>

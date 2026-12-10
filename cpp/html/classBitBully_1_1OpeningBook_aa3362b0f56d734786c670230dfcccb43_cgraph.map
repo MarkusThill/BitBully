@@ -1,9 +1,11 @@
 <map id="BitBully::OpeningBook::OpeningBook" name="BitBully::OpeningBook::OpeningBook">
-<area shape="rect" id="Node000001" title="Load an opening book and auto&#45;detect its flavour." alt="" coords="5,5,172,50"/>
-<area shape="rect" id="Node000002" href="$classBitBully_1_1OpeningBook.html#ad5c80588e45a33ab50690392a764a64f" title="Re&#45;initialise the book in place." alt="" coords="220,5,386,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,25,207,27,202,28,172,30"/>
-<area shape="rect" id="Node000003" href="$classBitBully_1_1OpeningBook.html#a4c4d2b0a00e03a84c9a54fae6b9234dc" title="Slurp an entire opening book file into memory." alt="" coords="434,5,600,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="387,25,421,28,416,28,387,30"/>
-<area shape="rect" id="Node000004" href="$classBitBully_1_1OpeningBook.html#a37db8640da53e0f0bfbb55a116a84931" title="Read a single entry from a binary book stream." alt="" coords="648,5,815,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="601,25,636,28,630,28,601,30"/>
+<area shape="rect" id="Node000001" title="Load an opening book and auto&#45;detect its flavour." alt="" coords="5,40,172,85"/>
+<area shape="rect" id="Node000002" href="$classBitBully_1_1OpeningBook.html#ad5c80588e45a33ab50690392a764a64f" title="Re&#45;initialise the book in place." alt="" coords="220,40,386,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,60,207,62,202,63,173,65"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1OpeningBook.html#a4c4d2b0a00e03a84c9a54fae6b9234dc" title="Slurp an entire opening book file into memory." alt="" coords="434,40,600,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="386,60,421,62,416,63,387,65"/>
+<area shape="rect" id="Node000004" href="$classBitBully_1_1OpeningBook.html#a2e9908ea4faabc0311e793c8e9018f7a" title="Decode one (Huffman key, value) pair from its on&#45;disk bytes." alt="" coords="648,5,815,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="601,46,630,44,636,43,601,51"/>
+<area shape="rect" id="Node000005" href="$classBitBully_1_1OpeningBook.html#aae9b924b91a2e208ed9a3a49564ad4fb" title="On&#45;disk size in bytes of one book entry." alt="" coords="648,75,815,119"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="601,73,636,81,630,81,601,78"/>
 </map>

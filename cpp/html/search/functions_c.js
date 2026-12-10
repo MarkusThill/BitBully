@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['openingbook_0',['OpeningBook',['../classBitBully_1_1OpeningBook.html#afb6ac02ccf35560761a0df2a3d01a12b',1,'BitBully::OpeningBook::OpeningBook(const std::filesystem::path &amp;bookPath, const bool is_8ply, const bool with_distances)'],['../classBitBully_1_1OpeningBook.html#aa3362b0f56d734786c670230dfcccb43',1,'BitBully::OpeningBook::OpeningBook(const std::filesystem::path &amp;bookPath)']]],
-  ['operator_21_3d_1',['operator!=',['../classBitBully_1_1Board.html#a0460d3d7ed1cf5e2c5959153c76fb00d',1,'BitBully::Board']]],
-  ['operator_3d_3d_2',['operator==',['../classBitBully_1_1Board.html#a7fb22603ae5f3847c6f0101418dab501',1,'BitBully::Board']]]
+  ['nbmoves_0',['nbMoves',['../classGameSolver_1_1Connect4_1_1Position.html#a54cbadf5b92b5eb819a6c3e6c4b2efa0',1,'GameSolver::Connect4::Position']]],
+  ['negamax_1',['negamax',['../classBitBully_1_1BitBully.html#ab560bedc498b3e70e5eddfef4a32b533',1,'BitBully::BitBully']]],
+  ['nextmove_2',['nextMove',['../classBitBully_1_1Board.html#a6ae4995235ad5092e1d7c38fcc990073',1,'BitBully::Board']]],
+  ['nullwindow_3',['nullWindow',['../classBitBully_1_1BitBully.html#a9c73ca66a2a7660b5125cd3c36535002',1,'BitBully::BitBully']]]
 ];

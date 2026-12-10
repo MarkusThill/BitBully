@@ -69,7 +69,7 @@ window.MathJax = {
                 <tr id="projectrow">
                     <td id="projectlogo"><img  alt="Logo" src="bitbully-logo.png"/></td>
                     <td id="projectalign">
-                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.0</span>
+                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.1</span>
                         </div>
                         <div id="projectbrief">A fast, perfect-play Connect-4 engine in modern C++</div>
                     </td>
@@ -268,8 +268,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7d31a984b12cb086701c027cdf7eb922"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a board layout.  <br /></td></tr>
 <tr class="memitem:ab27e5321cdbbf9ffec1abe4897ce6ad1" id="r_ab27e5321cdbbf9ffec1abe4897ce6ad1"><td class="memItemLeft">static <a class="el" href="#a187f80a1d16ee08f1f179f9dafee955f">TBitBoard</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab27e5321cdbbf9ffec1abe4897ce6ad1">lsb</a> (const <a class="el" href="#a187f80a1d16ee08f1f179f9dafee955f">TBitBoard</a> x)</td></tr>
 <tr class="memdesc:ab27e5321cdbbf9ffec1abe4897ce6ad1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Isolate the least significant set bit of a bitboard.  <br /></td></tr>
-<tr class="memitem:abf80eeae5659a6a93574573ad5ae41ed" id="r_abf80eeae5659a6a93574573ad5ae41ed"><td class="memItemLeft">static std::pair&lt; <a class="el" href="#a15103f528a6674a3c6a78defe7e91a7b">Board</a>, std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abf80eeae5659a6a93574573ad5ae41ed">randomBoard</a> (const int nPly, const bool forbidDirectWin=true)</td></tr>
-<tr class="memdesc:abf80eeae5659a6a93574573ad5ae41ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a random reachable position with a fixed number of plies.  <br /></td></tr>
+<tr class="memitem:abc7b9d84f556af45fde2102833b853d6" id="r_abc7b9d84f556af45fde2102833b853d6"><td class="memItemLeft">static std::pair&lt; <a class="el" href="#a15103f528a6674a3c6a78defe7e91a7b">Board</a>, std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abc7b9d84f556af45fde2102833b853d6">randomBoard</a> (const int nPly, const bool forbidDirectWin=true, const std::optional&lt; uint64_t &gt; seed=std::nullopt)</td></tr>
+<tr class="memdesc:abc7b9d84f556af45fde2102833b853d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a random reachable position with a fixed number of plies.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -307,7 +307,7 @@ Friends</h2></td></tr>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="quick_solve_8cpp-example.html#_a1">quick_solve.cpp</a>, <a class="el" href="score_all_moves_8cpp-example.html#_a1">score_all_moves.cpp</a>, and <a class="el" href="with_opening_book_8cpp-example.html#_a3">with_opening_book.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00204">204</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00205">205</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a187f80a1d16ee08f1f179f9dafee955f" name="a187f80a1d16ee08f1f179f9dafee955f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a187f80a1d16ee08f1f179f9dafee955f">&#9670;&#160;</a></span>TBitBoard</h2>
@@ -323,7 +323,7 @@ Friends</h2></td></tr>
 
 <p>64-bit type used for any bitboard value. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00230">230</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00231">231</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -341,7 +341,7 @@ Friends</h2></td></tr>
 
 <p>Column-major 2D representation of the board (<span class="tt"><a class="el" href="group__board.html" title="Bitboard layout, move generation, threats, and serialization.">Board representation</a>[col][row]</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00234">234</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00235">235</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -359,7 +359,7 @@ Friends</h2></td></tr>
 
 <p>Row-major 2D representation of the board (<span class="tt"><a class="el" href="group__board.html" title="Bitboard layout, move generation, threats, and serialization.">Board representation</a>[row][col]</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00236">236</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00237">237</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -377,7 +377,7 @@ Friends</h2></td></tr>
 
 <p>Type used to count remaining moves on a position. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00232">232</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00233">233</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -404,7 +404,7 @@ Friends</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00222">222</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00223">223</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -475,7 +475,7 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>Vector of distinct boards.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a href="https://oeis.org/A212693">https://oeis.org/A212693</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00719">719</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00745">745</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -514,7 +514,7 @@ Here is the caller graph for this function:</div>
 
 <p>Does the player to move have an immediately winning move? </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00407">407</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00441">441</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -555,7 +555,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> if dropping the next stone in <code class="param">column</code> wins immediately. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00412">412</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00446">446</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -589,7 +589,7 @@ Here is the call graph for this function:</div>
 
 <p>Return a deep copy of this board. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00265">265</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00267">267</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -628,7 +628,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of stones currently placed on the board. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00506">506</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00524">524</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -670,7 +670,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Sub-set of <code class="param">moves</code> whose execution yields a double threat. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00619">619</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00637">637</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -712,7 +712,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Sub-set of <code class="param">moves</code> that increase the number of odd threats. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00344">344</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00378">378</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -749,7 +749,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Selected sub-set of <code class="param">moves</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00313">313</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00347">347</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -793,7 +793,7 @@ Here is the caller graph for this function:</div>
 Direct winning moves are <b>not</b> included when the opponent has a double threat; callers that need them should add the result of <code>winningPositions()</code> explicitly.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>Bitboard of safe moves. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00591">591</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00609">609</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -839,7 +839,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Stack height between 0 and <code>N_ROWS</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00512">512</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00549">549</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -874,7 +874,7 @@ Here is the caller graph for this function:</div>
 <p>64-bit hash of the position derived from <a class="el" href="#ad159897f318e91a46e1c229c08f7b52e" title="uid()">uid()</a>. </p>
 <p>Equivalent positions (same <code>m_bAllTokens</code> and <code>m_bActivePTokens</code>) map to the same hash value; mirror-symmetric positions do <b>not</b>. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00358">358</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00364">364</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -916,7 +916,7 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Avalanche-mixed 64-bit hash of <code class="param">x</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00334">334</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00340">340</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -951,11 +951,11 @@ Here is the caller graph for this function:</div>
 <p>Did the player who <em>just moved</em> form a four-in-a-row? </p>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> if the position is a win for the player who is currently <b>not</b> to move. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00254">254</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00285">285</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a70a65d60487f33b5baf8d363f7ea3cb6_icgraph.svg" width="383" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a70a65d60487f33b5baf8d363f7ea3cb6_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -984,6 +984,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Check whether dropping a stone in <code class="param">column</code> is legal. </p>
+<p>Only checks the column: it does not check whether the game is already won. <a class="el" href="#a4e2be92545e14189714535aa5c5a6745" title="play()">play()</a> and <a class="el" href="#aa63dc39fb8fa32b131ff498a98c876b9" title="legalMoves()">legalMoves()</a> reject moves after a win.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">column</td><td>Column index. </td></tr>
@@ -994,7 +995,7 @@ Here is the caller graph for this function:</div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="score_all_moves_8cpp-example.html#a6">score_all_moves.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00170">170</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00201">201</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1028,6 +1029,7 @@ Here is the caller graph for this function:</div>
 
 <p>Validate a board layout. </p>
 <p>Checks that all cells contain a known value, that gravity is respected, and that the stone count satisfies <span class="tt">0 &lt;= yellow - red &lt;= 1</span>.</p>
+<p>If a player has four in a row, the position must have ended with that player's move: the other player has no four in a row, the stone counts show that the winner moved last, and removing one of the winner's top stones removes every four in a row. This rejects positions in which play continued after the game was over.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">board</td><td>Column-major array to validate. </td></tr>
@@ -1080,13 +1082,13 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Vector of column indices (0&hellip;<code>N_COLUMNS-1</code>). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Vector of column indices (0&hellip;<code>N_COLUMNS-1</code>). Empty if the game is already won, matching <a class="el" href="#a4e2be92545e14189714535aa5c5a6745" title="play()">play()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00448">448</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00482">482</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_aa63dc39fb8fa32b131ff498a98c876b9_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_aa63dc39fb8fa32b131ff498a98c876b9_cgraph.svg" width="100%" height="418"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1122,7 +1124,7 @@ Here is the caller graph for this function:</div>
 <p>Bitboard whose set bits mark the next reachable cell of every non-full column. </p>
 <p>For each column the lowest empty cell receives a 1-bit, all other bits are zero. The result has between 0 and <code>N_COLUMNS</code> bits set. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00418">418</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00452">452</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1163,7 +1165,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code class="param">x</code> with all bits cleared except for its lowest set bit. If <code class="param">x</code> is zero, the result is zero as well. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00570">570</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00588">588</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1198,7 +1200,7 @@ Here is the caller graph for this function:</div>
 <p>Mirror the board around its central column. </p>
 <p>Useful for transposition lookups: a position and its mirror image have identical theoretical value, so storing only one of them roughly halves the effective table size. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00501">501</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00538">538</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1237,7 +1239,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of plies remaining until the board is full. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00503">503</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00521">521</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1279,7 +1281,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Bitboard with exactly one bit set selecting the chosen move, or <code>0</code> if <code class="param">allMoves</code> is empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00376">376</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00382">382</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1318,7 +1320,7 @@ Here is the caller graph for this function:</div>
 
 <p>Inequality counterpart of <code>operator==</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00397">397</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00403">403</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1352,7 +1354,7 @@ Here is the call graph for this function:</div>
 
 <p>Compare two positions for equality (same stones, same side to move). </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00387">387</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00393">393</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1392,13 +1394,13 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> on the first illegal move; on failure the board is left unchanged. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> on the first illegal move (including a move after a win); on failure the board is left unchanged. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00156">156</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00187">187</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a31ef16bb12244f6b16b6329813a57dbf_cgraph.svg" width="622" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a31ef16bb12244f6b16b6329813a57dbf_cgraph.svg" width="622" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1433,13 +1435,13 @@ Here is the call graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if every move was legal, <code>false</code> otherwise; on failure the board is left unchanged. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> if every move was legal, <code>false</code> otherwise (including a move after a win); on failure the board is left unchanged. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00146">146</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00177">177</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_aa96ec2fe5bd7d067759e115861c8504a_cgraph.svg" width="631" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_aa96ec2fe5bd7d067759e115861c8504a_cgraph.svg" width="631" height="116"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1460,21 +1462,22 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Drop a stone of the player to move into <code class="param">column</code>. </p>
+<p>Moves after a win are rejected: once <a class="el" href="#a70a65d60487f33b5baf8d363f7ea3cb6" title="hasWin()">hasWin()</a> is <code>true</code>, every call returns <code>false</code> and leaves the board unchanged.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">column</td><td>Column index. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the move was legal and applied, <code>false</code> otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the move was legal and applied, <code>false</code> if the column is invalid or full, or the game is already won. </dd></dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="quick_solve_8cpp-example.html#a2">quick_solve.cpp</a>, and <a class="el" href="score_all_moves_8cpp-example.html#a2">score_all_moves.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00137">137</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00165">165</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a4e2be92545e14189714535aa5c5a6745_cgraph.svg" width="420" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a4e2be92545e14189714535aa5c5a6745_cgraph.svg" width="420" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1516,7 +1519,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The new board after the move was played. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00245">245</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00246">246</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1560,13 +1563,13 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>A new <code><a class="el" href="classBitBully_1_1Board.html" title="Connect-4 position represented as a pair of 64-bit bitboards.">Board</a></code> with the move applied. If <code class="param">mv</code> is illegal a freshly-constructed empty board is returned instead. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A new <code><a class="el" href="classBitBully_1_1Board.html" title="Connect-4 position represented as a pair of 64-bit bitboards.">Board</a></code> with the move applied. If <code class="param">mv</code> is illegal (an invalid or full column, or the game is already won) a freshly-constructed empty board is returned instead. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00258">258</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00260">260</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_aa97d678ff348e390ff66a66a6bd7f034_cgraph.svg" width="667" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_aa97d678ff348e390ff66a66a6bd7f034_cgraph.svg" width="667" height="116"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1602,7 +1605,7 @@ Here is the caller graph for this function:</div>
 <p>Number of stones currently on the board. </p>
 <p>Equivalent to <code><a class="el" href="#a2041fa032b47cab0dba8639a2de17090" title="Number of stones currently placed on the board.">countTokens()</a></code> but exposes the raw popcount of the internal bitboard. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00313">313</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00316">316</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -1638,7 +1641,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of set bits in <code class="param">x</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00298">298</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00301">301</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1647,8 +1650,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="abf80eeae5659a6a93574573ad5ae41ed" name="abf80eeae5659a6a93574573ad5ae41ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abf80eeae5659a6a93574573ad5ae41ed">&#9670;&#160;</a></span>randomBoard()</h2>
+<a id="abc7b9d84f556af45fde2102833b853d6" name="abc7b9d84f556af45fde2102833b853d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc7b9d84f556af45fde2102833b853d6">&#9670;&#160;</a></span>randomBoard()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1664,7 +1667,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>forbidDirectWin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>forbidDirectWin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::optional&lt; uint64_t &gt;</td>          <td class="paramname"><span class="paramname"><em>seed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1680,16 +1688,17 @@ Here is the caller graph for this function:</div>
   <table class="params">
     <tr><td class="paramname">nPly</td><td>Number of plies to play (0&hellip;<code>N_ROWS*N_COLUMNS</code>). </td></tr>
     <tr><td class="paramname">forbidDirectWin</td><td>Reject positions where the active player has an immediate win. </td></tr>
+    <tr><td class="paramname">seed</td><td>Optional seed. The same seed gives the same position on every platform. Without a seed, a per-thread generator seeded from <code>std::random_device</code> is used. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pair of the generated board and the move sequence used to reach it. Returns an empty pair if <code class="param">nPly</code> is out of range. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00689">689</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00710">710</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_abf80eeae5659a6a93574573ad5ae41ed_icgraph.svg" width="423" height="139"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_abc7b9d84f556af45fde2102833b853d6_icgraph.svg" width="423" height="139"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1719,7 +1728,7 @@ Here is the caller graph for this function:</div>
 
 <p>Snapshot the internal state. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00749">749</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00775">775</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1757,7 +1766,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_af68094c778fb01a6956eec5b853671c2_cgraph.svg" width="662" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_af68094c778fb01a6956eec5b853671c2_cgraph.svg" width="662" height="116"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1798,7 +1807,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a9a71192a965bd34a2046d202c2d4f80e_cgraph.svg" width="662" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classBitBully_1_1Board_a9a71192a965bd34a2046d202c2d4f80e_cgraph.svg" width="662" height="116"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1909,7 +1918,7 @@ Here is the call graph for this function:</div>
 <p>Restore an internal state previously captured with <a class="el" href="#acc57d99498f8bf1f2647cc46013d4704" title="rawState()">rawState()</a>. </p>
 <dl class="section warning"><dt>Warning</dt><dd>No validity checks are performed. Callers must ensure that the provided state corresponds to a real Connect-4 position; otherwise subsequent operations on the board are undefined. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00760">760</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00786">786</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1951,7 +1960,7 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Priority queue ordered from best to worst. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00285">285</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00319">319</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1991,7 +2000,7 @@ Here is the caller graph for this function:</div>
 <p>Convert the bitboard representation into a column-major array. </p>
 <dl class="section return"><dt>Returns</dt><dd>2D array of <code>P_EMPTY</code> / <code>P_YELLOW</code> / <code>P_RED</code> values. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00463">463</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00500">500</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2028,7 +2037,7 @@ Here is the caller graph for this function:</div>
 <p>Each column is encoded by walking from the bottom up: every stone contributes two bits (<span class="tt">10</span> for the active player, <span class="tt">11</span> for the opponent), and the stack is terminated by a single <span class="tt">0</span> bit.</p>
 <dl class="section return"><dt>Returns</dt><dd>Huffman-encoded position, or <code>0</code> if the position does not qualify for encoding. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00650">650</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00668">668</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2065,7 +2074,7 @@ Here is the caller graph for this function:</div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="quick_solve_8cpp-example.html#a6">quick_solve.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00481">481</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8cpp_source.html#l00518">518</a> of file <a class="el" href="Board_8cpp_source.html">Board.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2106,7 +2115,7 @@ Here is the caller graph for this function:</div>
 <p>Combines the "all tokens" bitboard with the "active player" bitboard in a way that ensures every legal Connect-4 position maps to a distinct value. Suitable as a key for transposition tables.</p>
 <dl class="section return"><dt>Returns</dt><dd>Unique identifier of the current position. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00350">350</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00356">356</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2136,7 +2145,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00205">205</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00206">206</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -2164,7 +2173,7 @@ Here is the caller graph for this function:</div>
 <p>Bit-offset between two columns inside the 64-bit board representation. </p>
 <p>Each column gets one extra "guard" bit on top of the playable rows so that operations such as <span class="tt">m_bAllTokens + BB_BOTTOM_ROW</span> cannot leak from one column into the next. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00219">219</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00220">220</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -2192,7 +2201,7 @@ Here is the caller graph for this function:</div>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="score_all_moves_8cpp-example.html#_a5">score_all_moves.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00211">211</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00212">212</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -2218,7 +2227,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of rows in a Connect-4 grid. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00213">213</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00214">214</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>
@@ -2244,7 +2253,7 @@ Here is the caller graph for this function:</div>
 
 <p>Number of distinct cell values: empty, yellow, red. </p>
 
-<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00228">228</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Board_8h_source.html#l00229">229</a> of file <a class="el" href="Board_8h_source.html">Board.h</a>.</p>
 
 </div>
 </div>

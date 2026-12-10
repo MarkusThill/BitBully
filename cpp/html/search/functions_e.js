@@ -1,12 +1,14 @@
 var searchData=
 [
-  ['randomboard_0',['randomBoard',['../classBitBully_1_1Board.html#abf80eeae5659a6a93574573ad5ae41ed',1,'BitBully::Board']]],
-  ['rawstate_1',['rawState',['../classBitBully_1_1Board.html#acc57d99498f8bf1f2647cc46013d4704',1,'BitBully::Board']]],
-  ['readbook_2',['readBook',['../classBitBully_1_1OpeningBook.html#a4c4d2b0a00e03a84c9a54fae6b9234dc',1,'BitBully::OpeningBook']]],
-  ['readline_3',['readline',['../classBitBully_1_1OpeningBook.html#a37db8640da53e0f0bfbb55a116a84931',1,'BitBully::OpeningBook']]],
-  ['reset_4',['reset',['../classBitBully_1_1MoveList.html#a2e7657dbb3f9197cd40dcd824d4b6efa',1,'BitBully::MoveList::reset()'],['../classGameSolver_1_1Connect4_1_1MoveSorter.html#a662bb710ea45ac02246b55bc07c911e2',1,'GameSolver::Connect4::MoveSorter::reset()'],['../classGameSolver_1_1Connect4_1_1TranspositionTable.html#a196afbb8f16ce7e5cf3e225cbc31791f',1,'GameSolver::Connect4::TranspositionTable::reset()']]],
-  ['resetbook_5',['resetBook',['../classBitBully_1_1BitBully.html#afdc857dc3db5da0cb81e4b3b9eae4543',1,'BitBully::BitBully']]],
-  ['resetnodecounter_6',['resetNodeCounter',['../classBitBully_1_1BitBully.html#a4d03943682b98ae771ce1b79fc8da935',1,'BitBully::BitBully']]],
-  ['resettranspositiontable_7',['resetTranspositionTable',['../classBitBully_1_1BitBully.html#a87c2b73dedea279fdae57f4a012381d7',1,'BitBully::BitBully']]],
-  ['rollout_8',['rollout',['../classBitBully_1_1BitBully.html#aeeb900218ac6cd155adc27ff4283c904',1,'BitBully::BitBully']]]
+  ['parseargs_0',['parseArgs',['../src_2main_8cpp.html#ab01448f2169d2124cf18e602a105765d',1,'main.cpp']]],
+  ['play_1',['play',['../classBitBully_1_1Board.html#a4e2be92545e14189714535aa5c5a6745',1,'BitBully::Board::play(int column)'],['../classBitBully_1_1Board.html#aa96ec2fe5bd7d067759e115861c8504a',1,'BitBully::Board::play(const std::vector&lt; int &gt; &amp;moveSequence)'],['../classBitBully_1_1Board.html#a31ef16bb12244f6b16b6329813a57dbf',1,'BitBully::Board::play(const std::string &amp;moveSequence)'],['../classGameSolver_1_1Connect4_1_1Position.html#a57dadc2f70eb02ff6237166f02a341fa',1,'GameSolver::Connect4::Position::play()']]],
+  ['playbitmaskoncopy_2',['playBitMaskOnCopy',['../classBitBully_1_1Board.html#a651aab94f4519f46a473d895a93736fe',1,'BitBully::Board']]],
+  ['playcol_3',['playCol',['../classGameSolver_1_1Connect4_1_1Position.html#a32b2aeb205f3e6bc2c1dd6d5e2d8efe6',1,'GameSolver::Connect4::Position']]],
+  ['playmoveoncopy_4',['playMoveOnCopy',['../classBitBully_1_1Board.html#aa97d678ff348e390ff66a66a6bd7f034',1,'BitBully::Board']]],
+  ['pop_5',['pop',['../classBitBully_1_1MoveList.html#a55c8ef61ddcc488a4bac162d07223489',1,'BitBully::MoveList']]],
+  ['popcountboard_6',['popCountBoard',['../classBitBully_1_1Board.html#aa06de3e9e8e077b5e0c6cf75c5a0bd81',1,'BitBully::Board::popCountBoard(uint64_t x)'],['../classBitBully_1_1Board.html#a969f5f46a7727f9ade2e9ea31ba11399',1,'BitBully::Board::popCountBoard() const']]],
+  ['position_7',['Position',['../classGameSolver_1_1Connect4_1_1Position.html#a40224933c03ae7866641bc09e2a67444',1,'GameSolver::Connect4::Position']]],
+  ['possiblenonlosingmoves_8',['possibleNonLosingMoves',['../classGameSolver_1_1Connect4_1_1Position.html#a65529ce1a2f62d5732ecd69eef303cbb',1,'GameSolver::Connect4::Position']]],
+  ['put_9',['put',['../classGameSolver_1_1Connect4_1_1TranspositionTable.html#ae19ada6599df2c509e38e689883b19ae',1,'GameSolver::Connect4::TranspositionTable']]],
+  ['pybind11_5fmodule_10',['PYBIND11_MODULE',['../bitbully__core_8cpp.html#af5c1df2ff1f6f9a528f149e1c65f6ad2',1,'bitbully_core.cpp']]]
 ];

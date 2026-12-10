@@ -1,10 +1,5 @@
 var searchData=
 [
-  ['init_0',['init',['../classBitBully_1_1OpeningBook.html#ad5c80588e45a33ab50690392a764a64f',1,'BitBully::OpeningBook']]],
-  ['insert_1',['insert',['../classBitBully_1_1MoveList.html#a6f8c35f7aad683ec4e1458aa235c7810',1,'BitBully::MoveList']]],
-  ['isbookloaded_2',['isBookLoaded',['../classBitBully_1_1BitBully.html#a1e12396b723b223a7c473baed2bd4954',1,'BitBully::BitBully']]],
-  ['isinbook_3',['isInBook',['../classBitBully_1_1OpeningBook.html#ad7a4064632b3c7d9b0ff0be106d0a10c',1,'BitBully::OpeningBook']]],
-  ['islegalmove_4',['isLegalMove',['../classBitBully_1_1Board.html#a1c11e3f18b58c4b4d342d2738e03be17',1,'BitBully::Board']]],
-  ['isvalid_5',['isValid',['../classBitBully_1_1Board.html#a7d31a984b12cb086701c027cdf7eb922',1,'BitBully::Board']]],
-  ['iswinningmove_6',['isWinningMove',['../classGameSolver_1_1Connect4_1_1Position.html#a41e50e20178f9123493b7ec043a1807e',1,'GameSolver::Connect4::Position']]]
+  ['hash_0',['hash',['../classBitBully_1_1Board.html#a304529c6848a6b38c552041d117a4924',1,'BitBully::Board::hash(uint64_t x)'],['../classBitBully_1_1Board.html#aa8fc65795d846bad582bdc26e2ad8768',1,'BitBully::Board::hash() const']]],
+  ['haswin_1',['hasWin',['../classBitBully_1_1Board.html#a70a65d60487f33b5baf8d363f7ea3cb6',1,'BitBully::Board']]]
 ];

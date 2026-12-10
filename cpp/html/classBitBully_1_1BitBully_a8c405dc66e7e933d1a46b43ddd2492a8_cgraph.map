@@ -50,6 +50,8 @@
 <area shape="poly" id="edge26_Node000020_Node000015" title=" " alt="" coords="822,809,851,798,891,776,929,749,988,701,993,699,932,753,894,780,853,803,823,814"/>
 <area shape="rect" id="Node000021" href="$classBitBully_1_1MoveList.html#a6f8c35f7aad683ec4e1458aa235c7810" title="Insert a (move, score) pair while keeping the queue sorted." alt="" coords="948,804,1086,848"/>
 <area shape="poly" id="edge25_Node000020_Node000021" title=" " alt="" coords="843,823,935,826,930,826,843,828"/>
-<area shape="rect" id="Node000024" href="$classBitBully_1_1Board.html#a1c11e3f18b58c4b4d342d2738e03be17" title="Check whether dropping a stone in column is legal." alt="" coords="385,487,592,514"/>
-<area shape="poly" id="edge29_Node000023_Node000024" title=" " alt="" coords="336,498,372,499,367,502,338,503"/>
+<area shape="rect" id="Node000024" href="$classBitBully_1_1Board.html#a70a65d60487f33b5baf8d363f7ea3cb6" title="Did the player who just moved form a four&#45;in&#45;a&#45;row?" alt="" coords="402,487,575,514"/>
+<area shape="poly" id="edge29_Node000023_Node000024" title=" " alt="" coords="336,498,389,499,384,502,338,503"/>
+<area shape="rect" id="Node000025" href="$classBitBully_1_1Board.html#a1c11e3f18b58c4b4d342d2738e03be17" title="Check whether dropping a stone in column is legal." alt="" coords="385,539,592,566"/>
+<area shape="poly" id="edge30_Node000023_Node000025" title=" " alt="" coords="324,512,412,534,407,536,325,518"/>
 </map>

@@ -69,7 +69,7 @@ window.MathJax = {
                 <tr id="projectrow">
                     <td id="projectlogo"><img  alt="Logo" src="bitbully-logo.png"/></td>
                     <td id="projectalign">
-                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.0</span>
+                        <div id="projectname">BitBully<span id="projectnumber">&#160;0.1.1</span>
                         </div>
                         <div id="projectbrief">A fast, perfect-play Connect-4 engine in modern C++</div>
                     </td>
@@ -156,11 +156,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('OpeningBook_8h
 <p>Read-only access to <a class="el" href="namespaceBitBully.html" title="Top-level namespace for the BitBully Connect-4 engine.">BitBully</a>'s pre-computed Connect-4 opening books.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="Board_8h_source.html">Board.h</a>&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cassert&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;filesystem&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;system_error&gt;</code><br />
 <code>#include &lt;tuple&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">

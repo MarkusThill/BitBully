@@ -1,5 +1,7 @@
 <map id="BitBully::OpeningBook::readBook" name="BitBully::OpeningBook::readBook">
-<area shape="rect" id="Node000001" title="Slurp an entire opening book file into memory." alt="" coords="5,5,172,50"/>
-<area shape="rect" id="Node000002" href="$classBitBully_1_1OpeningBook.html#a37db8640da53e0f0bfbb55a116a84931" title="Read a single entry from a binary book stream." alt="" coords="220,5,386,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,25,207,27,202,28,172,30"/>
+<area shape="rect" id="Node000001" title="Slurp an entire opening book file into memory." alt="" coords="5,40,172,85"/>
+<area shape="rect" id="Node000002" href="$classBitBully_1_1OpeningBook.html#a2e9908ea4faabc0311e793c8e9018f7a" title="Decode one (Huffman key, value) pair from its on&#45;disk bytes." alt="" coords="220,5,386,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,46,207,43,202,44,173,51"/>
+<area shape="rect" id="Node000003" href="$classBitBully_1_1OpeningBook.html#aae9b924b91a2e208ed9a3a49564ad4fb" title="On&#45;disk size in bytes of one book entry." alt="" coords="220,75,386,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,73,207,81,202,81,172,79"/>
 </map>

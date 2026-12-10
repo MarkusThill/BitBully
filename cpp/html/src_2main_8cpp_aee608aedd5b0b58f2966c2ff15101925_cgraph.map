@@ -9,7 +9,7 @@
 <area shape="poly" id="edge30_Node000001_Node000024" title=" " alt="" coords="66,569,114,547,165,534,162,538,116,552,70,572"/>
 <area shape="rect" id="Node000025" href="$classGameSolver_1_1Connect4_1_1Position.html#a57dadc2f70eb02ff6237166f02a341fa" title="Plays a possible move given by its bitmap representation." alt="" coords="137,562,307,607"/>
 <area shape="poly" id="edge32_Node000001_Node000025" title=" " alt="" coords="66,582,123,583,119,586,69,587"/>
-<area shape="rect" id="Node000026" href="$classBitBully_1_1Board.html#abf80eeae5659a6a93574573ad5ae41ed" title="Generate a random reachable position with a fixed number of plies." alt="" coords="115,631,328,658"/>
+<area shape="rect" id="Node000026" href="$classBitBully_1_1Board.html#abc7b9d84f556af45fde2102833b853d6" title="Generate a random reachable position with a fixed number of plies." alt="" coords="115,631,328,658"/>
 <area shape="poly" id="edge33_Node000001_Node000026" title=" " alt="" coords="67,596,116,617,140,625,135,627,114,622,68,601"/>
 <area shape="rect" id="Node000027" href="$classBitBully_1_1BitBully.html#a87c2b73dedea279fdae57f4a012381d7" title="Discard the contents of the transposition table." alt="" coords="131,682,313,727"/>
 <area shape="poly" id="edge34_Node000001_Node000027" title=" " alt="" coords="50,596,78,632,96,651,117,668,126,674,121,676,113,672,93,655,74,636,50,601"/>

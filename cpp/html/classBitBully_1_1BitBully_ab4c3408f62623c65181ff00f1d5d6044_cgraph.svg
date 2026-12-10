@@ -540,9 +540,9 @@
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="classBitBully_1_1Board.html#a1c11e3f18b58c4b4d342d2738e03be17" target="_top" xlink:title="Check whether dropping a stone in column is legal.">
-<polygon fill="white" stroke="#666666" points="574,-303.75 418.5,-303.75 418.5,-283 574,-283 574,-303.75"/>
-<text xml:space="preserve" text-anchor="middle" x="496.25" y="-290.25" font-family="Helvetica,sans-Serif" font-size="10.00">BitBully::Board::isLegalMove</text>
+<g id="a_Node000025"><a xlink:href="classBitBully_1_1Board.html#a70a65d60487f33b5baf8d363f7ea3cb6" target="_top" xlink:title="Did the player who just moved form a four&#45;in&#45;a&#45;row?">
+<polygon fill="white" stroke="#666666" points="561.25,-303.75 431.25,-303.75 431.25,-283 561.25,-283 561.25,-303.75"/>
+<text xml:space="preserve" text-anchor="middle" x="496.25" y="-290.25" font-family="Helvetica,sans-Serif" font-size="10.00">BitBully::Board::hasWin</text>
 </a>
 </g>
 </g>
@@ -550,8 +550,26 @@
 <g id="edge30_Node000024_Node000025" class="edge">
 <title>Node24&#45;&gt;Node25</title>
 <g id="a_edge30_Node000024_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M382.83,-293.38C390.53,-293.38 398.58,-293.38 406.67,-293.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="406.61,-296.88 416.61,-293.38 406.61,-289.88 406.61,-296.88"/>
+<path fill="none" stroke="#63b8ff" d="M382.83,-293.38C394.67,-293.38 407.32,-293.38 419.71,-293.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="419.47,-296.88 429.47,-293.38 419.47,-289.88 419.47,-296.88"/>
+</a>
+</g>
+</g>
+<!-- Node26 -->
+<g id="Node000026" class="node">
+<title>Node26</title>
+<g id="a_Node000026"><a xlink:href="classBitBully_1_1Board.html#a1c11e3f18b58c4b4d342d2738e03be17" target="_top" xlink:title="Check whether dropping a stone in column is legal.">
+<polygon fill="white" stroke="#666666" points="574,-264.75 418.5,-264.75 418.5,-244 574,-244 574,-264.75"/>
+<text xml:space="preserve" text-anchor="middle" x="496.25" y="-251.25" font-family="Helvetica,sans-Serif" font-size="10.00">BitBully::Board::isLegalMove</text>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node26 -->
+<g id="edge31_Node000024_Node000026" class="edge">
+<title>Node24&#45;&gt;Node26</title>
+<g id="a_edge31_Node000024_Node000026"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M373.15,-282.51C392.96,-277.95 416.21,-272.59 437.08,-267.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="437.63,-271.24 446.59,-265.59 436.06,-264.42 437.63,-271.24"/>
 </a>
 </g>
 </g>
