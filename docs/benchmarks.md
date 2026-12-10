@@ -34,7 +34,9 @@ compares a baseline **A** with a candidate **B**:
    differs between the two builds.
 2. It runs A, B and the reference solver (R) alternately in small blocks of
    positions (A, B, R, then R, B, A, ...), so a slow phase of the machine
-   affects all of them equally.
+   affects all of them equally. Each block is a new process, which first
+   solves throwaway positions for 0.2 seconds (warm-up), so that the first
+   measured position doesn't run on a CPU that is still clocked down.
 3. It checks that all scores agree, computes the statistics below and prints
    the decision.
 
@@ -211,6 +213,16 @@ unless `-f candidate=<git reference>` is given. The other inputs are
 `baseline`, `stage`, `groups`, `count` and `reference` (`false` skips the
 reference solver), as in `bench_compare.py`.
 
+In a GitHub Codespace, `gh workflow run` fails with HTTP 403 ("Resource not
+accessible by integration"): there `gh` uses the Codespace's own token, which
+can't start workflows. Use the Actions tab, or log in once with your own
+account and hide the Codespace token for these commands:
+
+```bash
+env -u GITHUB_TOKEN gh auth login --web
+env -u GITHUB_TOKEN gh workflow run benchmark.yml --ref my-branch
+```
+
 Every machine adds its summary to the run's page and uploads its result folder
 as the artifact `bench-<machine label>`; the combined report is the artifact
 `benchmark-report` and appears on the run's page as well. To combine the
@@ -281,6 +293,7 @@ build-bench/bitbully_bench --nply 12 --count 10 --seed 0 --output times.csv
 | `--seed S` | seed of the first position; the others use S+1, S+2, ... (default 0) |
 | `--solver X` | `bitbully`, `reference` or `both` (default `both`; stops if the scores differ) |
 | `--repeat R` | solve each position R times (default 1) |
+| `--warmup S` | first solve throwaway positions for S seconds, not written (default 0.2) |
 | `--output F` | CSV file (default: standard output) |
 | `--info` | print compiler information as JSON and exit |
 
