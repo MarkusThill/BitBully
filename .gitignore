@@ -171,3 +171,4 @@ _generate/
 *.py[cod]
 *.egg-info
 *env*
+bench-results/
