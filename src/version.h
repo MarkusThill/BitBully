@@ -8,13 +8,13 @@
 #ifndef BITBULLY_VERSION_H
 #define BITBULLY_VERSION_H
 
-/// @brief Full semver version string (e.g.\ "0.1.0").
-#define PROJECT_VERSION "0.1.0"
+/// @brief Full semver version string (e.g.\ "0.1.1").
+#define PROJECT_VERSION "0.1.1"
 /// @brief Major version component as a string.
 #define PROJECT_MAJOR_VERSION "0"
 /// @brief Minor version component as a string.
 #define PROJECT_MINOR_VERSION "1"
 /// @brief Patch version component as a string.
-#define PROJECT_PATCH_VERSION "0"
+#define PROJECT_PATCH_VERSION "1"
 
 #endif  // BITBULLY_VERSION_H

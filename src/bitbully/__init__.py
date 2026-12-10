@@ -7,7 +7,7 @@ from .board import Board
 from .solver import BitBully
 
 __all__: list[str] = ["BitBully", "Board"]
-__version__: str = "0.1.0"
+__version__: str = "0.1.1"
 
 # bitbully/__init__.py
 __all__ = ["BitBully", "Board"]

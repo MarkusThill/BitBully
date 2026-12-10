@@ -1,3 +1,14 @@
+## v0.1.1 (2026-12-10)
+
+### Feat
+
+- reject moves after a win, add row-major to_array, seed C++ tests (#12)
+- add a seed to random_board and reject impossible positions (#10)
+
+### Perf
+
+- load opening books faster and require bitbully-databases>=0.1.0 (#11)
+
 ## v0.1.0 (2026-12-09)
 
 ### Feat
