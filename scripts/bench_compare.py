@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import itertools
 import json
 import math
 import os
@@ -76,35 +77,38 @@ class Group:
     nply: int
     count: int  # number of positions
     repeat: int  # solves per position (the median time is used)
-    block: int  # positions per block; the builds alternate per block
 
 
+# Every ply count from 4 to 18, odd and even: the side to move differs, and the
+# search treats odd and even positions differently. Fewer than 4 stones take
+# minutes per position; from about 19 stones on, positions are solved in
+# microseconds, too fast to time reliably.
 # Seeds: position i of the group with n stones uses first_seed + n * 10_000 + i.
 STAGES: dict[str, tuple[int, list[Group]]] = {
     "screening": (
         1_000_000,
-        [
-            Group(4, 3, 1, 1),
-            Group(6, 10, 1, 5),
-            Group(8, 10, 1, 5),
-            Group(10, 10, 1, 10),
-            Group(12, 10, 3, 10),
-            Group(14, 10, 3, 10),
-            Group(16, 10, 3, 10),
-        ],
+        [Group(4, 3, 1), Group(5, 5, 1)]
+        + [Group(n, 10, 1) for n in range(6, 12)]
+        + [Group(n, 10, 3) for n in range(12, 19)],
     ),
     "confirmation": (
         2_000_000,
         [
-            Group(4, 30, 1, 2),
-            Group(6, 60, 1, 5),
-            Group(8, 150, 1, 10),
-            Group(10, 300, 1, 25),
-            Group(12, 500, 1, 50),
-            Group(14, 500, 3, 50),
-            Group(16, 500, 3, 50),
-            Group(20, 300, 3, 50),
-            Group(24, 300, 3, 50),
+            Group(4, 30, 1),
+            Group(5, 40, 1),
+            Group(6, 60, 1),
+            Group(7, 100, 1),
+            Group(8, 150, 1),
+            Group(9, 200, 1),
+            Group(10, 300, 1),
+            Group(11, 400, 1),
+            Group(12, 500, 1),
+            Group(13, 500, 3),
+            Group(14, 500, 3),
+            Group(15, 400, 3),
+            Group(16, 400, 3),
+            Group(17, 300, 3),
+            Group(18, 300, 3),
         ],
     ),
 }
@@ -367,43 +371,101 @@ def compile_build(build: Build, work: Path, log: Path) -> Path:
 # ---------------------------------------------------------------------- run
 
 
-def run_benchmark(builds: list[Build], groups: list[Group], first_seed: int, reference: bool, runs_csv: Path) -> None:
-    """Run all builds alternately, block by block, and write the raw rows.
+class Server:
+    """One long-lived benchmark process (``--serve``) for a build or the reference solver."""
+
+    def __init__(self, role: str, exe: Path, solver: str, log: Path) -> None:
+        """Start the process; it warms up and then waits for requests.
+
+        Args:
+            role (str): "A", "B", or "R" (the reference solver).
+            exe (Path): The benchmark program.
+            solver (str): "bitbully" or "reference".
+            log (Path): File for the process's error output.
+        """
+        self.role = role
+        self.log = log
+        self._log_file = log.open("w", encoding="utf-8")
+        cmd = [str(exe), "--serve", "--solver", solver, "--warmup", str(WARMUP_SECONDS)]
+        self._proc = subprocess.Popen(
+            cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._log_file, text=True, bufsize=1
+        )
+
+    def solve(self, nply: int, seed: int, repeat: int) -> list[list[str]]:
+        """Solve one position ``repeat`` times.
+
+        Args:
+            nply (int): Stones in the position.
+            seed (int): Seed of the position.
+            repeat (int): Number of solves.
+
+        Returns:
+            list[list[str]]: One CSV row per solve (without the build column).
+
+        Raises:
+            SystemExit: If the process stopped (its error output is in ``self.log``).
+        """
+        self._proc.stdin.write(f"{nply} {seed} {repeat}\n")
+        self._proc.stdin.flush()
+        rows = []
+        for _ in range(repeat):
+            line = self._proc.stdout.readline()
+            if not line:
+                raise SystemExit(f"{self.role} stopped; see {self.log}")
+            rows.append(line.strip().split(","))
+        return rows
+
+    def close(self) -> None:
+        """Let the process finish (it stops at the end of its input)."""
+        self._proc.stdin.close()
+        try:
+            self._proc.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            self._proc.kill()
+        self._log_file.close()
+
+
+def run_benchmark(builds: list[Build], groups: list[Group], first_seed: int, reference: bool, folder: Path) -> None:
+    """Run the builds interleaved, position by position, and write the raw rows.
+
+    Each build (and the reference solver) runs as one long-lived process. Every
+    position goes to all of them in turn, in an order that rotates through all
+    permutations, so they solve it moments apart: a slow phase of the machine
+    affects all of them alike, and the positions are independent measurements.
 
     Args:
         builds (list[Build]): Baseline A and candidate B.
         groups (list[Group]): The positions.
         first_seed (int): Seed base of the stage.
         reference (bool): Also run the reference solver (from B's executable).
-        runs_csv (Path): Output file.
+        folder (Path): Result folder; gets ``runs.csv`` and ``stderr-<role>.log``.
     """
     runners = [(b.role, b.exe, "bitbully") for b in builds]
     if reference:
         runners.append(("R", builds[1].exe, "reference"))
-    start = time.monotonic()
-    tmp = runs_csv.with_suffix(".part.csv")
-    with runs_csv.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["build", "solver", "nply", "seed", "rep", "moves", "score", "nodes", "seconds"])
-        for g in groups:
-            blocks = range(0, g.count, g.block)
-            for j, offset in enumerate(blocks):
-                seed = first_seed + g.nply * 10_000 + offset
-                count = min(g.block, g.count - offset)
-                order = runners if j % 2 == 0 else runners[::-1]  # A, B, R / R, B, A
-                for role, exe, solver in order:
-                    run([
-                        str(exe), "--nply", str(g.nply), "--seed", str(seed), "--count", str(count),
-                        "--solver", solver, "--repeat", str(g.repeat), "--warmup", str(WARMUP_SECONDS),
-                        "--output", str(tmp),
-                    ])  # fmt: skip
-                    with tmp.open(newline="", encoding="utf-8") as part:
-                        writer.writerows([role, *row] for row in list(csv.reader(part))[1:])
+    servers: dict[str, Server] = {}
+    try:
+        for role, exe, solver in runners:
+            servers[role] = Server(role, exe, solver, folder / f"stderr-{role}.log")
+        orders = list(itertools.permutations(servers))
+        start = last_report = time.monotonic()
+        k = 0
+        with (folder / "runs.csv").open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["build", "solver", "nply", "seed", "rep", "moves", "score", "nodes", "seconds", "slot"])
+            for g in groups:
+                for i in range(g.count):
+                    seed = first_seed + g.nply * 10_000 + i
+                    for slot, role in enumerate(orders[k % len(orders)]):
+                        writer.writerows([role, *row, slot] for row in servers[role].solve(g.nply, seed, g.repeat))
+                    k += 1
+                    if time.monotonic() - last_report >= 60 or i == g.count - 1:
+                        last_report = time.monotonic()
+                        print(f"  {g.nply:2d} plies: {i + 1}/{g.count}, {last_report - start:7.0f} s", flush=True)
                 f.flush()
-                print(
-                    f"  {g.nply:2d} plies: block {j + 1}/{len(blocks)}, {time.monotonic() - start:7.0f} s", flush=True
-                )
-    tmp.unlink(missing_ok=True)
+    finally:
+        for server in servers.values():
+            server.close()
 
 
 # ----------------------------------------------------------------- analysis
@@ -862,8 +924,10 @@ def main() -> None:
     if args.groups:
         wanted = {int(x) for x in args.groups.split(",")}
         groups = [g for g in groups if g.nply in wanted]
+        if not groups:
+            sys.exit(f"--groups: no ply count of the {args.stage} stage matches {args.groups}")
     if args.count:
-        groups = [Group(g.nply, args.count, g.repeat, min(g.block, args.count)) for g in groups]
+        groups = [Group(g.nply, args.count, g.repeat) for g in groups]
     if shutil.which("cmake") is None:
         sys.exit("cmake is required (for example: uv tool install cmake)")
 
@@ -882,7 +946,7 @@ def main() -> None:
     compiler = json.loads(run([str(builds[1].exe), "--info"]).stdout)
 
     print(f"Running {sum(g.count for g in groups)} positions per build in {folder}", flush=True)
-    run_benchmark(builds, groups, first_seed, not args.no_reference, folder / "runs.csv")
+    run_benchmark(builds, groups, first_seed, not args.no_reference, folder)
     machine["load_after"] = load_average()
     meta = {
         "stage": args.stage,
