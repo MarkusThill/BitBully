@@ -235,7 +235,12 @@ look at next, for example the moves of a position to replay it.
 
 With several machines (`bench_aggregate.py`), each machine is one column. A
 change is convincing if it points the same way on all machines; `*` marks
-results that are significantly more than 1% apart. The macOS runner is noisier than the others.
+results that are significantly more than 1% apart.
+
+The report ends with a **combined verdict**, the worst one of all deciding
+machines: a change is kept only if every one of them says KEEP. GitHub's macOS
+runner is shown for information but doesn't decide, because it is too noisy to
+see a slowdown of 2% per ply count (`INFO_ONLY` in `bench_aggregate.py`).
 
 ## Collecting results from several machines
 
@@ -257,7 +262,7 @@ machine, and the results of several machines are only shown side by side.
 `bench_aggregate.py` accepts folders and zip files and searches them
 recursively. For each comparison it writes tables for B/A, B/Ref, and the
 median and total times (A / B / reference solver), with one column per
-machine, plus a table of the verdicts. It uses the stored summaries: after a
+machine, plus the verdicts per machine and combined. It uses the stored summaries: after a
 change of the statistics, update older folders with `--analyze` first.
 
 ### Measuring on your own machine

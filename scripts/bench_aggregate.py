@@ -19,6 +19,21 @@ import math
 import zipfile
 from pathlib import Path
 
+# Machines shown in the report, but not used to decide whether a change is kept:
+# the macOS runner is too noisy to see a slowdown of 2% per ply count.
+INFO_ONLY = {"gh-macos-15-arm64"}
+
+# Verdicts of bench_compare.py (without their details), worst first.
+VERDICTS = (
+    "REJECT",
+    "NOISE CHECK FAILED",
+    "NO VERDICT",
+    "DROP",
+    "PROMISING",
+    "KEEP",
+    "NOISE CHECK PASSED",
+)
+
 
 def find_summaries(paths: list[Path]) -> list[dict[str, object]]:
     """Load every summary.json below the given paths (zip files included).
@@ -75,6 +90,23 @@ def time_cell(group: dict[str, object] | None, key: str, scale: float) -> str:
     return " / ".join(f"{scale * group[key][x]:.3f}" for x in "ABR" if x in group[key])
 
 
+def combined_verdict(runs: list[dict[str, object]]) -> str:
+    """The worst verdict of all deciding machines: a change must pass on every one of them.
+
+    Args:
+        runs (list[dict[str, object]]): Summaries of the same comparison.
+
+    Returns:
+        str: For example ``REJECT (gh-windows-x64)``, naming the machines with that verdict.
+    """
+    deciding = [r for r in runs if r["machine"]["label"] not in INFO_ONLY]
+    for verdict in VERDICTS:
+        labels = [r["machine"]["label"] for r in deciding if r["verdict"].startswith(verdict)]
+        if labels:
+            return verdict if len(labels) == len(deciding) else f"{verdict} ({', '.join(labels)})"
+    return "none (no deciding machine)"
+
+
 def comparison_report(runs: list[dict[str, object]]) -> list[str]:
     """Tables for one comparison: B/A, B/Ref and times per ply group and machine.
 
@@ -111,9 +143,17 @@ def comparison_report(runs: list[dict[str, object]]) -> list[str]:
         lines += [f"### {title}: {names}", "", header, rule]
         lines += [f"| {n} | " + " | ".join(time_cell(m.get(n), key, scale) for m in by_ply) + " |" for n in plies]
         lines.append("")
-    lines += ["### Verdicts", "", "| Machine | CPU | Compiler | Verdict |", "|:---|:---|:---|:---|"]
     lines += [
-        f"| {lab} | {r['machine']['cpu']} | {r['compiler']} | {r['verdict']} |"
+        "### Verdicts",
+        "",
+        f"**Combined: {combined_verdict(runs)}**",
+        "",
+        "| Machine | CPU | Compiler | Decides | Verdict |",
+        "|:---|:---|:---|:---|:---|",
+    ]
+    lines += [
+        f"| {lab} | {r['machine']['cpu']} | {r['compiler']} "
+        f"| {'no' if r['machine']['label'] in INFO_ONLY else 'yes'} | {r['verdict']} |"
         for lab, r in zip(labels, runs, strict=True)
     ]
     return [*lines, ""]
