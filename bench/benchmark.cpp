@@ -28,6 +28,12 @@
  *                  (default 0.2), so the first measured solve doesn't pay for
  *                  a cold start: CPU clock, caches, branch predictors
  *  - `--output F`  CSV file (default: standard output)
+ *  - `--serve`     instead of `--nply`, `--count` and `--seed`: read one
+ *                  request `nply seed repeat` per line from standard input,
+ *                  answer with one CSV row per solve (no header) and flush.
+ *                  scripts/bench_compare.py keeps one such process per
+ *                  version running and hands them the positions in turn, so
+ *                  that the versions solve each position moments apart.
  *  - `--info`      print compiler information as JSON and exit
  *
  * Every solve starts with an empty transposition table and a node counter of
@@ -47,6 +53,7 @@
 #include <iomanip>
 #include <iostream>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <thirdParty/connect4/Solver.hpp>
 #include <vector>
@@ -167,6 +174,7 @@ int main(const int argc, const char* const argv[]) {
   uint64_t firstSeed = 0;
   int repeat = 1;
   double warmupSeconds = 0.2;
+  bool serve = false;
   std::string solverName = "both";
   std::string outputPath;
 
@@ -175,6 +183,10 @@ int main(const int argc, const char* const argv[]) {
     if (key == "--info") {
       printInfo();
       return 0;
+    }
+    if (key == "--serve") {
+      serve = true;
+      continue;
     }
     if (i + 1 >= argc) fail("missing value for " + key);
     const std::string value = argv[++i];
@@ -210,12 +222,12 @@ int main(const int argc, const char* const argv[]) {
     fail("--solver must be bitbully, reference, or both");
 
   std::ofstream file;
-  if (!outputPath.empty()) {
+  if (!outputPath.empty() && !serve) {
     file.open(outputPath);
     if (!file) fail("cannot open " + outputPath);
   }
-  std::ostream& out = outputPath.empty() ? std::cout : file;
-  out << "solver,nply,seed,rep,moves,score,nodes,seconds\n";
+  std::ostream& out = file.is_open() ? file : std::cout;
+  if (!serve) out << "solver,nply,seed,rep,moves,score,nodes,seconds\n";
 
   // Each solver keeps a large transposition table, so create only what runs.
   std::unique_ptr<BitBully::BitBully> bitbully;
@@ -223,42 +235,66 @@ int main(const int argc, const char* const argv[]) {
   if (runBitBully) bitbully = std::make_unique<BitBully::BitBully>();
   if (runReference)
     reference = std::make_unique<GameSolver::Connect4::Solver>();
-  if (count > 0) warmUp(warmupSeconds, bitbully.get(), reference.get());
+  if (count > 0 || serve)
+    warmUp(warmupSeconds, bitbully.get(), reference.get());
 
-  const auto writeRow = [&](const char* solver, const uint64_t seed,
-                            const int rep, const std::string& moves,
-                            const Result& r) {
-    out << solver << ',' << nPly << ',' << seed << ',' << rep << ',' << moves
-        << ',' << r.score << ',' << r.nodes << ',' << std::fixed
-        << std::setprecision(9) << r.seconds << '\n';
-  };
-
-  for (int i = 0; i < count; ++i) {
-    const uint64_t seed = firstSeed + static_cast<uint64_t>(i);
+  // Solve one position `repeat` times with each solver that runs, writing one
+  // row per solve. Returns false if the solvers disagree on the score.
+  const auto solvePosition = [&](const int nPly, const uint64_t seed,
+                                 const int repeat) {
     const auto [board, moveList] =
         BitBully::Board::randomBoard(nPly, true, seed);
-
     std::string moves;  // columns 0..6, as in the BitBully API
     for (const int mv : moveList) moves += static_cast<char>('0' + mv);
     const auto P = referencePosition(moveList);
 
+    const auto writeRow = [&](const char* solver, const int rep,
+                              const Result& r) {
+      out << solver << ',' << nPly << ',' << seed << ',' << rep << ',' << moves
+          << ',' << r.score << ',' << r.nodes << ',' << std::fixed
+          << std::setprecision(9) << r.seconds << '\n';
+    };
     for (int rep = 0; rep < repeat; ++rep) {
       int scoreBitBully = 0;
       if (runBitBully) {
         const auto r = solveBitBully(*bitbully, board);
-        writeRow("bitbully", seed, rep, moves, r);
+        writeRow("bitbully", rep, r);
         scoreBitBully = r.score;
       }
       if (runReference) {
         const auto r = solveReference(*reference, P);
-        writeRow("reference", seed, rep, moves, r);
+        writeRow("reference", rep, r);
         if (runBitBully && r.score != scoreBitBully) {
           std::cerr << "benchmark: scores differ for " << moves << ": BitBully "
                     << scoreBitBully << ", reference " << r.score << "\n";
-          return 1;
+          return false;
         }
       }
     }
+    return true;
+  };
+
+  if (serve) {
+    std::string line;
+    while (std::getline(std::cin, line)) {
+      std::istringstream request(line);
+      int requestPly = 0;
+      uint64_t requestSeed = 0;
+      int requestRepeat = 0;
+      if (!(request >> requestPly >> requestSeed >> requestRepeat) ||
+          requestPly < 0 ||
+          requestPly > BitBully::Board::N_COLUMNS * BitBully::Board::N_ROWS ||
+          requestRepeat < 1)
+        fail("invalid request: " + line);
+      if (!solvePosition(requestPly, requestSeed, requestRepeat)) return 1;
+      out.flush();
+    }
+    return 0;
+  }
+
+  for (int i = 0; i < count; ++i) {
+    if (!solvePosition(nPly, firstSeed + static_cast<uint64_t>(i), repeat))
+      return 1;
   }
   out.flush();
   return 0;

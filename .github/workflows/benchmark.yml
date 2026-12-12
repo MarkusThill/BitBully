@@ -122,7 +122,7 @@ jobs:
           args=(--machine-label "$LABEL")
           if [[ "$EVENT" == "pull_request" ]]; then
             # Smoke test: the pull request against its target branch, few positions.
-            args+=(--baseline "$PR_BASE" --stage screening --groups 10,12 --count 4)
+            args+=(--baseline "$PR_BASE" --stage screening --groups 11,12 --count 4)
           else
             args+=(--baseline "$BASELINE" --candidate "${CANDIDATE:-worktree}" --stage "$STAGE")
             if [[ -n "$PLY_GROUPS" ]]; then args+=(--groups "$PLY_GROUPS"); fi
