@@ -32,11 +32,16 @@ compares a baseline **A** with a candidate **B**:
    `src/*.cpp`) of A and of B. Everything else, the benchmark program and
    the reference solver included, comes from your working tree, so only the solver
    differs between the two builds.
-2. It runs A, B and the reference solver (R) alternately in small blocks of
-   positions (A, B, R, then R, B, A, ...), so a slow phase of the machine
-   affects all of them equally. Each block is a new process, which first
-   solves throwaway positions for 0.2 seconds (warm-up), so that the first
-   measured position doesn't run on a CPU that is still clocked down.
+2. It starts one process each for A, B and the reference solver (R). Each
+   first solves throwaway positions for 0.2 seconds (warm-up), so that the
+   first measured position doesn't run on a CPU that is still clocked down.
+   Then every position goes to all three in turn, in an order that rotates
+   through all six permutations (A, B, R; A, R, B; ...). They solve each
+   position moments apart, so a slow phase of the machine affects them alike,
+   and the positions are independent measurements, as the statistics assume.
+   (An earlier version ran blocks of up to 50 positions per process; a slow
+   phase then hit a whole block, and noise checks of a version against
+   itself came out "significant".)
 3. It checks that all scores agree, computes the statistics below and prints
    the decision.
 
@@ -73,39 +78,63 @@ the final decision is not made on the positions the change was tuned on.
 | Plies | Screening positions | Confirmation positions |
 |---:|---:|---:|
 | 4 | 3 | 30 |
+| 5 | 5 | 40 |
 | 6 | 10 | 60 |
+| 7 | 10 | 100 |
 | 8 | 10 | 150 |
+| 9 | 10 | 200 |
 | 10 | 10 | 300 |
+| 11 | 10 | 400 |
 | 12 | 10 (3 repetitions) | 500 |
-| 14 | 10 (3 repetitions) | 500 (3 repetitions) |
-| 16 | 10 (3 repetitions) | 500 (3 repetitions) |
-| 20 | – | 300 (3 repetitions) |
-| 24 | – | 300 (3 repetitions) |
+| 13, 14 | 10 each (3 repetitions) | 500 each (3 repetitions) |
+| 15, 16 | 10 each (3 repetitions) | 400 each (3 repetitions) |
+| 17, 18 | 10 each (3 repetitions) | 300 each (3 repetitions) |
+
+Every ply count from 4 to 18 is included, odd and even: the side to move
+differs, and the search treats odd and even positions differently (for
+example, the transposition table stores only one of them), so a change can
+help one and hurt the other. Fewer than 4 stones take minutes per position;
+from about 19 stones on, positions are solved in microseconds, too fast to
+time reliably.
 
 The two sets use different seeds (screening from 1,000,000, confirmation from
 2,000,000). Positions with few stones are the slowest and matter most; the
 higher ply counts are included so that a change can't speed up the openings
-at the cost of later positions.
+at the cost of later positions. With repetitions, the median time counts.
+
+On a 2-core Codespace the screening (138 positions) takes about 10 minutes
+and the confirmation (4,180 positions) about 2 hours; GitHub's runners are
+about twice as fast.
 
 ### Statistics
 
 - **Time per position:** the median over its repetitions.
+- **Very quick positions are left out:** if A, B and the reference solver all
+  need less than 0.3 ms for a position, it doesn't count in any time or ratio.
+  Such times are mostly timer and cache noise. Their scores and nodes are
+  still compared.
 - **B/A per ply count:** the geometric mean of the per-position time ratios,
   with a bootstrap 95% confidence interval. Below 1 means B is faster.
   Ratios are used rather than total times so that a few very slow positions
-  don't dominate.
+  don't dominate. 0.1 ms is added to both times of a ratio (a *shifted*
+  geometric mean), so that a few microseconds don't look like a large
+  relative difference.
 - **Significance per ply count:** a paired Wilcoxon signed-rank test on the
-  log ratios, Holm-corrected across ply counts.
+  log ratios, Holm-corrected across ply counts. It tests for a difference
+  larger than **1%**: even two identical builds can differ by a few tenths of
+  a percent for a whole run, and with hundreds of positions such a
+  difference would count as significant. Slowdowns below 1% therefore go
+  unnoticed.
 - **Overall:** every ply count weighted equally; stratified bootstrap
   confidence interval and a stratified sign-flip permutation test.
 - **Nodes B/A:** node counts don't depend on the machine or its load, so they
-  show whether the search itself changed.
+  show whether the search itself changed. They cover all positions.
 - **B/Ref:** the same ratio against the reference solver, to track the goal
   of being faster than it at every ply count.
 
 Each report also lists the positions where B does worst: the ten slowest
-against the reference solver (by time ratio, leaving out solves under 0.1 ms,
-whose times are mostly timer and cache noise) and the ten with the most extra
+against the reference solver (by time ratio, leaving out solves under 0.3 ms)
+and the ten with the most extra
 nodes against A. These are the places to look for the next improvement.
 
 ### Decision rules
@@ -116,14 +145,19 @@ A candidate is kept only if all of these hold on the confirmation set:
 2. It is faster overall: significant (p < 0.01) and at least 3% faster.
 3. No ply count is more than 2% slower (upper bound of the 95% confidence
    interval of B/A at most 1.02).
-4. No ply count under 16 is significantly slower.
+4. No ply count under 16 is significantly more than 1% slower.
 5. The code stays small and understandable (checked by hand).
 
 On the screening set, a candidate is **promising** if it needs at least 1%
 fewer nodes or is at least 3% faster overall (a smaller time difference is
 often just noise on so few positions); only then is it worth running the
-confirmation stage. A noise check
-(A and B are the same commit) **passes** if nothing comes out significant.
+confirmation stage.
+
+A **noise check** (A and B are the same commit) passes if nothing comes out
+significant and, on the confirmation set, the confidence interval of every ply
+count stays within 2% of 1 in both directions (which of two identical builds
+is called A is arbitrary). Otherwise rule 3 could reject a change that does
+nothing.
 
 ## Result folders
 
@@ -133,9 +167,10 @@ Every run writes a folder `bench-results/<UTC time>_<machine>_<A>_vs_<B>_<stage>
 | File | Content |
 |---|---|
 | `meta.json` | stage, positions, seeds, builds (commit, uncommitted changes), compiler, machine description |
-| `runs.csv` | one row per solve: build, solver, plies, seed, repetition, moves, score, nodes, seconds |
+| `runs.csv` | one row per solve: build, solver, plies, seed, repetition, moves, score, nodes, seconds, slot (0-2: first, second or third to solve the position) |
 | `summary.json`, `summary.md` | statistics, decision rules and verdict |
 | `build-A.log`, `build-B.log` | compiler output |
+| `stderr-A.log`, `stderr-B.log`, `stderr-R.log` | error output of the three processes (empty if all went well) |
 
 The machine description contains the operating system, CPU model, number of
 logical CPUs, memory, CPU frequency governor (Linux) and the system load before
@@ -143,11 +178,69 @@ and after the run, but not the host name. `--machine-label` sets the name used
 in reports; it defaults to the operating system, architecture and CPU.
 
 To recompute the summary of a folder, for example after changing the
-statistics:
+statistics, or for a folder downloaded from GitHub:
 
 ```bash
 uv run --group bench python scripts/bench_compare.py --analyze bench-results/<folder>
 ```
+
+## Reading a report
+
+Every run prints its summary (also in `summary.md`). An example row: v0.1.1
+compared with itself on GitHub's `ubuntu-24.04` runner (confirmation stage):
+
+| Plies | Timed | A total [s] | B total [s] | Ref total [s] | A median [ms] | B median [ms] | Ref median [ms] | B/A [95% CI] | p (>1%) | Nodes B/A | Worst 5% B/A | B/Ref [95% CI] |
+|---:|---:|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|:---|
+| 12 | 417 of 500 | 25.450 | 25.479 | 42.612 | 40.163 | 39.452 | 52.685 | 1.001 [0.997, 1.005] | 1 | 1.000 | 1.059 | 0.982 [0.892, 1.083] |
+
+| Column | Meaning |
+|---|---|
+| Plies, Timed | stones per position, and how many positions count for the times (the others took every solver less than 0.3 ms) |
+| A, B, Ref total | time for all timed positions of the group (median over repetitions per position); Ref is the reference solver |
+| A, B, Ref median | time of the middle position |
+| **B/A [95% CI]** | the typical change: geometric mean of the per-position time ratios B/A, with a 95% confidence interval. 0.95 means B takes 5% less time on a typical position. If the interval contains 1, the data can't tell the two apart |
+| p (>1%) | how likely the measured ratios are if the true difference is at most 1% (Wilcoxon signed-rank test on the per-position ratios, corrected for testing several groups). Below 0.05 counts as significant |
+| Nodes B/A | total searched nodes of B divided by A's. Node counts don't depend on the machine: exactly 1.000 means the search itself is unchanged, and only the speed per node can differ |
+| Worst 5% B/A | 95th percentile of the per-position ratios: how much slower B gets on its worst positions |
+| B/Ref | the same as B/A, for B against the reference solver |
+
+The row **all (equal weight per group)** combines the groups, each counting
+equally; its p-value comes from a sign-flip permutation test.
+
+**Typical position vs total time.** B/A describes a typical position, while
+the totals are dominated by the slowest positions. Both matter, and they can
+disagree: in the run above, v0.1.1 needs less total time than the reference
+solver at every ply count (25.5 s against 42.6 s at 12 plies), but from 14
+plies on it is 7 to 21% slower on a typical position, because the reference
+solver is faster on many of the quick ones.
+
+How far B is from the reference solver also depends on the CPU, and GitHub
+assigns different ones from run to run. Compare B/Ref only within one run.
+
+**Verdicts:**
+
+| Verdict | Meaning, and what to do |
+|---|---|
+| NOISE CHECK PASSED | A and B are the same commit and no difference was found: the machine measures fairly |
+| NOISE CHECK FAILED | a version differs from itself. *Significant difference*: don't trust time-based verdicts from this machine. *Confidence interval beyond 2%*: the machine is too noisy to apply rule 3 to the listed ply counts. Node counts are still valid in both cases |
+| NO VERDICT | no position took 0.3 ms or longer, so there is nothing to time |
+| PROMISING | screening: at least 1% fewer nodes or 3% less time. Run the confirmation stage |
+| DROP | screening: neither; the idea is not worth confirming as it is |
+| KEEP | confirmation: all decision rules passed |
+| REJECT | confirmation: at least one rule failed (see the list below the table) |
+
+The two tables below the rules list the positions where B does worst: against
+the reference solver (by time) and against A (by nodes). They show what to
+look at next, for example the moves of a position to replay it.
+
+With several machines (`bench_aggregate.py`), each machine is one column. A
+change is convincing if it points the same way on all machines; `*` marks
+results that are significantly more than 1% apart.
+
+The report ends with a **combined verdict**, the worst one of all deciding
+machines: a change is kept only if every one of them says KEEP. GitHub's macOS
+runner is shown for information but doesn't decide, because it is too noisy to
+see a slowdown of 2% per ply count (`INFO_ONLY` in `bench_aggregate.py`).
 
 ## Collecting results from several machines
 
@@ -167,8 +260,10 @@ machine, and the results of several machines are only shown side by side.
    ```
 
 `bench_aggregate.py` accepts folders and zip files and searches them
-recursively. It writes one table for B/A and one for B/Ref per comparison,
-with one column per machine, plus a table of the verdicts.
+recursively. For each comparison it writes tables for B/A, B/Ref, and the
+median and total times (A / B / reference solver), with one column per
+machine, plus the verdicts per machine and combined. It uses the stored summaries: after a
+change of the statistics, update older folders with `--analyze` first.
 
 ### Measuring on your own machine
 
@@ -223,22 +318,45 @@ env -u GITHUB_TOKEN gh auth login --web
 env -u GITHUB_TOKEN gh workflow run benchmark.yml --ref my-branch
 ```
 
-Every machine adds its summary to the run's page and uploads its result folder
-as the artifact `bench-<machine label>`; the combined report is the artifact
-`benchmark-report` and appears on the run's page as well. To combine the
-results of a run with results from your own machines:
+### Getting the results of a run
+
+Every machine adds its summary to the run's page (scroll down on the run's
+**Summary**), and the last job adds the combined report of all machines. For
+the details, download the result folders:
+
+- **On the web:** at the bottom of the run's page, under **Artifacts**:
+  `bench-<machine label>` (one per machine, the full result folder) and
+  `benchmark-report` (the combined report).
+- **With the GitHub CLI** (downloading also works in a Codespace): the run id
+  is the number at the end of the run's address,
+  `https://github.com/<owner>/BitBully/actions/runs/<run id>`.
+
+  ```bash
+  gh run download <run id> --dir results/<run id>
+  ```
+
+  This gives `results/<run id>/bench-<machine label>/<result folder>/` per
+  machine, and `results/<run id>/benchmark-report/report.md`.
+
+Then, on your own machine:
 
 ```bash
-gh run download <run id> --dir results/   # all artifacts of the run
-uv run --group bench python scripts/bench_aggregate.py results/ bench-results/
+# Recompute one machine's summary (for example with newer statistics)
+uv run --group bench python scripts/bench_compare.py --analyze results/<run id>/bench-gh-ubuntu-24.04-x64/<result folder>
+
+# Combine the machines of the run, together with your own results
+uv run --group bench python scripts/bench_aggregate.py results/<run id> bench-results/ --output report.md
 ```
+
+GitHub deletes artifacts after 90 days. Keep the result folders of runs that
+decided something (for example in a zip file attached to the pull request).
 
 A GitHub-hosted job may run for at most 6 hours. If the confirmation stage
 needs longer on a machine, split it with `groups` (for example one run with
 `4,6` and one with the rest).
 
 Pull requests that change the benchmark tools (`bench/`, `scripts/bench_*.py`,
-the workflow) run a short smoke test (10 and 12 plies, 4 positions each,
+the workflow) run a short smoke test (11 and 12 plies, 4 positions each,
 against the pull request's target branch) on the hosted machines, to check that
 the tools still work on every platform. Its timings are not meant for
 decisions.
@@ -295,6 +413,7 @@ build-bench/bitbully_bench --nply 12 --count 10 --seed 0 --output times.csv
 | `--repeat R` | solve each position R times (default 1) |
 | `--warmup S` | first solve throwaway positions for S seconds, not written (default 0.2) |
 | `--output F` | CSV file (default: standard output) |
+| `--serve` | instead of `--nply`, `--count`, `--seed`: read one request `nply seed repeat` per line from standard input and answer with one CSV row per solve (used by `bench_compare.py`) |
 | `--info` | print compiler information as JSON and exit |
 
 The README's comparison with the reference solver was made with an earlier
