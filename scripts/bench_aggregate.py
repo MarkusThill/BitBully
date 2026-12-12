@@ -52,15 +52,31 @@ def cell(stats: dict[str, float] | None, p_key: str = "p_holm", alpha: float = 0
     Returns:
         str: For example ``0.973 [0.951, 0.996]*``.
     """
-    if stats is None:
+    if stats is None or math.isnan(stats["geo"]):
         return "n/a"
     p = stats.get(p_key, float("nan"))
     star = "*" if not math.isnan(p) and p < alpha else ""
     return f"{stats['geo']:.3f} [{stats['ci_low']:.3f}, {stats['ci_high']:.3f}]{star}"
 
 
+def time_cell(group: dict[str, object] | None, key: str, scale: float) -> str:
+    """One table cell with the times of A, B and (if measured) the reference solver.
+
+    Args:
+        group (dict[str, object] | None): Results of one ply group, or ``None`` if missing.
+        key (str): ``median`` or ``total``.
+        scale (float): Factor from seconds to the unit of the table.
+
+    Returns:
+        str: For example ``29.764 / 29.879 / 35.998``.
+    """
+    if group is None:
+        return "n/a"
+    return " / ".join(f"{scale * group[key][x]:.3f}" for x in "ABR" if x in group[key])
+
+
 def comparison_report(runs: list[dict[str, object]]) -> list[str]:
-    """Tables for one comparison: B/A and B/Ref per ply group and machine.
+    """Tables for one comparison: B/A, B/Ref and times per ply group and machine.
 
     Args:
         runs (list[dict[str, object]]): Summaries of the same comparison.
@@ -85,7 +101,15 @@ def comparison_report(runs: list[dict[str, object]]) -> list[str]:
         lines += [f"### {title}", "", header, rule]
         lines += [f"| {n} | " + " | ".join(cell(m.get(n, {}).get(key)) for m in by_ply) + " |" for n in plies]
         if key == "b_vs_a":
-            lines.append("| **all** | " + " | ".join(cell(r["overall"], "p", 0.01) for r in runs) + " |")
+            lines.append("| **all** | " + " | ".join(cell(r["overall"], "p_margin", 0.01) for r in runs) + " |")
+        lines.append("")
+    names = "A / B / reference solver" if any("R" in g["median"] for r in runs for g in r["groups"]) else "A / B"
+    for title, key, scale in (
+        ("Median time per position [ms]", "median", 1e3),
+        ("Total time of all positions [s]", "total", 1.0),
+    ):
+        lines += [f"### {title}: {names}", "", header, rule]
+        lines += [f"| {n} | " + " | ".join(time_cell(m.get(n), key, scale) for m in by_ply) + " |" for n in plies]
         lines.append("")
     lines += ["### Verdicts", "", "| Machine | CPU | Compiler | Verdict |", "|:---|:---|:---|:---|"]
     lines += [
@@ -109,8 +133,8 @@ def main() -> None:
     lines = [
         "# Benchmark results",
         "",
-        "Geometric means of per-position time ratios with bootstrap 95% CIs; * = significant "
-        "(Holm-corrected Wilcoxon p < 0.05 per group; sign-flip test p < 0.01 for **all**).",
+        "Geometric means of per-position time ratios with bootstrap 95% CIs; * = significantly more than "
+        "1% apart (Holm-corrected Wilcoxon p < 0.05 per group; sign-flip test p < 0.01 for **all**).",
         "",
     ]
     for runs in comparisons.values():

@@ -52,11 +52,20 @@ from scipy.stats import wilcoxon
 REPO = Path(__file__).resolve().parent.parent
 WORKTREE = "worktree"  # candidate value for the current, possibly uncommitted, sources
 
-# Decision rules (agreed 2026-12-10, see TODO/docs).
 WARMUP_SECONDS = 0.2  # each benchmark process first solves throwaway positions this long
+
+# Very short solves are mostly timer and cache noise. Positions that every solver
+# finishes faster than MIN_TIMED_SECONDS are left out of the time statistics, and
+# SHIFT_SECONDS is added to both times of a ratio, so that a few microseconds
+# more or less don't count as a large relative difference.
+MIN_TIMED_SECONDS = 3e-4
+SHIFT_SECONDS = 1e-4
+
+# Decision rules (see docs/benchmarks.md).
 MIN_GAIN = 0.97  # overall at least 3% faster
 MAX_GROUP_LOSS = 1.02  # no group more than 2% slower (upper CI bound)
 PROTECTED_BELOW = 16  # no group under 16 plies significantly slower
+MARGIN = 1.01  # differences up to 1% never count as significant: identical builds can differ by that much
 ALPHA_OVERALL = 0.01
 ALPHA_GROUP = 0.05
 
@@ -67,7 +76,6 @@ RNG_SEED = 20261210  # fixed, so that a summary can be recomputed exactly
 # (on few positions, noise alone puts the time ratio below 1 half the time).
 MAX_SCREEN_NODES = 0.99
 N_WORST = 10  # positions listed per report table
-MIN_LISTED_SECONDS = 1e-4  # shorter solves are mostly timer and cache noise
 
 
 @dataclass(frozen=True)
@@ -549,61 +557,93 @@ def holm(pvalues: list[float]) -> list[float]:
     return adjusted
 
 
-def ratio_stats(num: np.ndarray, den: np.ndarray, rng: np.random.Generator) -> dict[str, float]:
-    """Paired comparison of times per position.
+def log_ratios(num: np.ndarray, den: np.ndarray) -> np.ndarray:
+    """Log of the time ratio per position, with ``SHIFT_SECONDS`` added to both times.
 
     Args:
         num (np.ndarray): Times of the build in the numerator (for example B).
-        den (np.ndarray): Times of the reference (for example A), same positions.
+        den (np.ndarray): Times of the build in the denominator (for example A), same positions.
+
+    Returns:
+        np.ndarray: One value per position, below 0 where the numerator is faster.
+    """
+    return np.log((num + SHIFT_SECONDS) / (den + SHIFT_SECONDS))
+
+
+def ratio_stats(log_r: np.ndarray, rng: np.random.Generator) -> dict[str, float]:
+    """Statistics of the time ratios of one ply group.
+
+    Args:
+        log_r (np.ndarray): Log time ratios (see ``log_ratios``).
         rng (np.random.Generator): For the bootstrap.
 
     Returns:
-        dict[str, float]: Geometric-mean ratio with bootstrap 95% CI, Wilcoxon p,
-            and the 95th percentile of the ratios.
+        dict[str, float]: Geometric-mean ratio with bootstrap 95% CI, the p-value of
+            a Wilcoxon test for a difference larger than ``MARGIN`` (two-sided), and
+            the 95th percentile of the ratios. All NaN without positions.
     """
-    log_r = np.log(num / den)
+    if len(log_r) == 0:
+        return dict.fromkeys(("geo", "ci_low", "ci_high", "p", "worst5"), float("nan"))
     means = log_r[rng.integers(0, len(log_r), size=(N_BOOT, len(log_r)))].mean(axis=1)
     p = float("nan")
-    if len(log_r) >= 6 and np.any(log_r != 0):
-        p = float(wilcoxon(log_r).pvalue)
+    if len(log_r) >= 6:
+        margin = math.log(MARGIN)
+        slower = wilcoxon(log_r - margin, alternative="greater").pvalue
+        faster = wilcoxon(log_r + margin, alternative="less").pvalue
+        p = min(1.0, 2 * float(min(slower, faster)))
     return {
         "geo": float(np.exp(log_r.mean())),
         "ci_low": float(np.exp(np.percentile(means, 2.5))),
         "ci_high": float(np.exp(np.percentile(means, 97.5))),
         "p": p,
-        "worst5": float(np.percentile(num / den, 95)),
+        "worst5": float(np.exp(np.percentile(log_r, 95))),
     }
 
 
-def overall_stats(log_ratios: list[np.ndarray], rng: np.random.Generator) -> dict[str, float]:
-    """Equal weight per ply group: geometric mean, stratified bootstrap CI and sign-flip test.
+def overall_stats(groups: list[np.ndarray], rng: np.random.Generator) -> dict[str, float]:
+    """Equal weight per ply group: geometric mean, stratified bootstrap CI and sign-flip tests.
 
     Args:
-        log_ratios (list[np.ndarray]): Log time ratios per group.
+        groups (list[np.ndarray]): Log time ratios per group (empty groups don't count).
         rng (np.random.Generator): For bootstrap and permutations.
 
     Returns:
-        dict[str, float]: Geometric-mean ratio, 95% CI, and two-sided p-value.
+        dict[str, float]: Geometric-mean ratio, 95% CI, and two-sided p-values for
+            any difference (``p``) and for one larger than ``MARGIN`` (``p_margin``).
+            All NaN without positions.
     """
-    observed = float(np.mean([lr.mean() for lr in log_ratios]))
+    groups = [lr for lr in groups if len(lr)]
+    if not groups:
+        return dict.fromkeys(("geo", "ci_low", "ci_high", "p", "p_margin"), float("nan"))
+    observed = float(np.mean([lr.mean() for lr in groups]))
+    margin = math.copysign(math.log(MARGIN), observed)  # towards the observed side
     boot = np.zeros(N_BOOT)
     perm = np.zeros(N_PERM)
-    for lr in log_ratios:
+    perm_margin = np.zeros(N_PERM)
+    for lr in groups:
         boot += lr[rng.integers(0, len(lr), size=(N_BOOT, len(lr)))].mean(axis=1)
         signs = rng.integers(0, 2, size=(N_PERM, len(lr)), dtype=np.int8) * 2 - 1
         perm += (signs * lr).mean(axis=1)
-    boot /= len(log_ratios)
-    perm /= len(log_ratios)
+        perm_margin += (signs * (lr - margin)).mean(axis=1)
+    boot /= len(groups)
+    perm /= len(groups)
+    perm_margin /= len(groups)
+    side = math.copysign(1.0, observed)
+    beyond = float((np.sum(side * perm_margin >= side * (observed - margin)) + 1) / (N_PERM + 1))
     return {
         "geo": math.exp(observed),
         "ci_low": float(np.exp(np.percentile(boot, 2.5))),
         "ci_high": float(np.exp(np.percentile(boot, 97.5))),
         "p": float((np.sum(np.abs(perm) >= abs(observed)) + 1) / (N_PERM + 1)),
+        "p_margin": min(1.0, 2 * beyond),
     }
 
 
 def group_stats(data: dict[str, dict[tuple[int, int], Solved]], rng: np.random.Generator) -> list[dict[str, object]]:
     """Statistics per ply group: B against A, and A and B against the reference solver.
+
+    Times cover only the positions where at least one solver needed
+    ``MIN_TIMED_SECONDS``; node counts are exact and cover all positions.
 
     Args:
         data (dict[str, dict[tuple[int, int], Solved]]): Positions per build.
@@ -615,21 +655,24 @@ def group_stats(data: dict[str, dict[tuple[int, int], Solved]], rng: np.random.G
     rows = []
     for nply in sorted({k[0] for k in data["A"]}):
         keys = sorted(k for k in data["A"] if k[0] == nply)
-        t = {b: np.array([data[b][k].seconds for k in keys]) for b in data}
+        timed = [k for k in keys if max(data[b][k].seconds for b in data) >= MIN_TIMED_SECONDS]
+        t = {b: np.array([data[b][k].seconds for k in timed]) for b in data}
+        log_r = log_ratios(t["B"], t["A"])
         nodes = {b: np.array([data[b][k].nodes for k in keys], dtype=float) for b in ("A", "B")}
         row: dict[str, object] = {
             "nply": nply,
             "n": len(keys),
+            "n_timed": len(timed),
             "total": {b: float(t[b].sum()) for b in t},
-            "median": {b: float(np.median(t[b])) for b in t},
+            "median": {b: float(np.median(t[b])) if timed else float("nan") for b in t},
             "nodes": {b: float(nodes[b].sum()) for b in nodes},
             "node_ratio": float(nodes["B"].sum() / nodes["A"].sum()),
-            "log_ratio": np.log(t["B"] / t["A"]),
-            "b_vs_a": ratio_stats(t["B"], t["A"], rng),
+            "log_ratio": log_r,
+            "b_vs_a": ratio_stats(log_r, rng),
         }
         if "R" in t:
-            row["b_vs_ref"] = ratio_stats(t["B"], t["R"], rng)
-            row["a_vs_ref"] = ratio_stats(t["A"], t["R"], rng)
+            row["b_vs_ref"] = ratio_stats(log_ratios(t["B"], t["R"]), rng)
+            row["a_vs_ref"] = ratio_stats(log_ratios(t["A"], t["R"]), rng)
         rows.append(row)
     for name in ("b_vs_a", "b_vs_ref", "a_vs_ref"):
         if name in rows[0]:
@@ -663,12 +706,42 @@ def worst_positions(data: dict[str, dict[tuple[int, int], Solved]]) -> dict[str,
 
     result: dict[str, list[dict[str, object]]] = {}
     if "R" in data:
-        timed = [k for k, b in data["B"].items() if b.seconds >= MIN_LISTED_SECONDS]
+        timed = [k for k, b in data["B"].items() if b.seconds >= MIN_TIMED_SECONDS]
         timed.sort(key=lambda k: data["B"][k].seconds / data["R"][k].seconds, reverse=True)
         result["vs_ref"] = [entry(k, "R") for k in timed[:N_WORST]]
     by_nodes = sorted(data["B"], key=lambda k: data["B"][k].nodes / max(data["A"][k].nodes, 1), reverse=True)
     result["vs_a"] = [entry(k, "A") for k in by_nodes[:N_WORST] if data["B"][k].nodes > data["A"][k].nodes]
     return result
+
+
+def noise_verdict(stage: str, groups: list[dict[str, object]], overall: dict[str, float]) -> str:
+    """Verdict for a build compared with itself: every rule must see "no difference".
+
+    Args:
+        stage (str): The confidence intervals are only checked in the confirmation
+            stage; the few positions of the screening set can't make them narrow.
+        groups (list[dict[str, object]]): Group statistics.
+        overall (dict[str, float]): Overall statistics.
+
+    Returns:
+        str: Passed, or failed with the reasons.
+    """
+    significant = [g["nply"] for g in groups if g["b_vs_a"]["p_holm"] < ALPHA_GROUP]
+    # Which build is called A is arbitrary, so the bound holds in both directions.
+    uncertain = [
+        g["nply"]
+        for g in groups
+        if stage == "confirmation"
+        and (g["b_vs_a"]["ci_high"] > MAX_GROUP_LOSS or g["b_vs_a"]["ci_low"] < 1 / MAX_GROUP_LOSS)
+    ]
+    reasons = []
+    if significant:
+        reasons.append(f"plies with a significant difference: {significant}")
+    if uncertain:
+        reasons.append(f"plies with a confidence interval beyond {MAX_GROUP_LOSS - 1:.0%}: {uncertain}")
+    if overall["p_margin"] < ALPHA_OVERALL:
+        reasons.append("significant difference overall")
+    return f"NOISE CHECK FAILED ({'; '.join(reasons)})" if reasons else "NOISE CHECK PASSED"
 
 
 def decide(
@@ -705,7 +778,7 @@ def decide(
             f"groups above the bound: {too_slow}" if too_slow else "all groups within the bound",
         ),
         (
-            f"No group under {PROTECTED_BELOW} plies significantly slower",
+            f"No group under {PROTECTED_BELOW} plies significantly more than {MARGIN - 1:.0%} slower",
             not protected,
             f"significantly slower: {protected}" if protected else "none",
         ),
@@ -713,12 +786,12 @@ def decide(
     ]
     a, b = meta["builds"]["A"], meta["builds"]["B"]
     same = a["sha"] == b["sha"] and not a["dirty"] and not b["dirty"]
-    significant = [g["nply"] for g in groups if g["b_vs_a"]["p_holm"] < ALPHA_GROUP]
     if problems:
         verdict = "REJECT: the builds disagree on scores or positions"
+    elif math.isnan(overall["geo"]):
+        verdict = f"NO VERDICT: no position took {MIN_TIMED_SECONDS * 1000:g} ms or longer"
     elif same:
-        ok = not significant and overall["p"] >= ALPHA_OVERALL
-        verdict = "NOISE CHECK PASSED" if ok else f"NOISE CHECK FAILED (significant: {significant or 'overall'})"
+        verdict = noise_verdict(meta["stage"], groups, overall)
     elif meta["stage"] == "screening":
         node_ratio = math.exp(np.mean([math.log(g["node_ratio"]) for g in groups]))
         if node_ratio <= MAX_SCREEN_NODES:
@@ -784,6 +857,8 @@ def fmt_ratio(s: dict[str, float]) -> str:
     Returns:
         str: For example ``0.973 [0.951, 0.996]``.
     """
+    if math.isnan(s["geo"]):
+        return "n/a"
     return f"{s['geo']:.3f} [{s['ci_low']:.3f}, {s['ci_high']:.3f}]"
 
 
@@ -809,27 +884,32 @@ def to_markdown(summary: dict[str, object]) -> str:
         "",
         "Times are medians over repetitions per position; B/A and B/Ref (against the reference solver) are "
         "geometric means of the per-position "
-        "ratios with bootstrap 95% CIs; p from a paired Wilcoxon test, Holm-corrected across groups. "
-        "Below 1 means B is faster.",
+        f"ratios with bootstrap 95% CIs, with {SHIFT_SECONDS * 1000:g} ms added to both times. "
+        "Below 1 means B is faster. "
+        f"Positions that every solver finished in under {MIN_TIMED_SECONDS * 1000:g} ms are left out of all "
+        'times and ratios ("Timed" counts the rest). '
+        f"p tests for a difference larger than {MARGIN - 1:.0%} (paired Wilcoxon test, Holm-corrected "
+        "across groups).",
         "",
-        "| Plies | n | A total [s] | B total [s] | A median [ms] | B median [ms] | B/A [95% CI] | p (Holm) "
-        "| Nodes B/A | Worst 5% B/A |" + (" B/Ref [95% CI] | Ref total [s] |" if ref else ""),
-        "|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|" + (":---|---:|" if ref else ""),
+        "| Plies | Timed | A total [s] | B total [s] |" + (" Ref total [s] |" if ref else "") + " A median [ms] "
+        "| B median [ms] |" + (" Ref median [ms] |" if ref else "") + f" B/A [95% CI] | p (>{MARGIN - 1:.0%}) "
+        "| Nodes B/A | Worst 5% B/A |" + (" B/Ref [95% CI] |" if ref else ""),
+        "|---:|---:|" + "---:|" * (6 if ref else 4) + ":---|---:|---:|---:|" + (":---|" if ref else ""),
     ]
+    solvers = ["A", "B", "R"] if ref else ["A", "B"]
     for g in groups:
         s = g["b_vs_a"]
-        line = (
-            f"| {g['nply']} | {g['n']} | {g['total']['A']:.3f} | {g['total']['B']:.3f} | {1e3 * g['median']['A']:.3f} "
-            f"| {1e3 * g['median']['B']:.3f} | {fmt_ratio(s)} | {fmt_p(s['p_holm'])} | {g['node_ratio']:.3f} "
-            f"| {s['worst5']:.3f} |"
-        )
+        cells = [str(g["nply"]), f"{g['n_timed']} of {g['n']}"]
+        cells += [f"{g['total'][x]:.3f}" for x in solvers]
+        cells += [f"{1e3 * g['median'][x]:.3f}" for x in solvers]
+        cells += [fmt_ratio(s), fmt_p(s["p_holm"]), f"{g['node_ratio']:.3f}", f"{s['worst5']:.3f}"]
         if ref:
-            line += f" {fmt_ratio(g['b_vs_ref'])} | {g['total']['R']:.3f} |"
-        lines.append(line)
+            cells.append(fmt_ratio(g["b_vs_ref"]))
+        lines.append("| " + " | ".join(cells) + " |")
     o = summary["overall"]
     lines += [
-        f"| **all (equal weight per group)** | | | | | | **{fmt_ratio(o)}** | {fmt_p(o['p'])} (sign-flip test) "
-        "| | |" + (" | |" if ref else ""),
+        f"| **all (equal weight per group)** | |{' |' * 2 * len(solvers)} **{fmt_ratio(o)}** "
+        f"| {fmt_p(o['p_margin'])} (sign-flip test) | | |" + (" |" if ref else ""),
         "",
         "## Decision rules",
         "",
@@ -863,8 +943,7 @@ def worst_tables(worst: dict[str, list[dict[str, object]]]) -> list[str]:
     titles = {
         "vs_ref": (
             "R",
-            "Slowest against the reference solver "
-            f"(B/Ref time; solves under {MIN_LISTED_SECONDS * 1000:g} ms left out)",
+            f"Slowest against the reference solver (B/Ref time; solves under {MIN_TIMED_SECONDS * 1000:g} ms left out)",
         ),
         "vs_a": ("A", "Most extra nodes against A (B/A nodes)"),
     }

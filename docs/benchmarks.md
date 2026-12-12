@@ -109,22 +109,32 @@ about twice as fast.
 ### Statistics
 
 - **Time per position:** the median over its repetitions.
+- **Very quick positions are left out:** if A, B and the reference solver all
+  need less than 0.3 ms for a position, it doesn't count in any time or ratio.
+  Such times are mostly timer and cache noise. Their scores and nodes are
+  still compared.
 - **B/A per ply count:** the geometric mean of the per-position time ratios,
   with a bootstrap 95% confidence interval. Below 1 means B is faster.
   Ratios are used rather than total times so that a few very slow positions
-  don't dominate.
+  don't dominate. 0.1 ms is added to both times of a ratio (a *shifted*
+  geometric mean), so that a few microseconds don't look like a large
+  relative difference.
 - **Significance per ply count:** a paired Wilcoxon signed-rank test on the
-  log ratios, Holm-corrected across ply counts.
+  log ratios, Holm-corrected across ply counts. It tests for a difference
+  larger than **1%**: even two identical builds can differ by a few tenths of
+  a percent for a whole run, and with hundreds of positions such a
+  difference would count as significant. Slowdowns below 1% therefore go
+  unnoticed.
 - **Overall:** every ply count weighted equally; stratified bootstrap
   confidence interval and a stratified sign-flip permutation test.
 - **Nodes B/A:** node counts don't depend on the machine or its load, so they
-  show whether the search itself changed.
+  show whether the search itself changed. They cover all positions.
 - **B/Ref:** the same ratio against the reference solver, to track the goal
   of being faster than it at every ply count.
 
 Each report also lists the positions where B does worst: the ten slowest
-against the reference solver (by time ratio, leaving out solves under 0.1 ms,
-whose times are mostly timer and cache noise) and the ten with the most extra
+against the reference solver (by time ratio, leaving out solves under 0.3 ms)
+and the ten with the most extra
 nodes against A. These are the places to look for the next improvement.
 
 ### Decision rules
@@ -135,14 +145,19 @@ A candidate is kept only if all of these hold on the confirmation set:
 2. It is faster overall: significant (p < 0.01) and at least 3% faster.
 3. No ply count is more than 2% slower (upper bound of the 95% confidence
    interval of B/A at most 1.02).
-4. No ply count under 16 is significantly slower.
+4. No ply count under 16 is significantly more than 1% slower.
 5. The code stays small and understandable (checked by hand).
 
 On the screening set, a candidate is **promising** if it needs at least 1%
 fewer nodes or is at least 3% faster overall (a smaller time difference is
 often just noise on so few positions); only then is it worth running the
-confirmation stage. A noise check
-(A and B are the same commit) **passes** if nothing comes out significant.
+confirmation stage.
+
+A **noise check** (A and B are the same commit) passes if nothing comes out
+significant and, on the confirmation set, the confidence interval of every ply
+count stays within 2% of 1 in both directions (which of two identical builds
+is called A is arbitrary). Otherwise rule 3 could reject a change that does
+nothing.
 
 ## Result folders
 
@@ -174,37 +189,41 @@ uv run --group bench python scripts/bench_compare.py --analyze bench-results/<fo
 Every run prints its summary (also in `summary.md`). An example row: v0.1.1
 compared with itself on GitHub's `ubuntu-24.04` runner (confirmation stage):
 
-| Plies | n | A total [s] | B total [s] | A median [ms] | B median [ms] | B/A [95% CI] | p (Holm) | Nodes B/A | Worst 5% B/A | B/Ref [95% CI] | Ref total [s] |
-|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|:---|---:|
-| 12 | 500 | 18.676 | 18.734 | 22.277 | 22.092 | 1.000 [0.993, 1.008] | 0.9 | 1.000 | 1.094 | 1.520 [1.377, 1.681] | 25.175 |
+| Plies | Timed | A total [s] | B total [s] | Ref total [s] | A median [ms] | B median [ms] | Ref median [ms] | B/A [95% CI] | p (>1%) | Nodes B/A | Worst 5% B/A | B/Ref [95% CI] |
+|---:|---:|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|:---|
+| 12 | 417 of 500 | 25.450 | 25.479 | 42.612 | 40.163 | 39.452 | 52.685 | 1.001 [0.997, 1.005] | 1 | 1.000 | 1.059 | 0.982 [0.892, 1.083] |
 
 | Column | Meaning |
 |---|---|
-| Plies, n | stones per position, and number of positions |
-| A total, B total | time for all positions of the group (median over repetitions per position) |
-| A median, B median | time of the middle position |
+| Plies, Timed | stones per position, and how many positions count for the times (the others took every solver less than 0.3 ms) |
+| A, B, Ref total | time for all timed positions of the group (median over repetitions per position); Ref is the reference solver |
+| A, B, Ref median | time of the middle position |
 | **B/A [95% CI]** | the typical change: geometric mean of the per-position time ratios B/A, with a 95% confidence interval. 0.95 means B takes 5% less time on a typical position. If the interval contains 1, the data can't tell the two apart |
-| p (Holm) | how likely a difference this large is by chance alone (Wilcoxon signed-rank test on the per-position ratios, corrected for testing several groups). Below 0.05 counts as significant |
+| p (>1%) | how likely the measured ratios are if the true difference is at most 1% (Wilcoxon signed-rank test on the per-position ratios, corrected for testing several groups). Below 0.05 counts as significant |
 | Nodes B/A | total searched nodes of B divided by A's. Node counts don't depend on the machine: exactly 1.000 means the search itself is unchanged, and only the speed per node can differ |
 | Worst 5% B/A | 95th percentile of the per-position ratios: how much slower B gets on its worst positions |
-| B/Ref, Ref total | the same for B against the reference solver |
+| B/Ref | the same as B/A, for B against the reference solver |
 
 The row **all (equal weight per group)** combines the groups, each counting
 equally; its p-value comes from a sign-flip permutation test.
 
 **Typical position vs total time.** B/A describes a typical position, while
 the totals are dominated by the slowest positions. Both matter, and they can
-disagree: v0.1.1 against the reference solver is faster in total time at 6 to
-14 plies (ratios 0.6 to 0.9) but slower on a typical position from 10 plies on
-(1.2 to 3.4), because the reference solver is much faster on the many quick
-positions.
+disagree: in the run above, v0.1.1 needs less total time than the reference
+solver at every ply count (25.5 s against 42.6 s at 12 plies), but from 14
+plies on it is 7 to 21% slower on a typical position, because the reference
+solver is faster on many of the quick ones.
+
+How far B is from the reference solver also depends on the CPU, and GitHub
+assigns different ones from run to run. Compare B/Ref only within one run.
 
 **Verdicts:**
 
 | Verdict | Meaning, and what to do |
 |---|---|
-| NOISE CHECK PASSED | A and B are the same commit and no group differs significantly: the machine measures fairly |
-| NOISE CHECK FAILED | a version differs "significantly" from itself: don't trust time-based verdicts from this machine (node counts are still valid) |
+| NOISE CHECK PASSED | A and B are the same commit and no difference was found: the machine measures fairly |
+| NOISE CHECK FAILED | a version differs from itself. *Significant difference*: don't trust time-based verdicts from this machine. *Confidence interval beyond 2%*: the machine is too noisy to apply rule 3 to the listed ply counts. Node counts are still valid in both cases |
+| NO VERDICT | no position took 0.3 ms or longer, so there is nothing to time |
 | PROMISING | screening: at least 1% fewer nodes or 3% less time. Run the confirmation stage |
 | DROP | screening: neither; the idea is not worth confirming as it is |
 | KEEP | confirmation: all decision rules passed |
@@ -216,7 +235,7 @@ look at next, for example the moves of a position to replay it.
 
 With several machines (`bench_aggregate.py`), each machine is one column. A
 change is convincing if it points the same way on all machines; `*` marks
-significant results. The macOS runner is noisier than the others.
+results that are significantly more than 1% apart. The macOS runner is noisier than the others.
 
 ## Collecting results from several machines
 
@@ -236,8 +255,10 @@ machine, and the results of several machines are only shown side by side.
    ```
 
 `bench_aggregate.py` accepts folders and zip files and searches them
-recursively. It writes one table for B/A and one for B/Ref per comparison,
-with one column per machine, plus a table of the verdicts.
+recursively. For each comparison it writes tables for B/A, B/Ref, and the
+median and total times (A / B / reference solver), with one column per
+machine, plus a table of the verdicts. It uses the stored summaries: after a
+change of the statistics, update older folders with `--analyze` first.
 
 ### Measuring on your own machine
 
