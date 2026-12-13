@@ -667,7 +667,7 @@ def group_stats(data: dict[str, dict[tuple[int, int], Solved]], rng: np.random.G
             "median": {b: float(np.median(t[b])) if timed else float("nan") for b in t},
             "nodes": {b: float(nodes[b].sum()) for b in nodes},
             "node_ratio": float(nodes["B"].sum() / nodes["A"].sum()),
-            "log_ratio": log_r,
+            "log_ratio": {k[1]: float(x) for k, x in zip(timed, log_r, strict=True)},  # per seed, for pooling
             "b_vs_a": ratio_stats(log_r, rng),
         }
         if "R" in t:
@@ -714,6 +714,33 @@ def worst_positions(data: dict[str, dict[tuple[int, int], Solved]]) -> dict[str,
     return result
 
 
+def significant_plies(groups: list[dict[str, object]]) -> list[int]:
+    """Ply counts where A and B differ significantly (by more than ``MARGIN``), in either direction.
+
+    Args:
+        groups (list[dict[str, object]]): Group statistics.
+
+    Returns:
+        list[int]: The ply counts.
+    """
+    return [g["nply"] for g in groups if g["b_vs_a"]["p_holm"] < ALPHA_GROUP]
+
+
+def slower_plies(groups: list[dict[str, object]]) -> list[int]:
+    """Ply counts under ``PROTECTED_BELOW`` where B is significantly slower (by more than ``MARGIN``).
+
+    Args:
+        groups (list[dict[str, object]]): Group statistics.
+
+    Returns:
+        list[int]: The ply counts.
+    """
+    significant = significant_plies(groups)
+    return [
+        g["nply"] for g in groups if g["nply"] in significant and g["nply"] < PROTECTED_BELOW and g["b_vs_a"]["geo"] > 1
+    ]
+
+
 def noise_verdict(stage: str, groups: list[dict[str, object]], overall: dict[str, float]) -> str:
     """Verdict for a build compared with itself: every rule must see "no difference".
 
@@ -726,7 +753,7 @@ def noise_verdict(stage: str, groups: list[dict[str, object]], overall: dict[str
     Returns:
         str: Passed, or failed with the reasons.
     """
-    significant = [g["nply"] for g in groups if g["b_vs_a"]["p_holm"] < ALPHA_GROUP]
+    significant = significant_plies(groups)
     # Which build is called A is arbitrary, so the bound holds in both directions.
     uncertain = [
         g["nply"]
@@ -758,13 +785,8 @@ def decide(
     Returns:
         dict[str, object]: The rules with their results, and the verdict.
     """
-
-    def significantly_slower(g: dict[str, object]) -> bool:
-        s = g["b_vs_a"]
-        return s["geo"] > 1 and s["p_holm"] < ALPHA_GROUP
-
     too_slow = [g["nply"] for g in groups if g["b_vs_a"]["ci_high"] > MAX_GROUP_LOSS]
-    protected = [g["nply"] for g in groups if g["nply"] < PROTECTED_BELOW and significantly_slower(g)]
+    protected = slower_plies(groups)
     rules = [
         ("Scores identical in all builds", not problems, "; ".join(problems[:5]) or "all positions agree"),
         (
@@ -822,7 +844,7 @@ def analyze(folder: Path) -> dict[str, object]:
     problems += check_scores(data)
     rng = np.random.default_rng(RNG_SEED)
     groups = group_stats(data, rng)
-    overall = overall_stats([g.pop("log_ratio") for g in groups], rng)
+    overall = overall_stats([np.array(list(g["log_ratio"].values())) for g in groups], rng)
     summary = {**meta, "groups": groups, "overall": overall, **decide(meta, groups, overall, problems)}
     if not problems:
         summary["worst"] = worst_positions(data)
