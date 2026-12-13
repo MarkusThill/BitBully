@@ -148,6 +148,9 @@ A candidate is kept only if all of these hold on the confirmation set:
 4. No ply count under 16 is significantly more than 1% slower.
 5. The code stays small and understandable (checked by hand).
 
+With results from several machines, the rules are applied to the
+[pooled machines](#pooling-the-machines), not to each machine on its own.
+
 On the screening set, a candidate is **promising** if it needs at least 1%
 fewer nodes or is at least 3% faster overall (a smaller time difference is
 often just noise on so few positions); only then is it worth running the
@@ -233,21 +236,45 @@ The two tables below the rules list the positions where B does worst: against
 the reference solver (by time) and against A (by nodes). They show what to
 look at next, for example the moves of a position to replay it.
 
-With several machines (`bench_aggregate.py`), each machine is one column. A
-change is convincing if it points the same way on all machines; `*` marks
-results that are significantly more than 1% apart.
+### Pooling the machines
 
-The report ends with a **combined verdict**, the worst one of all deciding
-machines: a change is kept only if every one of them says KEEP. GitHub's macOS
-runner is shown for information but doesn't decide, because it is too noisy to
-see a slowdown of 2% per ply count (`INFO_ONLY` in `bench_aggregate.py`).
+With several machines (`bench_aggregate.py`), the report starts with one
+verdict for all of them. Every machine solves the same positions, so for each
+position the B/A ratios of the machines are averaged (geometric mean), and the
+statistics and decision rules are applied to these averages. For example:
+
+| One position, B and A equally fast | B/A |
+|---|---:|
+| machine 1, disturbed by another job during B's solve | 1.20 |
+| machine 2 | 1.00 |
+| machine 3 | 0.99 |
+| **pooled** | **1.06** |
+
+Shared machines are disturbed for minutes at a time, but rarely all at once, so
+averaging shrinks such errors. A real slowdown comes from the code, shows on
+all machines, and stays. Times are never mixed: each ratio comes from one run
+on one machine. Two runs on the same machine count like two machines.
+
+**Veto:** a single machine can still reject a change, so that the average can't
+hide a problem on one platform: if scores differ there, or if a ply count under
+16 is significantly more than 1% slower there. For a noise check, any
+significant difference on one machine is a veto.
+
+GitHub's macOS runner is shown for information, but neither pooled nor able to
+veto, because it is much noisier than the others (`INFO_ONLY` in
+`bench_aggregate.py`).
+
+Below the verdict, each machine has its own column in the tables; `*` marks
+results that are significantly more than 1% apart. "Verdict on its own" in the
+table of machines is what the rules would say for that machine alone.
 
 ## Collecting results from several machines
 
 Results differ between CPUs, compilers and operating systems, so a change
 should be checked on more than one machine. Timings from different machines
 are never mixed: each comparison of A and B is made within one run on one
-machine, and the results of several machines are only shown side by side.
+machine. Only the resulting ratios are combined (see
+[Pooling the machines](#pooling-the-machines)).
 
 1. Run the same command on every machine, for example
    `bench_compare.py --baseline v0.1.1 --candidate my-branch --stage confirmation --machine-label my-laptop`,
@@ -260,16 +287,21 @@ machine, and the results of several machines are only shown side by side.
    ```
 
 `bench_aggregate.py` accepts folders and zip files and searches them
-recursively. For each comparison it writes tables for B/A, B/Ref, and the
-median and total times (A / B / reference solver), with one column per
-machine, plus the verdicts per machine and combined. It uses the stored summaries: after a
-change of the statistics, update older folders with `--analyze` first.
+recursively. For each comparison it writes the pooled verdict, tables for B/A,
+B/Ref, and the median and total times (A / B / reference solver) with one
+column per machine, and a table of the machines. It uses the stored summaries:
+after a change of the statistics, update older folders with `--analyze` first.
 
 ### Measuring on your own machine
 
 - Plug in the power supply and close other programs; don't build or run tests
   at the same time.
 - On Linux, the `performance` CPU frequency governor gives steadier timings.
+- If other programs must keep running, give the benchmark a higher priority on
+  Linux: run `sudo renice -n -10 -p $$` in the terminal before starting it.
+  This only helps against programs on the same system, not against other
+  virtual machines on the same hardware, so it makes no difference on GitHub's
+  runners.
 - Run the noise check once on a new machine. If it fails, the machine is too
   noisy for timing; node counts are still valid.
 
