@@ -81,7 +81,8 @@ The solver in @ref BitBully::BitBully::negamax combines the following ideas:
 The two top-level drivers are:
 
 - @ref BitBully::BitBully::mtdf — the recommended driver; extremely fast
-  with a decent first-guess.
+  with a decent first-guess. A full solve first asks whether the position is
+  a fast win or a fast loss, which a shallow search can answer.
 - @ref BitBully::BitBully::nullWindow — alternative binary search; slower
   but useful for cross-checks.
 
