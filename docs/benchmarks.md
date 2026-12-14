@@ -4,6 +4,7 @@ This page explains how to measure whether a change makes BitBully's search
 faster, and how BitBully compares with a reference solver: an independent,
 strong Connect-4 solver included in the repository. The benchmarks time the
 C++ search directly. Python is not involved in the measurement.
+What past changes gained is listed under [Results](#results).
 
 ## What gets measured
 
@@ -424,6 +425,82 @@ Setup on Linux or WSL:
 
 The measurement advice above applies here too: power supply, no other work on
 the machine during the run.
+
+## Results
+
+Changes to the search and what they gained, newest first. All numbers come from
+confirmation runs on GitHub and are averaged over the three machines that
+decide (Ubuntu x64, Ubuntu ARM, Windows; see
+[Pooling the machines](#pooling-the-machines)).
+
+### Baseline: v0.1.1 against the reference solver
+
+Three runs, on whatever CPUs GitHub assigned. Below 1 means v0.1.1 is faster.
+
+| Machine | Total time, all positions | Typical position |
+|:---|:---|:---|
+| Ubuntu x64 | 0.63 to 0.86 | 0.88 to 1.21 |
+| Windows x64 | 0.67 to 0.79 | 0.89 to 1.02 |
+| Ubuntu ARM | 0.69 to 0.72 | 1.05 |
+| macOS ARM (information only) | 0.97 to 0.99 | 1.33 to 1.39 |
+
+On a typical position, v0.1.1 was faster than the reference solver at 5 to 9
+plies in every run, and slower from 14 plies on.
+
+### Fast wins and losses first
+
+`mtdf` finds a score by asking the search a series of yes/no questions: "is the
+score at least X?". The further X is from 0, the cheaper the question. With 12
+stones on the board, "at least 11?" means "can I win within 9 moves?", so the
+search can drop every line that takes longer. "At least 0?" ("do I get at least
+a draw?") often has to be followed to the end of the game.
+
+`mtdf` used to start with "at least 0?" and then work its way up or down. Now
+it first asks for a fast win and then for a fast loss (the outer third of the
+possible scores), and continues as before only if the answer is no to both.
+For example `621620004215`, a win in 5 moves (score 13):
+
+| | Questions and answers | Nodes |
+|:---|:---|---:|
+| Before | at least 0? yes; 2? yes; 3? yes; 4? yes, even 13; 14? no | 102,862 |
+| Now | at least 11? yes, even 13; 14? no | 69 |
+
+In a balanced position the two extra questions are wasted, but they cost
+little: 699 of 99,040 nodes for `354403430454` (a draw).
+
+Run [49048638866](https://github.com/MarkusThill/BitBully/actions/runs/49048638866),
+v0.1.1 against commit `37a3180`: **KEEP**, 9.8% less time on a typical position
+(B/A 0.902, 95% CI 0.883 to 0.919, p < 0.0001). All 4,180 scores are identical.
+The last two columns compare with the reference solver in the same run (typical
+position, below 1 is faster).
+
+| Plies | B/A [95% CI] | v0.1.1 / reference solver | With the change / reference solver |
+|---:|:---|---:|---:|
+| 4 | 1.001 [0.997, 1.007] | 1.06 | 1.06 |
+| 5 | 0.999 [0.993, 1.004] | 0.74 | 0.74 |
+| 6 | 0.912 [0.757, 1.002] | 0.73 | 0.67 |
+| 7 | 0.963 [0.893, 1.001] | 0.80 | 0.77 |
+| 8 | 0.955 [0.903, 0.996] | 0.82 | 0.79 |
+| 9 | 0.964 [0.912, 0.997] | 0.85 | 0.82 |
+| 10 | 0.847 [0.777, 0.913] | 1.07 | 0.91 |
+| 11 | 0.901 [0.840, 0.957] | 0.96 | 0.86 |
+| 12 | 0.830 [0.767, 0.889] | 1.16 | 0.96 |
+| 13 | 0.820 [0.753, 0.884] | 1.16 | 0.95 |
+| 14 | 0.799 [0.732, 0.863] | 1.36 | 1.09 |
+| 15 | 0.875 [0.809, 0.938] | 1.29 | 1.13 |
+| 16 | 0.846 [0.774, 0.916] | 1.35 | 1.15 |
+| 17 | 0.886 [0.813, 0.953] | 1.47 | 1.30 |
+| 18 | 0.968 [0.916, 1.009] | 1.33 | 1.29 |
+| **all** | **0.902 [0.883, 0.919]** | **1.05** | **0.95** |
+
+- **Where it helps:** only in fast wins and losses, about 5.5% of the timed
+  positions. Their median time on Ubuntu x64 fell from 2.5 ms to 0.1 ms. The
+  largest gain was 171 ms to 1.2 ms (3,652,462 to 6,270 nodes).
+- **Where it doesn't:** all other positions take as long as before (B/A 1.001).
+  They are also the slow ones, so the total time is unchanged (0.2% fewer
+  nodes over all positions).
+- **Cost:** 124 of the 4,180 positions need over 5% more nodes, at most 3,337
+  more. That costs less than 0.6 ms.
 
 ## Running the benchmark program directly
 
