@@ -14,6 +14,7 @@
 #ifndef BITBULLY__BITBULLY_H_
 #define BITBULLY__BITBULLY_H_
 
+#include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <vector>
@@ -176,6 +177,11 @@ class BitBully {
    * good guess (e.g.\ from a previous shallow search) drastically reduces
    * the number of re-searches.
    *
+   * A full solve first asks two cheap questions: is this a fast win, or a fast
+   * loss? Such games end soon, so the answer needs only a shallow search.
+   * Starting at a guess near 0 instead means proving that there is *some* win
+   * or loss, however late, which can take far longer.
+   *
    * @param b          Position to evaluate.
    * @param firstGuess Initial guess for the position's score.
    * @param maxDepth   Maximum search depth in plies, or @c -1 for unlimited
@@ -191,18 +197,33 @@ class BitBully {
     // Pijls; Arie de Bruin (November 1996). "Best-first Fixed-depth Minimax
     // Algorithms". Artificial Intelligence. 87 (1–2): 255–293.
     // doi:10.1016/0004-3702(95)00126-3
-    auto g = firstGuess;
-    int upperBound = INT32_MAX;
-    int lowerBound = INT32_MIN;
+
+    // The score is always within these bounds; every search narrows them.
+    int lowerBound = -b.movesLeft() / 2;
+    int upperBound = (b.movesLeft() + 1) / 2;
+    int g = 0;
+
+    const auto isAtLeast = [&](const int beta) {
+      g = negamax(b, beta - 1, beta, 0, maxDepth);
+      (g < beta ? upperBound : lowerBound) = g;
+      return g >= beta;
+    };
+
+    int guess = firstGuess;
+    if (maxDepth < 0) {
+      // Fast wins and losses: the outer third of the possible scores.
+      const int fastWin = upperBound * 2 / 3 + 1;
+      const int fastLoss = lowerBound * 2 / 3;
+      if (isAtLeast(fastWin) ||
+          (lowerBound < fastLoss && fastLoss <= upperBound &&
+           !isAtLeast(fastLoss))) {
+        guess = g;
+      }
+    }
 
     while (lowerBound < upperBound) {
-      const auto beta = std::max(g, lowerBound + 1);
-      g = negamax(b, beta - 1, beta, 0, maxDepth);
-      if (g < beta) {
-        upperBound = g;
-      } else {
-        lowerBound = g;
-      }
+      isAtLeast(std::clamp(guess, lowerBound + 1, upperBound));
+      guess = g;
     }
     return g;
   }

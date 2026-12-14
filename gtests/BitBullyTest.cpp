@@ -176,6 +176,26 @@ TEST_F(BitBullyTest, comparePonsBitbullyTime) {
   }
 }
 
+TEST_F(BitBullyTest, mtdfSolvesFastWinsAndLossesQuickly) {
+  // Games that end soon need only a shallow search. Without the questions for
+  // a fast win or loss at the start of mtdf(), these take 80,000 nodes or more.
+  struct Case {
+    std::string moves;
+    int score;
+  };
+  for (const auto& [moves, score] :
+       {Case{"621620004215", 13}, Case{"45441232244306", -10},
+        Case{"64566154", 12}}) {
+    BitBully::Board b;
+    ASSERT_TRUE(b.play(moves));
+    for (const int firstGuess : {0, score, 1000, -1000}) {
+      BitBully::BitBully bb;
+      EXPECT_EQ(bb.mtdf(b, firstGuess), score) << moves << " " << firstGuess;
+      EXPECT_LT(bb.getNodeCounter(), 40000) << moves << " " << firstGuess;
+    }
+  }
+}
+
 TEST_F(BitBullyTest, mtdfWithBook) {
   auto bookPath =
       std::filesystem::path("../gtests/assets/book_12ply_distances.dat");
